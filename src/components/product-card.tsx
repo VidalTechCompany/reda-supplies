@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Plus, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { Seedling } from "@/lib/data";
@@ -76,15 +75,9 @@ export function ProductCard({ seedling, showAddToCart = true, priority = false }
               aria-label={`Add ${seedling.name} to cart`}
             >
               {seedling.inStock ? (
-                <>
-                  <Plus className="mr-1.5 h-4 w-4" />
-                  Add to cart
-                </>
+                "Add to cart"
               ) : (
-                <>
-                  <ShoppingBag className="mr-1.5 h-4 w-4" />
-                  Enquire
-                </>
+                "Enquire"
               )}
             </Button>
           )}

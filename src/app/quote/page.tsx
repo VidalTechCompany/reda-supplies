@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { CheckCircle2 } from "lucide-react";
 import { QuoteForm } from "./form";
 
 export const metadata = {
@@ -46,15 +45,12 @@ export default function QuotePage() {
               </ol>
               <div className="mt-5 space-y-2 border-t border-border/70 pt-4 text-sm">
                 <p className="flex items-center gap-2 text-muted-foreground">
-                  <CheckCircle2 className="h-4 w-4 text-reda-growth" />
                   Nationwide delivery across all 47 counties
                 </p>
                 <p className="flex items-center gap-2 text-muted-foreground">
-                  <CheckCircle2 className="h-4 w-4 text-reda-growth" />
                   Disease-free, hardened seedlings
                 </p>
                 <p className="flex items-center gap-2 text-muted-foreground">
-                  <CheckCircle2 className="h-4 w-4 text-reda-growth" />
                   Agronomy support after purchase
                 </p>
               </div>

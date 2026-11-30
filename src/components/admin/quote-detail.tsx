@@ -2,15 +2,6 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import {
-  CheckCircle2,
-  Mail,
-  MessageCircle,
-  Phone,
-  Printer,
-  StickyNote,
-  XCircle,
-} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
@@ -93,7 +84,7 @@ export function QuoteDetailView({
             </span>
             {request.accepted_at && (
               <span className="inline-flex items-center gap-1 rounded-full bg-reda-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase text-reda-primary">
-                <CheckCircle2 className="h-3 w-3" /> Accepted
+                Accepted
               </span>
             )}
           </div>
@@ -105,7 +96,6 @@ export function QuoteDetailView({
         <div className="flex flex-wrap gap-2 print:hidden">
           <Button asChild variant="outline" size="sm" className="h-10">
             <a href={`tel:${request.phone}`}>
-              <Phone className="mr-1.5 h-4 w-4" />
               Call
             </a>
           </Button>
@@ -115,7 +105,6 @@ export function QuoteDetailView({
               target="_blank"
               rel="noopener noreferrer"
             >
-              <MessageCircle className="mr-1.5 h-4 w-4" />
               WhatsApp
             </a>
           </Button>
@@ -123,13 +112,11 @@ export function QuoteDetailView({
             <a
               href={`mailto:${request.email ?? ""}?subject=${encodeURIComponent(`Quotation ${request.reference} — Reda Supplies`)}&body=${encodeURIComponent(emailBody)}`}
             >
-              <Mail className="mr-1.5 h-4 w-4" />
               Email
             </a>
           </Button>
           <Button asChild variant="outline" size="sm" className="h-10">
             <a href={`/admin/quotes/${request.id}/print`} target="_blank" rel="noopener noreferrer">
-              <Printer className="mr-1.5 h-4 w-4" />
               PDF
             </a>
           </Button>
@@ -248,7 +235,6 @@ export function QuoteDetailView({
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="rounded-2xl border border-border/70 bg-card p-4 print:hidden">
           <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
-            <StickyNote className="h-3.5 w-3.5" />
             Internal notes
           </p>
           {notes.length === 0 ? (
@@ -317,15 +303,9 @@ export function QuoteDetailView({
               onClick={() => run(() => recordAcceptance(request.id, !request.accepted_at))}
             >
               {request.accepted_at ? (
-                <>
-                  <XCircle className="mr-1.5 h-4 w-4" />
-                  Clear acceptance
-                </>
+                "Clear acceptance"
               ) : (
-                <>
-                  <CheckCircle2 className="mr-1.5 h-4 w-4" />
-                  Record customer acceptance
-                </>
+                "Record customer acceptance"
               )}
             </Button>
           </div>

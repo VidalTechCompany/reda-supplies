@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, Loader2, MessageCircle, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
+import { Loader2, Minus, Plus, Trash2 } from "lucide-react";
 import { useCart } from "@/components/cart-provider";
 import { Button } from "@/components/ui/button";
 import { formatKES } from "@/lib/data";
@@ -84,10 +84,7 @@ export default function CartPage() {
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           {itemCount === 0 ? (
             <div className="rounded-2xl border border-dashed border-border py-14 text-center">
-              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-reda-soft text-reda-primary">
-                <ShoppingBag className="h-6 w-6" />
-              </span>
-              <p className="mt-3 font-semibold">Your cart is empty</p>
+              <p className="font-semibold">Your cart is empty</p>
               <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
                 Browse the catalogue and add the seedlings you need.
               </p>
@@ -118,7 +115,6 @@ export default function CartPage() {
                           </p>
                           {unavailable ? (
                             <p className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-destructive">
-                              <AlertTriangle className="h-3.5 w-3.5" />
                               {REASON_LABEL[unavailable] ?? "Unavailable"}
                             </p>
                           ) : (
@@ -221,7 +217,6 @@ export default function CartPage() {
                     <Button asChild className="mt-4 w-full">
                       <Link href="/quote">
                         Request a quotation
-                        <ArrowRight className="ml-2 h-4 w-4" />
                       </Link>
                     </Button>
                   ) : (
@@ -239,7 +234,6 @@ export default function CartPage() {
 
                   <Button asChild variant="outline" className="mt-2 w-full">
                     <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                      <MessageCircle className="mr-2 h-4 w-4" />
                       Send list on WhatsApp
                     </a>
                   </Button>

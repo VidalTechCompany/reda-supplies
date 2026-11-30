@@ -4,17 +4,7 @@ import { useEffect, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import {
-  ArrowRight,
-  CheckCircle2,
-  CloudOff,
-  Loader2,
-  Lock,
-  MessageCircle,
-  Phone,
-  Save,
-  Trash2,
-} from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -169,7 +159,6 @@ export function ContactForm({
                 Restore
               </Button>
               <Button type="button" size="sm" variant="ghost" onClick={handleDiscardDraft}>
-                <Trash2 className="mr-1.5 h-4 w-4" />
                 Discard
               </Button>
             </div>
@@ -286,11 +275,6 @@ export function ContactForm({
                   : "flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
               }
             >
-              {state.status === "success" ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-              ) : (
-                <CloudOff className="mt-0.5 h-4 w-4 shrink-0" />
-              )}
               <div>
                 <p>{state.message}</p>
                 {state.reference && (
@@ -320,10 +304,7 @@ export function ContactForm({
                   Sending…
                 </>
               ) : (
-                <>
-                  Send enquiry
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </>
+                "Send enquiry"
               )}
             </Button>
 
@@ -335,7 +316,6 @@ export function ContactForm({
 
             {offline && !showRetry && (
               <Button type="button" variant="outline" size="lg" onClick={handleSaveDraft} className="w-full">
-                <Save className="mr-2 h-4 w-4" />
                 Save draft on this device
               </Button>
             )}
@@ -355,7 +335,6 @@ export function ContactForm({
           </label>
 
           <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
-            <Lock className="h-3 w-3" />
             Your details stay private. No spam, ever.
           </p>
         </form>
@@ -363,13 +342,11 @@ export function ContactForm({
         <div className="mt-5 grid grid-cols-2 gap-2 border-t border-border/70 pt-4">
           <Button asChild variant="outline" className="w-full">
             <a href={`tel:${CONTACT.phonePrimary}`}>
-              <Phone className="mr-2 h-4 w-4" />
               Call us
             </a>
           </Button>
           <Button asChild variant="outline" className="w-full">
             <a href={`${WHATSAPP_URL}?text=${encodeURIComponent("Hello Reda Supplies, I would like to enquire about seedlings.")}`} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="mr-2 h-4 w-4" />
               WhatsApp
             </a>
           </Button>
@@ -377,7 +354,6 @@ export function ContactForm({
 
         {consent && !offline && state.status !== "success" && (
           <Button type="button" variant="ghost" size="sm" onClick={handleSaveDraft} className="mt-2 w-full">
-            <Save className="mr-2 h-4 w-4" />
             Save draft anyway
           </Button>
         )}

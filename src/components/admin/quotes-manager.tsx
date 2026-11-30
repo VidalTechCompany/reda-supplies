@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, FileText, Search, X } from "lucide-react";
+import { ChevronRight, Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { QUOTE_STATUSES, type AdminQuoteRequest, type QuoteStatus } from "@/lib/admin/quote-types";
 
@@ -95,9 +95,6 @@ export function QuotesManager({ quotes }: { quotes: AdminQuoteRequest[] }) {
                 href={`/admin/quotes/${quote.id}`}
                 className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card p-3 transition-colors hover:border-reda-growth/40"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-reda-soft text-reda-primary">
-                  <FileText className="h-4 w-4" />
-                </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <p className="truncate font-mono text-xs font-semibold text-reda-primary">{quote.reference}</p>

@@ -1,14 +1,5 @@
 ﻿import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Leaf,
-  MessageCircle,
-  ShieldCheck,
-  Sprout,
-  Truck,
-} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product-card";
 import { getCategorySummaries, getFeaturedProducts } from "@/lib/catalog";
@@ -43,7 +34,6 @@ export default async function HomePage() {
         <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-16 sm:px-6 sm:py-16 lg:px-8">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-              <Leaf className="h-3.5 w-3.5 text-reda-accent" />
               Nationwide delivery across Kenya
             </span>
 
@@ -62,7 +52,6 @@ export default async function HomePage() {
               <Button asChild size="lg" className="h-12 w-full bg-reda-accent text-reda-primary hover:bg-reda-accent/90 sm:w-auto">
                 <Link href="/products">
                   Explore products
-                  <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
               <Button
@@ -76,18 +65,9 @@ export default async function HomePage() {
             </div>
 
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/85">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-reda-accent" />
-                Disease-free seedlings
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Truck className="h-4 w-4 text-reda-accent" />
-                All 47 counties
-              </span>
-              <span className="flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-reda-accent" />
-                Expert support
-              </span>
+              <span className="flex items-center gap-1.5">Disease-free seedlings</span>
+              <span className="flex items-center gap-1.5">All 47 counties</span>
+              <span className="flex items-center gap-1.5">Expert support</span>
             </div>
           </div>
         </div>
@@ -117,7 +97,7 @@ export default async function HomePage() {
               className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-reda-growth sm:flex"
             >
               View all
-              <ArrowRight className="h-4 w-4" />
+              
             </Link>
           </div>
 
@@ -128,9 +108,6 @@ export default async function HomePage() {
                 href={`/products?category=${category.value}`}
                 className="group flex min-w-[150px] snap-start items-center gap-3 rounded-2xl border border-border/70 bg-card p-3.5 transition-colors hover:border-reda-growth/50 sm:min-w-0 sm:flex-col sm:items-start sm:p-4"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-reda-soft text-reda-primary sm:h-11 sm:w-11">
-                  <Sprout className="h-5 w-5" />
-                </span>
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-semibold">{category.label}</span>
                   <span className="block text-xs text-muted-foreground">
@@ -156,7 +133,7 @@ export default async function HomePage() {
               className="flex shrink-0 items-center gap-1 text-sm font-semibold text-reda-growth"
             >
               View all
-              <ArrowRight className="h-4 w-4" />
+              
             </Link>
           </div>
 
@@ -204,25 +181,19 @@ export default async function HomePage() {
             <ul className="mt-5 space-y-4">
               {[
                 {
-                  icon: ShieldCheck,
                   title: "Quality guaranteed",
                   text: "Every lot is inspected for vigour, disease and true-to-type characteristics before dispatch.",
                 },
                 {
-                  icon: Truck,
                   title: "Nationwide delivery",
                   text: "Carefully packed and delivered across all 47 counties, timed to your planting season.",
                 },
                 {
-                  icon: Leaf,
                   title: "Expert planting support",
                   text: "Care guides and agronomy advice for every variety, from planting to harvest.",
                 },
               ].map((item) => (
                 <li key={item.title} className="flex gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-reda-soft text-reda-primary">
-                    <item.icon className="h-5 w-5" />
-                  </span>
                   <div>
                     <p className="font-semibold">{item.title}</p>
                     <p className="mt-0.5 text-sm text-muted-foreground">{item.text}</p>
@@ -248,7 +219,7 @@ export default async function HomePage() {
             </div>
             <Link href="/services" className="flex shrink-0 items-center gap-1 text-sm font-semibold text-reda-growth">
               All services
-              <ArrowRight className="h-4 w-4" />
+              
             </Link>
           </div>
 
@@ -278,7 +249,7 @@ export default async function HomePage() {
             </div>
             <Link href="/contact" className="flex shrink-0 items-center gap-1 text-sm font-semibold text-reda-growth">
               Ask us
-              <ArrowRight className="h-4 w-4" />
+              
             </Link>
           </div>
 
@@ -308,7 +279,7 @@ export default async function HomePage() {
             </div>
             <Link href="/news" className="flex shrink-0 items-center gap-1 text-sm font-semibold text-reda-growth">
               All updates
-              <ArrowRight className="h-4 w-4" />
+              
             </Link>
           </div>
 
@@ -361,7 +332,7 @@ export default async function HomePage() {
             </div>
             <Link href="/gallery" className="flex shrink-0 items-center gap-1 text-sm font-semibold text-reda-growth">
               Open gallery
-              <ArrowRight className="h-4 w-4" />
+              
             </Link>
           </div>
 
@@ -404,7 +375,6 @@ export default async function HomePage() {
               className="h-12 w-full border-white/40 bg-transparent text-white hover:bg-white/15 hover:text-white sm:w-auto"
             >
               <a href={`${WHATSAPP_URL}?text=${encodeURIComponent("Hello Reda Supplies, I would like to enquire about seedlings.")}`} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="mr-2 h-4 w-4" />
                 Chat on WhatsApp
               </a>
             </Button>

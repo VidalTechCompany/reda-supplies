@@ -1,13 +1,4 @@
 import Link from "next/link";
-import {
-  AlertTriangle,
-  ArrowRight,
-  FileText,
-  MessageSquare,
-  Package,
-  Plus,
-  Settings,
-} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getAdminEnquiries, getAdminProducts, getDashboardStats } from "@/lib/admin/data";
 import { isSupabaseConfigured } from "@/lib/admin/auth";
@@ -31,10 +22,10 @@ export default async function AdminOverviewPage() {
 
   const lowStock = products.filter((product) => product.stock_quantity <= 10).slice(0, 5);
   const cards = [
-    { label: "Products", value: stats.products, icon: Package, href: "/admin/products" },
-    { label: "New quotes", value: stats.newQuotes, icon: FileText, href: "/admin/quotes" },
-    { label: "New enquiries", value: stats.newEnquiries, icon: MessageSquare, href: "/admin/enquiries" },
-    { label: "Low stock", value: stats.lowStock, icon: AlertTriangle, href: "/admin/products" },
+    { label: "Products", value: stats.products, href: "/admin/products" },
+    { label: "New quotes", value: stats.newQuotes, href: "/admin/quotes" },
+    { label: "New enquiries", value: stats.newEnquiries, href: "/admin/enquiries" },
+    { label: "Low stock", value: stats.lowStock, href: "/admin/products" },
   ];
 
   return (
@@ -49,13 +40,11 @@ export default async function AdminOverviewPage() {
         <div className="flex gap-2">
           <Button asChild className="h-10 flex-1 sm:flex-none">
             <Link href="/admin/products?new=1">
-              <Plus className="mr-1.5 h-4 w-4" />
               Add product
             </Link>
           </Button>
           <Button asChild variant="outline" className="h-10 flex-1 sm:flex-none">
             <Link href="/admin/news?new=1">
-              <Plus className="mr-1.5 h-4 w-4" />
               Write update
             </Link>
           </Button>
@@ -81,13 +70,7 @@ export default async function AdminOverviewPage() {
             href={card.href}
             className="rounded-2xl border border-border/70 bg-card p-4 transition-colors hover:border-reda-growth/40"
           >
-            <div className="flex items-center justify-between">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-reda-soft text-reda-primary">
-                <card.icon className="h-4 w-4" />
-              </span>
-              <ArrowRight className="h-4 w-4 text-muted-foreground" />
-            </div>
-            <p className="mt-3 text-2xl font-bold leading-none">{card.value}</p>
+            <p className="text-2xl font-bold leading-none">{card.value}</p>
             <p className="mt-1 text-xs text-muted-foreground">{card.label}</p>
           </Link>
         ))}
@@ -157,17 +140,16 @@ export default async function AdminOverviewPage() {
         <h2 className="text-sm font-semibold">Quick actions</h2>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {[
-            { href: "/admin/products?new=1", label: "Add product", icon: Package },
-            { href: "/admin/news?new=1", label: "Write update", icon: FileText },
-            { href: "/admin/enquiries", label: "Enquiries", icon: MessageSquare },
-            { href: "/admin/settings", label: "Settings", icon: Settings },
+            { href: "/admin/products?new=1", label: "Add product" },
+            { href: "/admin/news?new=1", label: "Write update" },
+            { href: "/admin/enquiries", label: "Enquiries" },
+            { href: "/admin/settings", label: "Settings" },
           ].map((action) => (
             <Link
               key={action.href}
               href={action.href}
               className="flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl border border-border/70 bg-background px-2 py-2 text-[11px] font-medium text-muted-foreground hover:text-foreground"
             >
-              <action.icon className="h-4 w-4" />
               {action.label}
             </Link>
           ))}

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Download, Share, Plus, CheckCircle2, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -30,7 +29,6 @@ export function InstallButton({
   if (isInstalled) {
     return (
       <span className="inline-flex items-center gap-2 text-sm font-medium text-reda-growth">
-        <CheckCircle2 className="h-4 w-4" />
         App installed
       </span>
     );
@@ -57,7 +55,6 @@ export function InstallButton({
         className={className}
         aria-label={label}
       >
-        <Download className="h-4 w-4" />
         <span className="ml-2">{busy ? "Installing…" : label}</span>
       </Button>
 
@@ -65,7 +62,6 @@ export function InstallButton({
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-lg">
-              <Smartphone className="h-5 w-5 text-reda-growth" />
               Install Reda Supplies
             </DialogTitle>
             <DialogDescription>
@@ -87,16 +83,16 @@ export function InstallButton({
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-reda-soft text-xs font-bold text-reda-primary">
                   2
                 </span>
-                <span className="flex items-center gap-1.5">
-                  Tap the <Share className="h-4 w-4" /> <strong>Share</strong> button in the toolbar.
+                <span>
+                  Tap the <strong>Share</strong> button in the toolbar.
                 </span>
               </li>
               <li className="flex gap-3">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-reda-soft text-xs font-bold text-reda-primary">
                   3
                 </span>
-                <span className="flex items-center gap-1.5">
-                  Choose <Plus className="h-4 w-4" /> <strong>Add to Home Screen</strong>, then tap Add.
+                <span>
+                  Choose <strong>Add to Home Screen</strong>, then tap Add.
                 </span>
               </li>
             </ol>

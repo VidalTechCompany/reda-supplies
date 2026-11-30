@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays } from "lucide-react";
 import { getArticles } from "@/lib/news";
 
 export const metadata = {
@@ -58,7 +57,6 @@ export default async function NewsPage() {
                   </div>
                   <div className="flex flex-col justify-center p-5 sm:p-7">
                     <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                      <CalendarDays className="h-3.5 w-3.5" />
                       {formatDate(lead.publishedAt)}
                     </p>
                     <h2 className="section-heading mt-2 text-2xl font-bold leading-tight sm:text-3xl">
@@ -67,7 +65,6 @@ export default async function NewsPage() {
                     <p className="mt-2 text-sm text-muted-foreground">{lead.excerpt}</p>
                     <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-reda-growth">
                       Read article
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
                 </Link>

@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, Save } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -64,7 +64,7 @@ export function SettingsForm({ settings, canManage }: { settings: SiteSettings; 
       )}
 
       <Button onClick={submit} disabled={pending || !canManage} className="w-full sm:w-auto">
-        {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
+        {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
         Save settings
       </Button>
     </div>

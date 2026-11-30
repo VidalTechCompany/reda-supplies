@@ -3,39 +3,24 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  BarChart3,
-  ChevronRight,
-  ExternalLink,
-  FileText,
-  Images,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  MessageSquare,
-  Package,
-  Settings,
-  Shield,
-  Tags,
-  X,
-} from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/app/admin/login/actions";
 
 const NAV = [
-  { href: "/admin", label: "Overview", icon: LayoutDashboard },
-  { href: "/admin/products", label: "Products", icon: Package },
-  { href: "/admin/categories", label: "Categories", icon: Tags },
-  { href: "/admin/news", label: "News & updates", icon: FileText },
-  { href: "/admin/media", label: "Media library", icon: Images },
-  { href: "/admin/gallery", label: "Gallery", icon: Images },
-  { href: "/admin/quotes", label: "Quote requests", icon: FileText },
-  { href: "/admin/enquiries", label: "Enquiries", icon: MessageSquare },
-  { href: "/admin/users", label: "Users & roles", icon: Shield },
-  { href: "/admin/reports", label: "Reports", icon: BarChart3 },
-  { href: "/admin/settings", label: "Settings", icon: Settings },
-  { href: "/admin/logs", label: "Activity logs", icon: FileText },
+  { href: "/admin", label: "Overview" },
+  { href: "/admin/products", label: "Products" },
+  { href: "/admin/categories", label: "Categories" },
+  { href: "/admin/news", label: "News & updates" },
+  { href: "/admin/media", label: "Media library" },
+  { href: "/admin/gallery", label: "Gallery" },
+  { href: "/admin/quotes", label: "Quote requests" },
+  { href: "/admin/enquiries", label: "Enquiries" },
+  { href: "/admin/users", label: "Users & roles" },
+  { href: "/admin/reports", label: "Reports" },
+  { href: "/admin/settings", label: "Settings" },
+  { href: "/admin/logs", label: "Activity logs" },
 ] as const;
 
 export function AdminShell({
@@ -65,7 +50,6 @@ export function AdminShell({
               : "text-muted-foreground hover:bg-reda-soft hover:text-foreground",
           )}
         >
-          <item.icon className="h-4 w-4 shrink-0" />
           {item.label}
         </Link>
       ))}
@@ -87,7 +71,6 @@ export function AdminShell({
         href="/"
         className="flex min-h-[40px] items-center gap-2 rounded-lg px-3 text-xs font-medium text-muted-foreground hover:text-foreground"
       >
-        <ExternalLink className="h-4 w-4" />
         View website
       </Link>
       <form action={signOut}>
@@ -95,7 +78,6 @@ export function AdminShell({
           type="submit"
           className="flex min-h-[40px] w-full items-center gap-2 rounded-lg px-3 text-xs font-medium text-destructive hover:bg-destructive/10"
         >
-          <LogOut className="h-4 w-4" />
           Sign out
         </button>
       </form>
@@ -133,7 +115,6 @@ export function AdminShell({
             <span className="text-sm font-semibold lg:hidden">Reda Admin</span>
             <span className="hidden items-center gap-1 text-xs text-muted-foreground lg:flex">
               Dashboard
-              <ChevronRight className="h-3 w-3" />
               <span className="font-medium text-foreground">
                 {NAV.find((item) => isActive(item.href))?.label ?? "Overview"}
               </span>

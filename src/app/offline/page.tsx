@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CloudOff, RefreshCw, Sprout, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CONTACT } from "@/lib/pwa/constants";
 
@@ -21,7 +20,6 @@ export default function OfflinePage() {
       />
 
       <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-reda-soft px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-reda-primary">
-        <CloudOff className="h-3.5 w-3.5" />
         Offline
       </span>
 
@@ -37,19 +35,16 @@ export default function OfflinePage() {
       <div className="mt-7 flex w-full max-w-sm flex-col gap-3">
         <Button asChild size="lg" className="w-full">
           <Link href="/products">
-            <Sprout className="mr-2 h-4 w-4" />
             Browse cached products
           </Link>
         </Button>
         <Button asChild variant="outline" size="lg" className="w-full">
           <a href={`tel:${CONTACT.phonePrimary}`}>
-            <Phone className="mr-2 h-4 w-4" />
             Call {CONTACT.phoneDisplay}
           </a>
         </Button>
         <Button asChild variant="ghost" size="lg" className="w-full">
           <Link href="/">
-            <RefreshCw className="mr-2 h-4 w-4" />
             Retry connection
           </Link>
         </Button>

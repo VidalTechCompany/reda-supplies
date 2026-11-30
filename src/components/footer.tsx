@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail } from "lucide-react";
 import { CONTACT } from "@/lib/pwa/constants";
 
 function FacebookIcon() {
@@ -44,16 +44,17 @@ const columns = [
       { name: "Gallery", href: "/gallery" },
     ],
   },
-  {
-    heading: "Support",
-    links: [
-      { name: "Contact us", href: "/contact" },
-      { name: "Care guides", href: "/services" },
-      { name: "Delivery & returns", href: "/legal#delivery" },
-      { name: "Privacy policy", href: "/legal#privacy" },
-      { name: "Terms of service", href: "/legal#terms" },
-    ],
-  },
+{
+      heading: "Support",
+      links: [
+        { name: "Contact us", href: "/contact" },
+        { name: "Care guides", href: "/services" },
+        { name: "Delivery & returns", href: "/legal#delivery" },
+        { name: "Privacy policy", href: "/legal#privacy" },
+        { name: "Terms of service", href: "/legal#terms" },
+        { name: "Staff login", href: "/admin/login" },
+      ],
+    },
 ];
 
 export function Footer() {
@@ -146,11 +147,9 @@ export function Footer() {
 
         <div className="grid gap-4 border-t border-border/70 py-6 sm:grid-cols-3">
           <div className="flex items-start gap-2.5 text-sm text-muted-foreground">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-reda-growth" />
             <span>{CONTACT.location}</span>
           </div>
           <div className="flex items-start gap-2.5 text-sm text-muted-foreground">
-            <Phone className="mt-0.5 h-4 w-4 shrink-0 text-reda-growth" />
             <span className="flex flex-col">
               <a href={`tel:${CONTACT.phonePrimary}`} className="hover:text-reda-growth">
                 {CONTACT.phoneDisplay}
@@ -161,7 +160,6 @@ export function Footer() {
             </span>
           </div>
           <div className="flex items-start gap-2.5 text-sm text-muted-foreground">
-            <Mail className="mt-0.5 h-4 w-4 shrink-0 text-reda-growth" />
             <a href={`mailto:${CONTACT.email}`} className="hover:text-reda-growth">
               {CONTACT.email}
             </a>
@@ -180,6 +178,9 @@ export function Footer() {
             </Link>
             <Link href="/legal#terms" className="hover:text-reda-growth">
               Terms
+            </Link>
+            <Link href="/admin/login" className="hover:text-reda-growth">
+              Staff login
             </Link>
           </div>
         </div>

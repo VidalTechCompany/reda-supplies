@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronDown, MessageCircle, Phone, StickyNote } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
@@ -153,7 +153,6 @@ export function EnquiriesManager({
                 <div className="grid grid-cols-2 gap-2">
                   <Button asChild variant="outline" size="sm" className="h-10">
                     <a href={`tel:${enquiry.phone}`}>
-                      <Phone className="mr-1.5 h-4 w-4" />
                       Call
                     </a>
                   </Button>
@@ -163,7 +162,6 @@ export function EnquiriesManager({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <MessageCircle className="mr-1.5 h-4 w-4" />
                       WhatsApp
                     </a>
                   </Button>
@@ -204,10 +202,9 @@ export function EnquiriesManager({
                 </div>
 
                 <div className="space-y-2">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
-                    <StickyNote className="h-3.5 w-3.5" />
-                    Follow-up notes
-                  </p>
+<p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                      Internal notes
+                    </p>
                   {(notes[enquiry.id] ?? []).length === 0 ? (
                     <p className="text-xs text-muted-foreground">No notes yet.</p>
                   ) : (

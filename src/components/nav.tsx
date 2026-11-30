@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileText, Menu, Phone, ShoppingCart, X } from "lucide-react";
+import { Menu, Phone, ShoppingCart, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -81,7 +81,6 @@ export function Navbar() {
               className="btn-shine hidden h-10 rounded-full px-4 text-[11px] font-semibold uppercase tracking-[0.14em] sm:inline-flex"
             >
               <Link href="/quote">
-                <FileText className="mr-1.5 h-4 w-4" />
                 Request a Quote
               </Link>
             </Button>
@@ -217,13 +216,11 @@ export function Navbar() {
                 <div className="space-y-3 border-t border-border p-4 pb-safe">
                   <Button asChild className="w-full">
                     <Link href="/quote">
-                      <FileText className="mr-2 h-4 w-4" />
                       Request a Quote
                     </Link>
                   </Button>
                   <Button asChild variant="outline" className="w-full">
                     <a href={`tel:${CONTACT.phonePrimary}`}>
-                      <Phone className="mr-2 h-4 w-4" />
                       Call {CONTACT.phoneDisplay}
                     </a>
                   </Button>

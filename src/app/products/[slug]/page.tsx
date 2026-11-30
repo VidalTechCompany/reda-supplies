@@ -1,7 +1,7 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, MessageCircle, Phone, ShieldCheck, Truck } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductCard } from "@/components/product-card";
@@ -105,13 +105,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <div className="mt-4 grid grid-cols-2 gap-3">
               <Button asChild variant="outline" size="lg" className="w-full">
                 <a href={`tel:${CONTACT.phonePrimary}`}>
-                  <Phone className="mr-2 h-4 w-4" />
                   Call
                 </a>
               </Button>
               <Button asChild variant="outline" size="lg" className="w-full">
                 <a href={`${WHATSAPP_URL}?text=${enquiryText}`} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="mr-2 h-4 w-4" />
                   WhatsApp
                 </a>
               </Button>
@@ -135,11 +133,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
             <div className="mt-4 space-y-2 text-xs text-muted-foreground">
               <p className="flex items-center gap-2">
-                <Truck className="h-4 w-4 text-reda-growth" />
                 Nationwide delivery across all 47 counties
               </p>
               <p className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-reda-growth" />
                 Disease-free and hardened before dispatch
               </p>
             </div>

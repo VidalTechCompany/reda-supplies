@@ -1,6 +1,5 @@
 ﻿import Image from "next/image";
 import Link from "next/link";
-import { Leaf, Truck, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -93,9 +92,6 @@ export default function AboutPage() {
 
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="shrink-0 w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                    <Leaf className="h-5 w-5" />
-                  </div>
                   <div>
                     <h3 className="text-lg font-bold text-dark-text">Grafted for early fruiting</h3>
                     <p className="text-muted-foreground text-sm">
@@ -106,9 +102,6 @@ export default function AboutPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="shrink-0 w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                    <Truck className="h-5 w-5" />
-                  </div>
                   <div>
                     <h3 className="text-lg font-bold text-dark-text">Nationwide delivery</h3>
                     <p className="text-muted-foreground text-sm">
@@ -119,9 +112,6 @@ export default function AboutPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="shrink-0 w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                    <ShieldCheck className="h-5 w-5" />
-                  </div>
                   <div>
                     <h3 className="text-lg font-bold text-dark-text">Expert planting support</h3>
                     <p className="text-muted-foreground text-sm">

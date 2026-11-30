@@ -2,7 +2,6 @@
 
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Shield } from "lucide-react";
 import { toast } from "@/components/ui/toast";
 import { setUserRole } from "@/app/admin/actions";
 import type { AdminProfile } from "@/lib/admin/data";
@@ -78,7 +77,6 @@ export function UsersManager({
 export function RolesNotice() {
   return (
     <p className="flex items-start gap-2 rounded-xl bg-reda-soft p-3 text-xs text-reda-charcoal">
-      <Shield className="mt-0.5 h-4 w-4 shrink-0 text-reda-growth" />
       Roles are enforced in Supabase with row level security. Only administrators can
       change roles, and nobody can change their own role.
     </p>

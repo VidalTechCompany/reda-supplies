@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BadgeCheck, ClipboardList, Leaf, MapPinned, Sprout, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const metadata = {
@@ -11,37 +10,31 @@ export const metadata = {
 
 const services = [
   {
-    icon: Sprout,
     title: "Seedling supply",
     description:
       "Grafted and indigenous tree, fruit and vegetable seedlings raised in our own nursery, hardened and ready for your site.",
   },
   {
-    icon: BadgeCheck,
     title: "Grafting & propagation",
     description:
       "True-to-type grafting for avocado, mango, macadamia and citrus, with quality checks at every stage.",
   },
   {
-    icon: ClipboardList,
     title: "Agronomy support",
     description:
       "Soil, spacing, nutrition and pest guidance from our technical team, tailored to your county and rainfall.",
   },
   {
-    icon: MapPinned,
     title: "Reforestation planning",
     description:
       "Species selection and planting plans for farm forestry, windbreaks and community reforestation projects.",
   },
   {
-    icon: Leaf,
     title: "Landscaping & hedges",
     description:
       "Indoor plants, hedges, flowers and ornamental trees for homes, institutions and commercial premises.",
   },
   {
-    icon: Truck,
     title: "Nationwide delivery",
     description:
       "Careful packing and delivery to all 47 counties, timed around your planting season.",
@@ -82,10 +75,7 @@ export default function ServicesPage() {
                 key={service.title}
                 className="rounded-2xl border border-border/70 bg-card p-5 transition-colors hover:border-reda-growth/40"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-reda-soft text-reda-primary">
-                  <service.icon className="h-5 w-5" />
-                </span>
-                <h2 className="mt-3 text-lg font-semibold">{service.title}</h2>
+                <h2 className="text-lg font-semibold">{service.title}</h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
               </div>
             ))}

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CONTACT, WHATSAPP_URL } from "@/lib/pwa/constants";
 
@@ -21,10 +20,7 @@ export default async function QuoteSuccessPage({
     <div className="flex flex-1 flex-col">
       <section className="border-b border-border/70 bg-gradient-earth">
         <div className="mx-auto max-w-3xl px-4 py-10 text-center sm:px-6 sm:py-14 lg:px-8">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-reda-soft text-reda-growth">
-            <CheckCircle2 className="h-8 w-8" />
-          </span>
-          <h1 className="text-fluid-section mt-4 font-bold tracking-tight">Quotation request received</h1>
+          <h1 className="text-fluid-section font-bold tracking-tight">Quotation request received</h1>
           <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
             Thank you. Our team will confirm availability, pricing and the best planting window for your area
             within 24 hours.
@@ -57,7 +53,6 @@ export default async function QuoteSuccessPage({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle className="mr-2 h-4 w-4" />
                 Chat on WhatsApp
               </a>
             </Button>

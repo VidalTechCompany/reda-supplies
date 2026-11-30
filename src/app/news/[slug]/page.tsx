@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarDays, User } from "lucide-react";
 import { getArticleBySlug, getRelatedArticles } from "@/lib/news";
 import { ShareButtons } from "@/components/share-buttons";
 
@@ -42,7 +41,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           href="/news"
           className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-reda-growth"
         >
-          <ArrowLeft className="h-4 w-4" />
           All updates
         </Link>
       </div>
@@ -52,7 +50,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
           <span className="flex items-center gap-1.5">
-            <CalendarDays className="h-3.5 w-3.5" />
             {new Date(article.publishedAt).toLocaleDateString("en-KE", {
               day: "numeric",
               month: "long",
@@ -60,7 +57,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             })}
           </span>
           <span className="flex items-center gap-1.5">
-            <User className="h-3.5 w-3.5" />
             {article.author}
           </span>
         </div>

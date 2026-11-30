@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { PackageSearch, Search, SlidersHorizontal, X } from "lucide-react";
+import { Search, SlidersHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ProductCard } from "@/components/product-card";
@@ -201,10 +201,7 @@ export function ProductCatalogue({ products }: { products: Seedling[] }) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border py-16 text-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-reda-soft text-reda-primary">
-                <PackageSearch className="h-6 w-6" />
-              </span>
-              <p className="mt-3 font-semibold">No seedlings match your filters</p>
+              <p className="font-semibold">No seedlings match your filters</p>
               <p className="mt-1 max-w-sm text-sm text-muted-foreground">
                 Try a different search or clear the filters to see the full catalogue.
               </p>

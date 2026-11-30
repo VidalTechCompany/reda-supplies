@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight, Tags } from "lucide-react";
 import { getProducts } from "@/lib/catalog";
 import { CATEGORIES } from "@/lib/data";
 
@@ -26,16 +25,12 @@ export default async function AdminCategoriesPage() {
                 href={`/admin/products`}
                 className="flex min-h-[64px] items-center gap-3 rounded-2xl border border-border/70 bg-card p-3.5 hover:border-reda-growth/40"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-reda-soft text-reda-primary">
-                  <Tags className="h-5 w-5" />
-                </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold">{category.label}</span>
                   <span className="block text-xs text-muted-foreground">
                     {count} product{count !== 1 ? "s" : ""} · /{category.value}
                   </span>
                 </span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
               </Link>
             </li>
           );

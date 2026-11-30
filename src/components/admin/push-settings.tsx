@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Bell, BellOff, Loader2, Send } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 
@@ -138,18 +138,16 @@ export function PushSettings({ canSend }: { canSend: boolean }) {
       <div className="flex flex-col gap-2 sm:flex-row">
         {subscribed ? (
           <Button variant="outline" onClick={disable} disabled={busy} className="h-10">
-            <BellOff className="mr-2 h-4 w-4" />
             Disable
           </Button>
         ) : (
           <Button onClick={enable} disabled={busy || !supported} className="h-10">
-            {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Bell className="mr-2 h-4 w-4" />}
+            {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
             Enable notifications
           </Button>
         )}
         {canSend && (
           <Button variant="outline" onClick={sendTest} disabled={busy} className="h-10">
-            <Send className="mr-2 h-4 w-4" />
             Send test
           </Button>
         )}

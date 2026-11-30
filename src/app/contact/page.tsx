@@ -1,5 +1,4 @@
 ﻿import Link from "next/link";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ContactForm } from "./form";
 import { CONTACT, WHATSAPP_URL } from "@/lib/pwa/constants";
@@ -12,28 +11,24 @@ export const metadata = {
 
 const channels = [
   {
-    icon: Phone,
     title: "Call us",
     lines: [CONTACT.phoneDisplay, "+254 768 341 585"],
     href: `tel:${CONTACT.phonePrimary}`,
     action: "Call now",
   },
   {
-    icon: MessageCircle,
     title: "WhatsApp",
     lines: ["Chat with our sales team", "Fastest response during office hours"],
     href: `${WHATSAPP_URL}?text=${encodeURIComponent("Hello Reda Supplies, I would like to enquire about seedlings.")}`,
     action: "Open WhatsApp",
   },
   {
-    icon: Mail,
     title: "Email us",
     lines: [CONTACT.email],
     href: `mailto:${CONTACT.email}`,
     action: "Send email",
   },
   {
-    icon: MapPin,
     title: "Visit the nursery",
     lines: [CONTACT.location],
     href: "https://www.google.com/maps/search/?api=1&query=Makutano+Rukanga+Kenya",
@@ -66,10 +61,7 @@ export default function ContactPage() {
                 rel={channel.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 className="group flex flex-col rounded-2xl border border-border/70 bg-card p-4 transition-colors hover:border-reda-growth/40"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-reda-soft text-reda-primary">
-                  <channel.icon className="h-5 w-5" />
-                </span>
-                <p className="mt-3 font-semibold">{channel.title}</p>
+                <p className="font-semibold">{channel.title}</p>
                 <div className="mt-1 flex-1 space-y-0.5 text-sm text-muted-foreground">
                   {channel.lines.map((line) => (
                     <p key={line}>{line}</p>
@@ -101,7 +93,6 @@ export default function ContactPage() {
                   </li>
                 </ul>
                 <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <Clock className="h-3.5 w-3.5" />
                   All times are East Africa Time (UTC+3).
                 </p>
               </div>

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ArrowRight, CheckCircle2, CloudOff, Loader2, Lock, Save, ShoppingBag } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -135,10 +135,7 @@ export function QuoteForm() {
   if (hydrated && itemCount === 0 && state.status !== "success") {
     return (
       <div className="rounded-2xl border border-dashed border-border py-14 text-center">
-        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-reda-soft text-reda-primary">
-          <ShoppingBag className="h-6 w-6" />
-        </span>
-        <p className="mt-3 font-semibold">Your cart is empty</p>
+        <p className="font-semibold">Your cart is empty</p>
         <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
           Add seedlings to your cart, then come back to request a quotation.
         </p>
@@ -272,11 +269,6 @@ export function QuoteForm() {
                 : "flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
             }
           >
-            {state.status === "success" ? (
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-            ) : (
-              <CloudOff className="mt-0.5 h-4 w-4 shrink-0" />
-            )}
             <div>
               <p>{state.message}</p>
               {state.reference && <p className="mt-1 font-mono text-xs text-muted-foreground">Reference: {state.reference}</p>}
@@ -297,16 +289,12 @@ export function QuoteForm() {
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 Sending…
               </>
-            ) : (
-              <>
-                Send quotation request
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </>
-            )}
+) : (
+                "Send quotation request"
+              )}
           </Button>
           {!isOnline && lastValues === null && (
             <Button type="button" variant="outline" size="lg" onClick={handleSaveDraft} className="w-full">
-              <Save className="mr-2 h-4 w-4" />
               Save draft on this device
             </Button>
           )}
@@ -329,13 +317,11 @@ export function QuoteForm() {
 
         {consent && state.status !== "success" && (
           <Button type="button" variant="ghost" size="sm" onClick={handleSaveDraft} className="w-full">
-            <Save className="mr-2 h-4 w-4" />
             Save draft
           </Button>
         )}
 
         <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
-          <Lock className="h-3 w-3" />
           Your details stay private. No spam, ever.
         </p>
       </form>
