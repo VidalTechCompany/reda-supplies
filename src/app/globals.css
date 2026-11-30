@@ -1,0 +1,635 @@
+@import "tailwindcss";
+
+/* ============================================================
+   REDA SUPPLIES — Mobile-first design system
+   Brand: Deep Reda Green #193B18 · Reda Leaf Green #83C629
+          Growth Green #477A35 · Natural White #F5F8F2
+          Soft Green #E9F0E5 · Charcoal Green #263326
+   ============================================================ */
+
+:root {
+  /* Brand palette */
+  --reda-primary: #193b18;
+  --reda-accent: #83c629;
+  --reda-growth: #477a35;
+  --reda-background: #f5f8f2;
+  --reda-soft: #e9f0e5;
+  --reda-text: #263326;
+
+  /* Semantic light theme */
+  --background: var(--reda-background);
+  --foreground: var(--reda-text);
+  --card: #ffffff;
+  --card-foreground: var(--reda-text);
+  --primary: var(--reda-primary);
+  --primary-foreground: #f5f8f2;
+  --secondary: var(--reda-accent);
+  --secondary-foreground: #193b18;
+  --muted: var(--reda-soft);
+  --muted-foreground: #5a6b57;
+  --accent: var(--reda-growth);
+  --accent-foreground: #f5f8f2;
+  --popover: #ffffff;
+  --popover-foreground: var(--reda-text);
+  --border: #d7e2d2;
+  --input: #c9d8c4;
+  --ring: var(--reda-growth);
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --success: #477a35;
+  --warning: #8a6d1f;
+
+  /* Radii */
+  --radius: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+
+  /* Gradients */
+  --gradient-hero: linear-gradient(160deg, hsl(118 42% 16% / 0.92), hsl(118 42% 16% / 0.45));
+  --gradient-earth: linear-gradient(180deg, #f5f8f2, #e9f0e5);
+  --gradient-card: linear-gradient(145deg, #ffffff, #f7faf4);
+  --gradient-green: linear-gradient(135deg, var(--reda-primary), var(--reda-growth));
+  --gradient-leaf: linear-gradient(135deg, var(--reda-growth), var(--reda-accent));
+
+  /* Shadows */
+  --shadow-leaf: 0 20px 25px -5px hsl(118 42% 16% / 0.1), 0 10px 10px -5px hsl(118 42% 16% / 0.04);
+  --shadow-lift: 0 25px 50px -12px hsl(118 42% 16% / 0.15);
+  --shadow-soft: 0 8px 30px hsl(0 0% 0% / 0.08);
+
+  /* Motion */
+  --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --header-height: 3.5rem;
+  --bottom-nav-height: 4rem;
+  --touch-target: 44px;
+}
+
+.dark {
+  --background: #0f1a0e;
+  --foreground: #eef4ea;
+  --card: #152213;
+  --card-foreground: #eef4ea;
+  --primary: #83c629;
+  --primary-foreground: #0f1a0e;
+  --secondary: #477a35;
+  --secondary-foreground: #f5f8f2;
+  --muted: #1c2b18;
+  --muted-foreground: #a9bba4;
+  --accent: #83c629;
+  --accent-foreground: #0f1a0e;
+  --popover: #152213;
+  --popover-foreground: #eef4ea;
+  --border: #2a3b25;
+  --input: #2f4429;
+  --ring: #83c629;
+
+  --gradient-hero: linear-gradient(160deg, hsl(118 45% 10% / 0.95), hsl(118 42% 16% / 0.6));
+  --gradient-earth: linear-gradient(180deg, #0f1a0e, #152213);
+  --gradient-card: linear-gradient(145deg, #152213, #111d10);
+  --shadow-leaf: 0 20px 25px -5px hsl(0 0% 0% / 0.35), 0 10px 10px -5px hsl(0 0% 0% / 0.2);
+  --shadow-lift: 0 25px 50px -12px hsl(0 0% 0% / 0.45);
+  --shadow-soft: 0 8px 30px hsl(0 0% 0% / 0.3);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  /* Official brand colours as first-class utilities */
+  --color-reda-primary: var(--reda-primary);
+  --color-reda-accent: var(--reda-accent);
+  --color-reda-growth: var(--reda-growth);
+  --color-reda-natural: var(--reda-background);
+  --color-reda-soft: var(--reda-soft);
+  --color-reda-charcoal: var(--reda-text);
+
+  /* Backwards-compatible aliases: legacy accent names resolve to brand greens
+     so no orange / terracotta / gold can ever render. */
+  --color-dark-text: var(--reda-text);
+  --color-forest-green: var(--reda-primary);
+  --color-deep-green: var(--reda-primary);
+  --color-agri-green: var(--reda-growth);
+  --color-growth-green: var(--reda-growth);
+  --color-harvest-gold: var(--reda-accent);
+  --color-terracotta: var(--reda-growth);
+  --color-moss: var(--reda-growth);
+  --color-sage: var(--reda-soft);
+  --color-warm-ivory: var(--reda-background);
+
+  --radius: var(--radius);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+
+  --font-sans: var(--font-geist), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-brand: var(--font-jakarta), system-ui, sans-serif;
+
+  --shadow-leaf: var(--shadow-leaf);
+  --shadow-lift: var(--shadow-lift);
+  --shadow-soft: var(--shadow-soft);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+/* Respect the installed-app safe areas (notches, home indicator) */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.px-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+.mb-safe {
+  margin-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Content must clear the fixed mobile bottom navigation */
+.pb-bottom-nav {
+  padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 1rem);
+}
+
+@media (min-width: 768px) {
+  .pb-bottom-nav {
+    padding-bottom: 1rem;
+  }
+}
+
+/* Comfortable tap targets (>= 44px) without visual bulk */
+.touch-target {
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+}
+
+/* Mobile-first section rhythm */
+.section-padding {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .section-padding {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+.section-container {
+  position: relative;
+  z-index: 10;
+}
+
+/* Fluid display type: readable on 320px, confident on 1440px */
+.display-font,
+.section-heading {
+  font-family: var(--font-fraunces), Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.text-fluid-hero {
+  font-size: clamp(1.9rem, 8.5vw, 4.5rem);
+  line-height: 1.08;
+}
+
+.text-fluid-section {
+  font-size: clamp(1.5rem, 5.5vw, 2.75rem);
+  line-height: 1.15;
+}
+
+/* Brand wordmark */
+.brand-serif {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+.brand-sans {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+/* ===== Surfaces ===== */
+.glass-card {
+  background: hsl(0 0% 100% / 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid hsl(0 0% 100% / 0.4);
+  box-shadow: var(--shadow-soft);
+}
+
+.dark .glass-card {
+  background: hsl(118 45% 10% / 0.7);
+  border: 1px solid hsl(86 40% 25% / 0.4);
+}
+
+.gradient-text {
+  background: var(--gradient-leaf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-accent-text {
+  background: var(--gradient-leaf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient-earth {
+  background-image: var(--gradient-earth);
+}
+
+.bg-gradient-card {
+  background-image: var(--gradient-card);
+}
+
+.bg-gradient-hero {
+  background-image: var(--gradient-hero);
+}
+
+.bg-gradient-green {
+  background-image: var(--gradient-green);
+}
+
+.bg-gradient-accent {
+  background-image: var(--gradient-leaf);
+}
+
+.hover-lift {
+  transition: var(--transition-smooth);
+}
+
+@media (hover: hover) {
+  .hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
+  }
+  .hover-scale:hover {
+    transform: scale(1.03);
+  }
+}
+
+.hover-scale {
+  transition: var(--transition-smooth);
+}
+
+.stat-card {
+  transition: var(--transition-smooth);
+}
+
+@media (hover: hover) {
+  .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+/* ===== Motion (subtle, disabled for reduced-motion users) ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out both;
+}
+.fade-in-delay {
+  animation: fadeIn 0.5s ease-out 0.1s both;
+}
+.fade-in-delay-2 {
+  animation: fadeIn 0.5s ease-out 0.2s both;
+}
+.slide-up {
+  animation: slideUp 0.5s ease-out both;
+}
+.slide-up-delay {
+  animation: slideUp 0.5s ease-out 0.1s both;
+}
+.slide-up-delay-2 {
+  animation: slideUp 0.5s ease-out 0.2s both;
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+.animate-float-delayed {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: 2s;
+}
+.animate-float-delayed-2 {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: 4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== Decorative brand leaves ===== */
+.leaf-decoration {
+  position: absolute;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.leaf-top-left {
+  top: -60px;
+  left: -60px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, var(--reda-accent) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(24px);
+}
+
+.leaf-bottom-right {
+  bottom: -80px;
+  right: -80px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, var(--reda-primary) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(32px);
+}
+
+.leaf-top-right {
+  top: -40px;
+  right: -40px;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, var(--reda-growth) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(20px);
+}
+
+/* ===== Badges ===== */
+.category-badge,
+.new-badge,
+.bestseller-badge {
+  position: absolute;
+  z-index: 10;
+  top: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-soft);
+}
+
+.category-badge {
+  left: 0.5rem;
+  background: hsl(0 0% 100% / 0.9);
+  color: var(--reda-primary);
+}
+
+.new-badge {
+  right: 0.5rem;
+  background: var(--reda-accent);
+  color: var(--reda-primary);
+}
+
+.bestseller-badge {
+  right: 0.5rem;
+  background: var(--reda-primary);
+  color: var(--reda-natural);
+}
+
+.dark .category-badge {
+  background: hsl(118 45% 10% / 0.9);
+  color: var(--reda-accent);
+}
+
+/* ===== Prices ===== */
+.price-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.price-current {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.price-old {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+
+/* ===== Forms ===== */
+.input-focus-ring {
+  transition: var(--transition-smooth);
+}
+
+.input-focus-ring:focus-within {
+  box-shadow: 0 0 0 3px hsl(86 66% 47% / 0.18);
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    hsl(0 0% 100% / 0.25) 50%,
+    transparent 100%
+  );
+  transform: rotate(30deg);
+  transition: 0.6s;
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .btn-shine:hover::before {
+    left: 150%;
+    transition: 0.6s;
+    opacity: 1;
+  }
+}
+
+/* ===== Media ===== */
+.card-image-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+.card-image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 55%, hsl(0 0% 0% / 0.4) 100%);
+  opacity: 0.5;
+  transition: var(--transition-smooth);
+  pointer-events: none;
+}
+
+.image-mask {
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* ===== Utilities ===== */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Horizontal snap rows (categories, gallery) */
+.snap-row {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.5rem;
+}
+
+.snap-row > * {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+
+/* Rich text (Tiptap) output */
+.prose-reda {
+  color: var(--foreground);
+  line-height: 1.75;
+}
+
+.prose-reda h2 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose-reda h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose-reda p {
+  margin-bottom: 1rem;
+}
+
+.prose-reda ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.prose-reda a {
+  color: var(--reda-growth);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-reda img {
+  border-radius: var(--radius-xl);
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+}

@@ -1,0 +1,74 @@
+import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/catalog";
+import { SEED_ARTICLES, type Article } from "@/lib/news-data";
+
+type ArticleRow = {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  content: string | null;
+  cover_image: string | null;
+  author: string | null;
+  published_at: string | null;
+  status: string | null;
+  tags: string[] | null;
+};
+
+function mapRow(row: ArticleRow): Article {
+  return {
+    id: row.id,
+    title: row.title,
+    slug: row.slug,
+    excerpt: row.excerpt ?? "",
+    content: row.content ?? "",
+    coverImage: row.cover_image ?? "/agricultural-field.jpg",
+    author: row.author ?? "Reda Supplies",
+    publishedAt: row.published_at ?? new Date().toISOString(),
+    status: row.status === "draft" ? "draft" : "published",
+    tags: row.tags ?? [],
+  };
+}
+
+export async function getArticles(limit = 12): Promise<Article[]> {
+  if (!isSupabaseConfigured()) return SEED_ARTICLES.slice(0, limit);
+
+  try {
+    const supabase = await createServerSupabaseClient();
+    const { data, error } = await supabase
+      .from("articles")
+      .select("*")
+      .eq("status", "published")
+      .order("published_at", { ascending: false })
+      .limit(limit);
+    if (error || !data) return SEED_ARTICLES.slice(0, limit);
+    return (data as ArticleRow[]).map(mapRow);
+  } catch {
+    return SEED_ARTICLES.slice(0, limit);
+  }
+}
+
+export async function getArticleBySlug(slug: string): Promise<Article | null> {
+  if (!isSupabaseConfigured()) {
+    return SEED_ARTICLES.find((article) => article.slug === slug) ?? null;
+  }
+
+  try {
+    const supabase = await createServerSupabaseClient();
+    const { data, error } = await supabase
+      .from("articles")
+      .select("*")
+      .eq("slug", slug)
+      .eq("status", "published")
+      .maybeSingle();
+    if (error || !data) return null;
+    return mapRow(data as ArticleRow);
+  } catch {
+    return SEED_ARTICLES.find((article) => article.slug === slug) ?? null;
+  }
+}
+
+export async function getRelatedArticles(slug: string, limit = 3): Promise<Article[]> {
+  const articles = await getArticles(limit + 1);
+  return articles.filter((article) => article.slug !== slug).slice(0, limit);
+}

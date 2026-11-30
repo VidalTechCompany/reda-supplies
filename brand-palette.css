@@ -1,0 +1,22 @@
+/* ============================================================
+   REDA SUPPLIES — Official Brand Colour Palette
+   Approximate colours derived from the supplied logo.
+   Use the original logo file as the final colour reference.
+   ============================================================ */
+
+:root {
+  /* Primary brand colours */
+  --reda-primary: #193b18; /* Deep Reda Green  — primary brand colour  */
+  --reda-accent: #83c629;  /* Reda Leaf Green  — primary accent colour  */
+
+  /* Supporting colours */
+  --reda-growth: #477a35;     /* Growth Green   */
+  --reda-background: #f5f8f2; /* Natural White  */
+  --reda-soft: #e9f0e5;       /* Soft Green     */
+  --reda-text: #263326;       /* Charcoal Green */
+}
+
+/* Recommended application ratio:
+   55% Natural White · 25% Deep Reda Green · 10% Soft Green
+    7% Growth Green   ·  3% Reda Leaf Green
+*/
