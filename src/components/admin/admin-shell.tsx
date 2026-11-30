@@ -30,6 +30,7 @@ const NAV = [
   { href: "/admin/news", label: "News & updates", icon: FileText },
   { href: "/admin/media", label: "Media library", icon: Images },
   { href: "/admin/gallery", label: "Gallery", icon: Images },
+  { href: "/admin/quotes", label: "Quote requests", icon: FileText },
   { href: "/admin/enquiries", label: "Enquiries", icon: MessageSquare },
   { href: "/admin/users", label: "Users & roles", icon: Shield },
   { href: "/admin/reports", label: "Reports", icon: BarChart3 },

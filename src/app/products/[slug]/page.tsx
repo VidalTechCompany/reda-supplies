@@ -5,6 +5,7 @@ import { ChevronRight, MessageCircle, Phone, ShieldCheck, Truck } from "lucide-r
 import { Button } from "@/components/ui/button";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductCard } from "@/components/product-card";
+import { AddToCart } from "@/components/add-to-cart";
 import { ContactForm } from "@/app/contact/form";
 import { getProductBySlug, getRelatedProducts } from "@/lib/catalog";
 import { formatKES } from "@/lib/data";
@@ -99,10 +100,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{product.shortDescription}</p>
 
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <Button asChild size="lg" className="col-span-2 w-full">
-                <a href="#enquire">Enquire about this product</a>
-              </Button>
+            <AddToCart seedling={product} />
+
+            <div className="mt-4 grid grid-cols-2 gap-3">
               <Button asChild variant="outline" size="lg" className="w-full">
                 <a href={`tel:${CONTACT.phonePrimary}`}>
                   <Phone className="mr-2 h-4 w-4" />

@@ -1,14 +1,36 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
-import type { CartItem, Seedling } from "@/lib/data";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useReducer,
+  useState,
+} from "react";
+import type { CartLine, Seedling } from "@/lib/data";
+import {
+  cartItemCount,
+  cartReducer,
+  cartSubtotal,
+  lineKey,
+  loadCart,
+  saveCart,
+  type CartAction,
+} from "@/lib/cart";
 
 interface CartContextType {
-  items: CartItem[];
-  addItem: (seedling: Seedling) => void;
-  removeItem: (seedlingId: string) => void;
-  updateQuantity: (seedlingId: string, quantity: number) => void;
+  items: CartLine[];
+  /** True once the persisted cart has been restored (avoids SSR mismatch). */
+  hydrated: boolean;
+  addItem: (seedling: Seedling, variant?: string, quantity?: number) => void;
+  removeItem: (id: string, variant?: string) => void;
+  updateQuantity: (id: string, quantity: number, variant?: string) => void;
+  increment: (id: string, variant?: string, amount?: number) => void;
+  decrement: (id: string, variant?: string, amount?: number) => void;
   clearCart: () => void;
+  setAvailability: (availability: Record<string, CartLine["unavailableReason"] | undefined>) => void;
   itemCount: number;
   subtotal: number;
 }
@@ -16,48 +38,68 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
+  const [items, dispatch] = useReducer(cartReducer, [] as CartLine[]);
+  const [hydrated, setHydrated] = useState(false);
 
-  const addItem = useCallback((seedling: Seedling) => {
-    setItems((prev) => {
-      const existing = prev.find((i) => i.seedling.id === seedling.id);
-      if (existing) {
-        return prev.map((i) =>
-          i.seedling.id === seedling.id ? { ...i, quantity: i.quantity + 1 } : i
-        );
-      }
-      return [...prev, { seedling, quantity: 1 }];
-    });
+  // Restore the persisted cart once, after mount (keeps SSR markup stable).
+  useEffect(() => {
+    dispatch({ type: "hydrate", lines: loadCart() });
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration flag
+    setHydrated(true);
   }, []);
 
-  const removeItem = useCallback((seedlingId: string) => {
-    setItems((prev) => prev.filter((i) => i.seedling.id !== seedlingId));
+  // Persist on every change, but only after hydration to avoid clobbering storage.
+  useEffect(() => {
+    if (!hydrated) return;
+    saveCart(items);
+  }, [items, hydrated]);
+
+  const addItem = useCallback((seedling: Seedling, variant?: string, quantity = 1) => {
+    dispatch({ type: "add", seedling, variant, quantity } satisfies CartAction);
   }, []);
 
-  const updateQuantity = useCallback((seedlingId: string, quantity: number) => {
-    setItems((prev) =>
-      prev
-        .map((i) =>
-          i.seedling.id === seedlingId ? { ...i, quantity } : i
-        )
-        .filter((i) => i.quantity > 0)
-    );
+  const removeItem = useCallback((id: string, variant?: string) => {
+    dispatch({ type: "remove", id, variant: variant ?? "" });
   }, []);
 
-  const clearCart = useCallback(() => {
-    setItems([]);
+  const updateQuantity = useCallback((id: string, quantity: number, variant?: string) => {
+    dispatch({ type: "setQuantity", id, variant: variant ?? "", quantity });
   }, []);
 
-  const itemCount = useMemo(() => items.reduce((sum, i) => sum + i.quantity, 0), [items]);
+  const increment = useCallback((id: string, variant?: string, amount = 1) => {
+    dispatch({ type: "increment", id, variant: variant ?? "", amount });
+  }, []);
 
-  const subtotal = useMemo(
-    () => items.reduce((sum, i) => sum + i.seedling.price * i.quantity, 0),
-    [items]
+  const decrement = useCallback((id: string, variant?: string, amount = 1) => {
+    dispatch({ type: "decrement", id, variant: variant ?? "", amount });
+  }, []);
+
+  const clearCart = useCallback(() => dispatch({ type: "clear" }), []);
+
+  const setAvailability = useCallback(
+    (availability: Record<string, CartLine["unavailableReason"] | undefined>) =>
+      dispatch({ type: "setAvailability", availability }),
+    [],
   );
 
-  const value = useMemo(
-    () => ({ items, addItem, removeItem, updateQuantity, clearCart, itemCount, subtotal }),
-    [items, addItem, removeItem, updateQuantity, clearCart, itemCount, subtotal]
+  const itemCount = useMemo(() => cartItemCount(items), [items]);
+  const subtotal = useMemo(() => cartSubtotal(items), [items]);
+
+  const value = useMemo<CartContextType>(
+    () => ({
+      items,
+      hydrated,
+      addItem,
+      removeItem,
+      updateQuantity,
+      increment,
+      decrement,
+      clearCart,
+      setAvailability,
+      itemCount,
+      subtotal,
+    }),
+    [items, hydrated, addItem, removeItem, updateQuantity, increment, decrement, clearCart, setAvailability, itemCount, subtotal],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
@@ -70,3 +112,5 @@ export function useCart() {
   }
   return context;
 }
+
+export { lineKey };

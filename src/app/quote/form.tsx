@@ -1,58 +1,66 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
-import { useSearchParams } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ArrowRight, CheckCircle2, CloudOff, Loader2, Lock, Save } from "lucide-react";
+import { ArrowRight, CheckCircle2, CloudOff, Loader2, Lock, Save, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/components/ui/toast";
-import { submitQuote } from "@/app/actions/quote";
-import { IDLE_STATE, type ActionState } from "@/lib/validation";
+import { submitQuotation } from "@/app/actions/quotation";
+import { IDLE_STATE, quotationSchema, type ActionState } from "@/lib/validation";
+import { useCart } from "@/components/cart-provider";
+import { cartToRequestItems, lineKey } from "@/lib/cart";
+import { formatKES } from "@/lib/data";
 import { usePwa } from "@/components/pwa/pwa-provider";
 import { clearEnquiryDraft, getEnquiryDraft, saveEnquiryDraft, type EnquiryDraft } from "@/lib/pwa/drafts";
 
-const schema = z.object({
-  fullName: z.string().trim().min(2, "Please enter your full name").max(120),
-  phone: z.string().trim().regex(/^[+()\d\s-]{7,20}$/, "Enter a valid phone number"),
-  email: z.union([z.literal(""), z.string().trim().email("Enter a valid email address")]),
-  county: z.string().trim().min(2, "Enter your county").max(80),
-  products: z.string().trim().min(2, "Tell us which seedlings you need").max(500),
-  quantity: z.string().trim().max(40),
-  timeline: z.string().trim().max(80),
-  message: z.string().trim().max(2000),
-  company: z.string().max(0),
-});
+const TOKEN_KEY = "reda:quote:token";
 
-type FormValues = z.infer<typeof schema>;
+// Customer fields only — items and the idempotency token are added at submit time
+// and validated server-side against the live catalogue.
+const formSchema = quotationSchema.omit({ items: true, token: true });
+type FormValues = z.infer<typeof formSchema>;
 
 const fieldClass =
   "h-11 rounded-lg border-input bg-background text-base sm:text-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0";
 
+function getOrCreateToken(): string {
+  try {
+    const existing = window.sessionStorage.getItem(TOKEN_KEY);
+    if (existing) return existing;
+    const token = crypto.randomUUID();
+    window.sessionStorage.setItem(TOKEN_KEY, token);
+    return token;
+  } catch {
+    return crypto.randomUUID();
+  }
+}
+
 export function QuoteForm() {
+  const router = useRouter();
   const { isOnline } = usePwa();
-  const searchParams = useSearchParams();
-  const presetItems = searchParams.get("items") ?? "";
+  const { items, itemCount, subtotal, clearCart, hydrated } = useCart();
   const [state, setState] = useState<ActionState>(IDLE_STATE);
   const [isPending, startTransition] = useTransition();
   const [consent, setConsent] = useState(false);
   const [draft, setDraft] = useState<EnquiryDraft | null>(null);
   const [lastValues, setLastValues] = useState<FormValues | null>(null);
+  // Stable idempotency token for this form session (survives retries, not reloads).
+  const [token] = useState<string>(() => getOrCreateToken());
 
   const form = useForm<FormValues>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(formSchema),
     defaultValues: {
       fullName: "",
       phone: "",
       email: "",
-      county: "",
-      products: presetItems,
-      quantity: "",
-      timeline: "",
-      message: "",
+      location: "",
+      instructions: "",
       company: "",
     },
   });
@@ -69,29 +77,42 @@ export function QuoteForm() {
     };
   }, []);
 
-  useEffect(() => {
-    if (presetItems) form.setValue("products", presetItems);
-  }, [presetItems, form]);
-
   const send = (values: FormValues) => {
     setLastValues(values);
+
+    if (!hydrated || items.length === 0) {
+      setState({ status: "error", message: "Your cart is empty. Add seedlings before requesting a quote." });
+      return;
+    }
     if (!isOnline) {
       setState({
         status: "error",
         message:
-          "You are offline, so your request has NOT been sent. Keep this page open and retry when you have signal.",
+          "You are offline, so your request has NOT been sent. Your cart is saved on this device — reconnect and retry.",
       });
       return;
     }
 
+    const payload = {
+      ...values,
+      items: cartToRequestItems(items),
+      token,
+    };
+
     startTransition(async () => {
-      const result = await submitQuote(values);
+      const result = await submitQuotation(payload);
       setState(result);
       if (result.status === "success") {
         form.reset();
         void clearEnquiryDraft("quote");
         setDraft(null);
-        toast.success("Quote request sent", { description: result.message });
+        clearCart();
+        try {
+          window.sessionStorage.removeItem(TOKEN_KEY);
+        } catch {
+          /* ignore */
+        }
+        router.push(`/quote/success?ref=${encodeURIComponent(result.reference ?? "")}`);
       } else {
         toast.error("Request not sent", { description: result.message });
       }
@@ -111,12 +132,55 @@ export function QuoteForm() {
     }
   };
 
+  if (hydrated && itemCount === 0 && state.status !== "success") {
+    return (
+      <div className="rounded-2xl border border-dashed border-border py-14 text-center">
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-reda-soft text-reda-primary">
+          <ShoppingBag className="h-6 w-6" />
+        </span>
+        <p className="mt-3 font-semibold">Your cart is empty</p>
+        <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
+          Add seedlings to your cart, then come back to request a quotation.
+        </p>
+        <Button asChild className="mt-4">
+          <Link href="/products">Browse seedlings</Link>
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <div className="rounded-2xl border border-border/70 bg-gradient-card p-4 shadow-leaf sm:p-7">
-      <h2 className="section-heading text-xl font-bold sm:text-2xl">Request a quote</h2>
+      <h2 className="section-heading text-xl font-bold sm:text-2xl">Request a quotation</h2>
       <p className="mt-1.5 text-sm text-muted-foreground">
-        Share your requirements and our team will send pricing and availability within 24 hours.
+        Share your details and our team will confirm availability and pricing within 24 hours.
       </p>
+
+      <div className="mt-4 rounded-xl border border-border/70 bg-background p-3">
+        <div className="flex items-center justify-between">
+          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+            Your selection ({itemCount} item{itemCount !== 1 ? "s" : ""})
+          </p>
+          <Link href="/cart" className="text-xs font-semibold text-reda-growth">
+            Edit cart
+          </Link>
+        </div>
+        <ul className="mt-2 space-y-1">
+          {items.map((item) => (
+            <li key={lineKey(item.id, item.variant)} className="flex items-center justify-between gap-2 text-sm">
+              <span className="min-w-0 truncate">
+                {item.quantity} × {item.name}
+                {item.variant !== "Standard" ? ` (${item.variant})` : ""}
+              </span>
+              <span className="shrink-0 font-medium">{formatKES(item.price * item.quantity)}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-2 flex items-center justify-between border-t border-border pt-2 text-sm font-semibold">
+          <span>Indicative total</span>
+          <span>{formatKES(subtotal)}</span>
+        </div>
+      </div>
 
       {draft && (
         <div className="mt-4 rounded-xl border border-reda-accent/40 bg-reda-soft p-3 text-sm">
@@ -174,43 +238,19 @@ export function QuoteForm() {
             {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="county">County / delivery location</Label>
-            <Input id="county" autoComplete="address-level1" {...form.register("county")} placeholder="e.g. Nakuru" aria-invalid={!!errors.county} className={fieldClass} />
-            {errors.county && <p className="text-xs text-destructive">{errors.county.message}</p>}
+            <Label htmlFor="location">Location / delivery town or county</Label>
+            <Input id="location" autoComplete="address-level1" {...form.register("location")} placeholder="e.g. Nakuru" aria-invalid={!!errors.location} className={fieldClass} />
+            {errors.location && <p className="text-xs text-destructive">{errors.location.message}</p>}
           </div>
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="products">Which seedlings do you need?</Label>
-          <textarea
-            id="products"
-            {...form.register("products")}
-            rows={3}
-            placeholder="e.g. 500 Hass avocado, 200 macadamia, 100 cypress"
-            aria-invalid={!!errors.products}
-            className="flex w-full resize-none rounded-lg border border-input bg-background px-3 py-2.5 text-base sm:text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0"
-          />
-          {errors.products && <p className="text-xs text-destructive">{errors.products.message}</p>}
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-1.5">
-            <Label htmlFor="quantity">Estimated quantity</Label>
-            <Input id="quantity" inputMode="numeric" {...form.register("quantity")} placeholder="e.g. 1,000" className={fieldClass} />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="timeline">When do you need them?</Label>
-            <Input id="timeline" {...form.register("timeline")} placeholder="e.g. Before long rains" className={fieldClass} />
-          </div>
-        </div>
-
-        <div className="space-y-1.5">
-          <Label htmlFor="message">
-            Additional details <span className="font-normal text-muted-foreground">(optional)</span>
+          <Label htmlFor="instructions">
+            Additional instructions <span className="font-normal text-muted-foreground">(optional)</span>
           </Label>
           <textarea
-            id="message"
-            {...form.register("message")}
+            id="instructions"
+            {...form.register("instructions")}
             rows={3}
             placeholder="Project details, site conditions, or anything else we should know"
             className="flex w-full resize-none rounded-lg border border-input bg-background px-3 py-2.5 text-base sm:text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0"
@@ -251,7 +291,7 @@ export function QuoteForm() {
         )}
 
         <div className="flex flex-col gap-2">
-          <Button type="submit" size="lg" disabled={isPending} className="h-12 w-full text-base">
+          <Button type="submit" size="lg" disabled={isPending || !isOnline} className="h-12 w-full text-base">
             {isPending ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -259,7 +299,7 @@ export function QuoteForm() {
               </>
             ) : (
               <>
-                Send quote request
+                Send quotation request
                 <ArrowRight className="ml-2 h-4 w-4" />
               </>
             )}
@@ -287,10 +327,10 @@ export function QuoteForm() {
           <span>Save a copy of this request on this device so I can finish it later.</span>
         </label>
 
-        {consent && isOnline && state.status !== "success" && (
+        {consent && state.status !== "success" && (
           <Button type="button" variant="ghost" size="sm" onClick={handleSaveDraft} className="w-full">
             <Save className="mr-2 h-4 w-4" />
-            Save draft anyway
+            Save draft
           </Button>
         )}
 

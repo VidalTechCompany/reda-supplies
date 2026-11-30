@@ -32,8 +32,8 @@ export default async function AdminOverviewPage() {
   const lowStock = products.filter((product) => product.stock_quantity <= 10).slice(0, 5);
   const cards = [
     { label: "Products", value: stats.products, icon: Package, href: "/admin/products" },
+    { label: "New quotes", value: stats.newQuotes, icon: FileText, href: "/admin/quotes" },
     { label: "New enquiries", value: stats.newEnquiries, icon: MessageSquare, href: "/admin/enquiries" },
-    { label: "Articles", value: stats.articles, icon: FileText, href: "/admin/news" },
     { label: "Low stock", value: stats.lowStock, icon: AlertTriangle, href: "/admin/products" },
   ];
 

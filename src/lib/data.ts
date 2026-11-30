@@ -30,6 +30,12 @@ export interface Seedling {
   careLevel: "easy" | "moderate" | "advanced";
   sunlight: string; // e.g. "Full sun"
   watering: string; // e.g. "Twice weekly"
+  /** Optional purchasable variants (e.g. pot sizes). Empty = single variant. */
+  variants?: string[];
+  /** Measurement unit shown in the cart, e.g. "seedling", "tray", "sucker". */
+  unit?: string;
+  /** Minimum order quantity enforced client- and server-side. Defaults to 1. */
+  minOrderQty?: number;
   createdAt: string;
 }
 
@@ -37,6 +43,31 @@ export interface CartItem {
   seedling: Seedling;
   quantity: number;
 }
+
+/** A single cart line identified by product + variant. */
+export interface CartLine {
+  /** Product id. */
+  id: string;
+  slug: string;
+  name: string;
+  /** Variant label; "Standard" when the product has no variants. */
+  variant: string;
+  /** Measurement unit, e.g. "seedling". */
+  unit: string;
+  /** Last known unit price — display only. The server re-queries authoritative prices. */
+  price: number;
+  image: string;
+  quantity: number;
+  minOrderQty: number;
+  /** Last known availability — display only. Re-validated server-side. */
+  inStock: boolean;
+  /** Set when the product is missing/unpublished/out of stock at last check. */
+  unavailableReason?: "unpublished" | "out-of-stock" | "insufficient-stock";
+}
+
+export const DEFAULT_UNIT = "seedling";
+export const DEFAULT_MIN_ORDER_QTY = 1;
+export const STANDARD_VARIANT = "Standard";
 
 export const CATEGORIES: { value: SeedlingCategory; label: string }[] = [
   { value: "fruit-trees", label: "Fruit Trees" },

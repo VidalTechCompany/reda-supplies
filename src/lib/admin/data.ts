@@ -1,5 +1,13 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/admin/auth";
+import type {
+  AdminQuoteItem,
+  AdminQuoteNote,
+  AdminQuoteRequest,
+  AdminQuoteStatusChange,
+  QuoteDetail,
+  QuoteStatus,
+} from "@/lib/admin/quote-types";
 
 export interface AdminProduct {
   id: string;
@@ -58,6 +66,8 @@ export interface AdminProfile {
   full_name: string | null;
   role: string;
 }
+
+export * from "@/lib/admin/quote-types";
 
 export interface ActivityLog {
   id: string;
@@ -158,6 +168,87 @@ export async function getActivityLogs(): Promise<ActivityLog[]> {
   }, []);
 }
 
+export async function getAdminQuoteRequests(): Promise<AdminQuoteRequest[]> {
+  return safeQuery(async (supabase) => {
+    const { data } = await supabase
+      .from("quote_requests")
+      .select(
+        "id, reference, full_name, phone, email, location, instructions, status, assigned_to, accepted_at, created_at, quote_request_items(count)",
+      )
+      .order("created_at", { ascending: false })
+      .limit(200);
+    return (data ?? []).map((row: Record<string, unknown>) => {
+      const items = row.quote_request_items as { count: number }[] | undefined;
+      return {
+        id: row.id as string,
+        reference: row.reference as string,
+        full_name: row.full_name as string,
+        phone: row.phone as string,
+        email: (row.email as string) ?? null,
+        location: (row.location as string) ?? "",
+        instructions: (row.instructions as string) ?? null,
+        status: row.status as QuoteStatus,
+        assigned_to: (row.assigned_to as string) ?? null,
+        accepted_at: (row.accepted_at as string) ?? null,
+        created_at: row.created_at as string,
+        item_count: items?.[0]?.count ?? 0,
+      };
+    }) as AdminQuoteRequest[];
+  }, []);
+}
+
+export async function getQuoteDetail(id: string): Promise<QuoteDetail | null> {
+  return safeQuery(async (supabase) => {
+    const { data: request } = await supabase
+      .from("quote_requests")
+      .select(
+        "id, reference, full_name, phone, email, location, instructions, status, assigned_to, accepted_at, created_at",
+      )
+      .eq("id", id)
+      .maybeSingle();
+    if (!request) return null;
+
+    const [items, notes, history] = await Promise.all([
+      supabase
+        .from("quote_request_items")
+        .select("id, product_id, product_name, product_slug, variant, unit, unit_price, approved_price, quantity, min_order_qty, image")
+        .eq("quote_request_id", id)
+        .order("created_at", { ascending: true }),
+      supabase
+        .from("quote_request_notes")
+        .select("id, note, created_at")
+        .eq("quote_request_id", id)
+        .order("created_at", { ascending: true }),
+      supabase
+        .from("quote_request_status_history")
+        .select("id, from_status, to_status, created_at")
+        .eq("quote_request_id", id)
+        .order("created_at", { ascending: true }),
+    ]);
+
+    const itemCount = (items.data ?? []).length;
+    return {
+      request: {
+        id: request.id as string,
+        reference: request.reference as string,
+        full_name: request.full_name as string,
+        phone: request.phone as string,
+        email: (request.email as string) ?? null,
+        location: (request.location as string) ?? "",
+        instructions: (request.instructions as string) ?? null,
+        status: request.status as QuoteStatus,
+        assigned_to: (request.assigned_to as string) ?? null,
+        accepted_at: (request.accepted_at as string) ?? null,
+        created_at: request.created_at as string,
+        item_count: itemCount,
+      },
+      items: (items.data ?? []) as AdminQuoteItem[],
+      notes: (notes.data ?? []) as AdminQuoteNote[],
+      history: (history.data ?? []) as AdminQuoteStatusChange[],
+    };
+  }, null);
+}
+
 export async function getSettings(): Promise<SiteSettings> {
   return safeQuery(async (supabase) => {
     const { data } = await supabase.from("settings").select("*").eq("id", 1).maybeSingle();
@@ -175,19 +266,21 @@ export async function getSettings(): Promise<SiteSettings> {
 export async function getDashboardStats() {
   return safeQuery(
     async (supabase) => {
-      const [products, enquiries, articles, lowStock] = await Promise.all([
+      const [products, enquiries, articles, lowStock, quotes] = await Promise.all([
         supabase.from("products").select("id", { count: "exact", head: true }),
         supabase.from("enquiries").select("id", { count: "exact", head: true }).eq("status", "new"),
         supabase.from("articles").select("id", { count: "exact", head: true }),
         supabase.from("products").select("id", { count: "exact", head: true }).lte("stock_quantity", 10),
+        supabase.from("quote_requests").select("id", { count: "exact", head: true }).eq("status", "NEW"),
       ]);
       return {
         products: products.count ?? 0,
         newEnquiries: enquiries.count ?? 0,
         articles: articles.count ?? 0,
         lowStock: lowStock.count ?? 0,
+        newQuotes: quotes.count ?? 0,
       };
     },
-    { products: 0, newEnquiries: 0, articles: 0, lowStock: 0 },
+    { products: 0, newEnquiries: 0, articles: 0, lowStock: 0, newQuotes: 0 },
   );
 }

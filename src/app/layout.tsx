@@ -42,7 +42,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://redasupplies.co.ke"
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${APP_NAME} | Quality Tree & Plant Seedlings in Kenya`,
+    default: `${APP_NAME} | Quality`,
     template: `%s | ${APP_NAME}`,
   },
   description: APP_DESCRIPTION,
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     title: APP_NAME,
   },
   openGraph: {
-    title: `${APP_NAME} | Quality Tree & Plant Seedlings in Kenya`,
+    title: `${APP_NAME} | Quality`,
     description: APP_DESCRIPTION,
     url: siteUrl,
     siteName: APP_NAME,
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${APP_NAME} | Quality Tree & Plant Seedlings in Kenya`,
+    title: `${APP_NAME} | Quality`,
     description: APP_DESCRIPTION,
     images: ["/og-image.png"],
   },

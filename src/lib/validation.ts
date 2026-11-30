@@ -29,6 +29,27 @@ export const quoteSchema = z.object({
 
 export type QuoteInput = z.infer<typeof quoteSchema>;
 
+export const quotationItemSchema = z.object({
+  id: z.string().uuid("Invalid product identifier"),
+  variant: z.string().trim().min(1).max(80),
+  quantity: z.number().int().min(1, "Quantity must be at least 1").max(1_000_000),
+});
+
+export type QuotationItemInput = z.infer<typeof quotationItemSchema>;
+
+export const quotationSchema = z.object({
+  fullName: z.string().trim().min(2, "Please enter your full name").max(120),
+  phone: z.string().trim().regex(phonePattern, "Enter a valid phone number"),
+  email: z.union([z.literal(""), z.string().trim().email("Enter a valid email address")]).optional(),
+  location: z.string().trim().min(2, "Enter your town or county").max(120),
+  instructions: z.string().trim().max(2000).optional(),
+  items: z.array(quotationItemSchema).min(1, "Your cart is empty").max(100),
+  token: z.string().uuid("Invalid submission token"),
+  company: z.string().max(0).optional(),
+});
+
+export type QuotationInput = z.infer<typeof quotationSchema>;
+
 export const productSchema = z.object({
   id: z.string().uuid().optional(),
   name: z.string().trim().min(2, "Product name is required").max(140),

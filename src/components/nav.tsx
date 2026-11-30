@@ -132,29 +132,33 @@ export function Navbar() {
                     <div className="space-y-4">
                       {items.map((item) => (
                         <div
-                          key={item.seedling.id}
+                          key={`${item.id}::${item.variant}`}
                           className="flex items-center gap-3 border-b border-border/60 pb-4 last:border-0 last:pb-0"
                         >
                           <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-border">
                             <Image
-                              src={item.seedling.image}
-                              alt={item.seedling.name}
+                              src={item.image}
+                              alt={item.name}
                               className="h-full w-full object-cover"
                               fill
                               sizes="64px"
                             />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-medium">{item.seedling.name}</p>
+                            <p className="truncate text-sm font-medium">{item.name}</p>
                             <p className="text-xs text-muted-foreground">
-                              {formatKES(item.seedling.price)} × {item.quantity}
+                              {item.variant !== "Standard" ? `${item.variant} · ` : ""}
+                              {formatKES(item.price)} × {item.quantity} {item.unit}
                             </p>
+                            {item.unavailableReason && (
+                              <p className="text-[11px] font-semibold text-destructive">Unavailable</p>
+                            )}
                           </div>
                           <button
                             type="button"
-                            onClick={() => removeItem(item.seedling.id)}
+                            onClick={() => removeItem(item.id, item.variant)}
                             className="touch-target flex items-center justify-center rounded-full px-2 text-muted-foreground hover:text-reda-primary"
-                            aria-label={`Remove ${item.seedling.name}`}
+                            aria-label={`Remove ${item.name}`}
                           >
                             <X className="h-4 w-4" />
                           </button>
@@ -168,7 +172,7 @@ export function Navbar() {
                     <div className="mb-3 flex items-center justify-between">
                       <span className="text-sm font-medium text-muted-foreground">Subtotal</span>
                       <span className="text-sm font-semibold">
-                        {formatKES(items.reduce((sum, i) => sum + i.seedling.price * i.quantity, 0))}
+                        {formatKES(items.reduce((sum, i) => sum + i.price * i.quantity, 0))}
                       </span>
                     </div>
                     <Button asChild className="w-full">
