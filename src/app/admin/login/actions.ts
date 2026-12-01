@@ -6,11 +6,13 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/admin/auth";
 
 const schema = z.object({
-  email: z.string().trim().email("Enter a valid email address"),
+  email: z.string().trim().toLowerCase().email("Enter a valid email address"),
   password: z.string().min(6, "Enter your password"),
 });
 
-export async function signIn(_prev: { error?: string }, formData: FormData): Promise<{ error?: string }> {
+type SignInState = { error?: string };
+
+export async function signIn(_prev: SignInState, formData: FormData): Promise<SignInState> {
   if (!isSupabaseConfigured()) {
     return { error: "Admin login is not configured. Set the Supabase environment variables first." };
   }
@@ -25,19 +27,28 @@ export async function signIn(_prev: { error?: string }, formData: FormData): Pro
   }
 
   const supabase = await createServerSupabaseClient();
+
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
-  if (error) return { error: "Invalid email or password." };
+  if (error) {
+    return { error: "Invalid email or password." };
+  }
 
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const { data: profile } = await supabase
+
+  if (!user) {
+    await supabase.auth.signOut();
+    return { error: "Invalid email or password." };
+  }
+
+  const { data: profile, error: profileError } = await supabase
     .from("profiles")
     .select("role")
-    .eq("id", user?.id ?? "")
+    .eq("id", user.id)
     .maybeSingle();
 
-  if (!profile || (profile.role !== "admin" && profile.role !== "staff")) {
+  if (profileError || !profile || (profile.role !== "admin" && profile.role !== "staff")) {
     await supabase.auth.signOut();
     return { error: "This account does not have staff access." };
   }
