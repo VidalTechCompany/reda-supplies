@@ -23,12 +23,12 @@ import { formatKES } from "@/lib/data";
 type ProfileOption = { id: string; full_name: string | null; role: string };
 
 const STATUS_STYLES: Record<QuoteStatus, string> = {
-  NEW: "bg-reda-accent/20 text-reda-primary",
-  UNDER_REVIEW: "bg-reda-soft text-reda-growth",
-  QUOTED: "bg-reda-soft text-reda-growth",
-  ACCEPTED: "bg-reda-primary text-reda-natural",
+  NEW: "bg-primary/10 text-primary",
+  UNDER_REVIEW: "bg-accent text-accent-foreground",
+  QUOTED: "bg-accent text-accent-foreground",
+  ACCEPTED: "bg-primary text-primary-foreground",
   REJECTED: "bg-destructive/10 text-destructive",
-  COMPLETED: "bg-reda-primary text-reda-natural",
+  COMPLETED: "bg-primary text-primary-foreground",
   CLOSED: "bg-muted text-muted-foreground",
 };
 
@@ -74,7 +74,7 @@ export function QuoteDetailView({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-sm font-semibold text-reda-primary">{request.reference}</span>
+            <span className="font-mono text-sm font-semibold text-primary">{request.reference}</span>
             <span
               className={`admin-status ${
                 STATUS_STYLES[request.status] ?? "bg-muted text-muted-foreground"
@@ -83,7 +83,7 @@ export function QuoteDetailView({
               {request.status}
             </span>
             {request.accepted_at && (
-              <span className="admin-status inline-flex items-center gap-1 bg-reda-primary/10 text-reda-primary">
+              <span className="admin-status inline-flex items-center gap-1 bg-primary/10 text-primary">
                 Accepted
               </span>
             )}
@@ -143,7 +143,7 @@ export function QuoteDetailView({
       </dl>
 
       {request.instructions && (
-        <p className="whitespace-pre-line rounded-md border border-border/70 bg-reda-soft/50 p-3 text-sm text-reda-charcoal">
+        <p className="whitespace-pre-line rounded-md border border-border/70 bg-muted p-3 text-sm text-foreground">
           {request.instructions}
         </p>
       )}
@@ -288,7 +288,7 @@ export function QuoteDetailView({
                   </span>
                   <span className="font-medium">{entry.from_status ?? "—"}</span>
                   <span className="text-muted-foreground">→</span>
-                  <span className="font-semibold text-reda-primary">{entry.to_status}</span>
+                  <span className="font-semibold text-primary">{entry.to_status}</span>
                 </li>
               ))}
             </ol>

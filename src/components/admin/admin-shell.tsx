@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import {
   BarChart3,
+  Bell,
   Boxes,
   ChevronRight,
   ExternalLink,
@@ -29,6 +30,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { ThemeSwitcher } from "@/components/admin/theme-switcher";
 import { signOut } from "@/app/admin/login/actions";
 
 type NavItem = {
@@ -143,14 +145,14 @@ export function AdminShell({
                     className={cn(
                       "relative flex h-9 items-center gap-2.5 rounded px-2.5 text-[13px] transition-colors",
                       active
-                        ? "bg-reda-soft font-semibold text-reda-primary"
+                        ? "bg-accent font-semibold text-accent-foreground"
                         : "text-muted-foreground hover:bg-subtle hover:text-foreground",
                     )}
                   >
                     {active && (
                       <span
                         aria-hidden
-                        className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r bg-reda-primary"
+                        className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r bg-primary"
                       />
                     )}
                     <Icon className="h-4 w-4 shrink-0" aria-hidden />
@@ -168,7 +170,7 @@ export function AdminShell({
   const footer = (
     <div className="space-y-1 border-t border-border p-2 pb-safe">
       <div className="flex items-center gap-2 rounded px-2 py-1.5">
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-reda-primary text-[11px] font-bold text-reda-natural">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
           {initials}
         </span>
         <span className="min-w-0 flex-1">
@@ -201,7 +203,7 @@ export function AdminShell({
     <div className="min-h-screen bg-background">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-border bg-card lg:flex">
         <Link href="/admin" className="flex h-14 items-center gap-2 border-b border-border px-4">
-          <span className="flex h-7 w-7 items-center justify-center rounded bg-reda-primary text-xs font-bold text-reda-natural">
+          <span className="flex h-7 w-7 items-center justify-center rounded bg-primary text-xs font-bold text-primary-foreground">
             R
           </span>
           <span className="leading-tight">
@@ -239,9 +241,21 @@ export function AdminShell({
               </span>
             </nav>
           </div>
-          <Button asChild variant="outline" size="sm" className="h-8 shrink-0">
-            <Link href="/">View site</Link>
-          </Button>
+          <div className="flex shrink-0 items-center gap-1">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="relative h-9 w-9 rounded"
+              aria-label="Notifications"
+            >
+              <Bell className="h-4 w-4" />
+              <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-destructive" aria-hidden />
+            </Button>
+            <ThemeSwitcher />
+            <Button asChild variant="outline" size="sm" className="ml-1 h-8">
+              <Link href="/">View site</Link>
+            </Button>
+          </div>
         </header>
 
         <main className="mx-auto max-w-[1400px] px-3 py-4 pb-safe sm:px-5 lg:px-6 lg:py-5">{children}</main>

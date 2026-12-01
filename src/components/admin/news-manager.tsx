@@ -63,7 +63,7 @@ export function NewsManager({ articles, startNew }: { articles: AdminArticle[]; 
         <ul className="space-y-2">
           {articles.map((article) => (
             <li key={article.id} className="admin-panel flex items-center gap-3 p-3">
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-reda-soft">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-muted">
                 {article.cover_image && (
                   <Image src={article.cover_image} alt={article.title} fill sizes="56px" className="object-cover" />
                 )}
@@ -244,7 +244,7 @@ function ArticleEditor({
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md border border-border bg-reda-soft">
+            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md border border-border bg-muted">
               {cover ? (
                 <Image src={cover} alt="Cover" fill sizes="80px" className="object-cover" />
               ) : (

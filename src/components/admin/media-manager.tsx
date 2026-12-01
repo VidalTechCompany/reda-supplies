@@ -90,7 +90,7 @@ export function MediaManager({
           <h1 className="text-xl font-bold tracking-tight sm:text-2xl">{title}</h1>
           <p className="mt-1 text-sm text-muted-foreground">{description}</p>
         </div>
-        <label className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded bg-reda-primary px-4 text-sm font-semibold text-reda-natural">
+        <label className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded bg-primary px-4 text-sm font-semibold text-primary-foreground">
           {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
           {uploading ? "Uploading…" : "Upload images"}
           <input
@@ -107,7 +107,7 @@ export function MediaManager({
       {loading ? (
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
           {Array.from({ length: 6 }).map((_, index) => (
-            <div key={index} className="aspect-square animate-pulse rounded-md bg-reda-soft" />
+            <div key={index} className="aspect-square animate-pulse rounded-md bg-muted" />
           ))}
         </div>
       ) : items.length === 0 ? (
@@ -121,7 +121,7 @@ export function MediaManager({
       ) : (
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
           {items.map((item) => (
-            <div key={item.name} className="group relative aspect-square overflow-hidden rounded-md border border-border bg-reda-soft">
+            <div key={item.name} className="group relative aspect-square overflow-hidden rounded-md border border-border bg-muted">
               <Image src={item.url} alt={item.name} fill sizes="(max-width: 640px) 33vw, 15vw" className="object-cover" />
               <div className="absolute inset-x-0 bottom-0 flex gap-1 bg-black/60 p-1 opacity-100 sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100">
                 <button

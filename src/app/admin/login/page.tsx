@@ -19,11 +19,8 @@ export default function AdminLoginPage() {
   }, [state.error]);
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-earth px-4 py-10">
-      <div className="leaf-decoration leaf-top-left" aria-hidden />
-      <div className="leaf-decoration leaf-bottom-right" aria-hidden />
-
-      <div className="relative z-10 grid w-full max-w-4xl overflow-hidden rounded-lg border border-border bg-card shadow-lg md:grid-cols-2">
+    <div className="relative flex min-h-screen items-center justify-center bg-background px-4 py-10">
+      <div className="relative z-10 grid w-full max-w-4xl overflow-hidden rounded-lg border border-border bg-card shadow-sm md:grid-cols-2">
         <aside className="hidden flex-col justify-between bg-reda-primary p-8 text-reda-natural md:flex">
           <div className="flex items-center gap-3">
             <Image

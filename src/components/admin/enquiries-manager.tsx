@@ -12,10 +12,10 @@ import type { AdminEnquiry, AdminProfile } from "@/lib/admin/data";
 const STATUSES = ["new", "contacted", "quoted", "won", "closed"] as const;
 
 const STATUS_STYLES: Record<string, string> = {
-  new: "bg-reda-accent/20 text-reda-primary",
-  contacted: "bg-reda-soft text-reda-growth",
-  quoted: "bg-reda-soft text-reda-growth",
-  won: "bg-reda-primary text-reda-natural",
+  new: "bg-primary/10 text-primary",
+  contacted: "bg-accent text-accent-foreground",
+  quoted: "bg-accent text-accent-foreground",
+  won: "bg-primary text-primary-foreground",
   closed: "bg-muted text-muted-foreground",
 };
 
@@ -145,7 +145,7 @@ export function EnquiriesManager({
                 </dl>
 
                 {enquiry.message && (
-                  <p className="whitespace-pre-line rounded bg-reda-soft/60 p-2.5 text-sm text-reda-charcoal">
+                  <p className="whitespace-pre-line rounded bg-muted p-2.5 text-sm text-foreground">
                     {enquiry.message}
                   </p>
                 )}

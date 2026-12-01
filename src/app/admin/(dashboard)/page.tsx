@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { AlertTriangle, ArrowRight, FileText, MessagesSquare, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getAdminEnquiries, getAdminProducts, getDashboardStats } from "@/lib/admin/data";
 import { isSupabaseConfigured } from "@/lib/admin/auth";
@@ -7,10 +7,10 @@ import { isSupabaseConfigured } from "@/lib/admin/auth";
 export const metadata = { title: "Overview" };
 
 const STATUS_STYLES: Record<string, string> = {
-  new: "bg-reda-accent/20 text-reda-primary",
-  contacted: "bg-reda-soft text-reda-growth",
-  quoted: "bg-reda-soft text-reda-growth",
-  won: "bg-reda-primary text-reda-natural",
+  new: "bg-primary/10 text-primary",
+  contacted: "bg-accent text-accent-foreground",
+  quoted: "bg-accent text-accent-foreground",
+  won: "bg-primary text-primary-foreground",
   closed: "bg-muted text-muted-foreground",
 };
 
@@ -23,10 +23,15 @@ export default async function AdminOverviewPage() {
 
   const lowStock = products.filter((product) => product.stock_quantity <= 10).slice(0, 5);
   const cards = [
-    { label: "Products", value: stats.products, href: "/admin/products" },
-    { label: "New quotes", value: stats.newQuotes, href: "/admin/quotes" },
-    { label: "New enquiries", value: stats.newEnquiries, href: "/admin/enquiries" },
-    { label: "Low stock", value: stats.lowStock, href: "/admin/products?availability=low" },
+    { label: "Products", value: stats.products, href: "/admin/products", icon: Package },
+    { label: "New quotes", value: stats.newQuotes, href: "/admin/quotes", icon: FileText },
+    { label: "New enquiries", value: stats.newEnquiries, href: "/admin/enquiries", icon: MessagesSquare },
+    {
+      label: "Low stock",
+      value: stats.lowStock,
+      href: "/admin/products?availability=low",
+      icon: AlertTriangle,
+    },
   ];
 
   return (
@@ -49,28 +54,36 @@ export default async function AdminOverviewPage() {
       </div>
 
       {!isSupabaseConfigured() && (
-        <div className="admin-panel border-reda-accent/40 bg-reda-soft p-3.5">
-          <p className="text-[13px] font-semibold text-reda-primary">Supabase is not connected yet</p>
-          <p className="mt-1 text-[13px] text-reda-charcoal/80">
-            Add <code className="rounded bg-white/60 px-1">NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
-            <code className="rounded bg-white/60 px-1">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to your
-            environment, then run the migrations in <code className="rounded bg-white/60 px-1">supabase/migrations</code>.
+        <div className="admin-panel border-primary/30 bg-muted p-3.5">
+          <p className="text-[13px] font-semibold text-primary">Supabase is not connected yet</p>
+          <p className="mt-1 text-[13px] text-foreground/80">
+            Add <code className="rounded bg-muted px-1">NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
+            <code className="rounded bg-muted px-1">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to your
+            environment, then run the migrations in <code className="rounded bg-muted px-1">supabase/migrations</code>.
             Until then the dashboard shows empty data and no changes are saved.
           </p>
         </div>
       )}
 
       <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-        {cards.map((card) => (
-          <Link
-            key={card.label}
-            href={card.href}
-            className="admin-panel p-4 transition-colors hover:border-reda-growth/50"
-          >
-            <p className="text-2xl font-bold leading-none tracking-tight">{card.value}</p>
-            <p className="mt-1.5 text-xs text-muted-foreground">{card.label}</p>
-          </Link>
-        ))}
+        {cards.map((card) => {
+          const Icon = card.icon;
+          return (
+            <Link
+              key={card.label}
+              href={card.href}
+              className="admin-panel flex items-start justify-between gap-3 p-4 transition-colors hover:border-primary/40"
+            >
+              <div className="min-w-0">
+                <p className="text-xl font-bold leading-none tracking-tight">{card.value}</p>
+                <p className="mt-1.5 truncate text-xs text-muted-foreground">{card.label}</p>
+              </div>
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-muted text-muted-foreground">
+                <Icon className="h-4 w-4" aria-hidden />
+              </span>
+            </Link>
+          );
+        })}
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -79,7 +92,7 @@ export default async function AdminOverviewPage() {
             <h2 className="admin-panel-title">Recent enquiries</h2>
             <Link
               href="/admin/enquiries"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-reda-growth hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-success hover:underline"
             >
               View all <ArrowRight className="h-3 w-3" aria-hidden />
             </Link>
@@ -114,7 +127,7 @@ export default async function AdminOverviewPage() {
             <h2 className="admin-panel-title">Low stock</h2>
             <Link
               href="/admin/products"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-reda-growth hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-success hover:underline"
             >
               Manage <ArrowRight className="h-3 w-3" aria-hidden />
             </Link>
@@ -155,7 +168,7 @@ export default async function AdminOverviewPage() {
             <Link
               key={action.href}
               href={action.href}
-              className="flex h-11 items-center justify-center rounded border border-border bg-background px-2 text-[13px] font-medium text-muted-foreground transition-colors hover:border-reda-growth/50 hover:text-foreground"
+              className="flex h-11 items-center justify-center rounded border border-border bg-background px-2 text-[13px] font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
             >
               {action.label}
             </Link>

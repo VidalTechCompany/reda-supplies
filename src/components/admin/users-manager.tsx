@@ -45,7 +45,7 @@ export function UsersManager({
     <ul className="space-y-2">
       {profiles.map((profile) => (
         <li key={profile.id} className="admin-panel flex items-center gap-3 p-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-reda-soft text-xs font-bold text-reda-primary">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-bold text-primary">
             {(profile.full_name || "Staff").slice(0, 2).toUpperCase()}
           </span>
           <div className="min-w-0 flex-1">
@@ -53,7 +53,7 @@ export function UsersManager({
             <p className="truncate text-xs text-muted-foreground">{profile.id.slice(0, 8)}</p>
           </div>
           {profile.id === currentUserId ? (
-            <span className="admin-status shrink-0 bg-reda-soft text-reda-primary">
+            <span className="admin-status shrink-0 bg-accent text-accent-foreground">
               You · {profile.role}
             </span>
           ) : (
@@ -76,7 +76,7 @@ export function UsersManager({
 
 export function RolesNotice() {
   return (
-    <p className="flex items-start gap-2 rounded-md bg-reda-soft p-3 text-xs text-reda-charcoal">
+    <p className="flex items-start gap-2 rounded-md bg-muted p-3 text-xs text-foreground">
       Roles are enforced in Supabase with row level security. Only administrators can
       change roles, and nobody can change their own role.
     </p>

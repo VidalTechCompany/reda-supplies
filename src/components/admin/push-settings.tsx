@@ -127,10 +127,10 @@ export function PushSettings({ canSend }: { canSend: boolean }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="admin-status bg-reda-soft text-reda-primary">
+        <span className="admin-status bg-accent text-accent-foreground">
           Permission: {permission}
         </span>
-        <span className="admin-status bg-reda-soft text-reda-primary">
+        <span className="admin-status bg-accent text-accent-foreground">
           {subscribed ? "Subscribed on this device" : "Not subscribed"}
         </span>
       </div>

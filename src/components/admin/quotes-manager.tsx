@@ -7,12 +7,12 @@ import { Input } from "@/components/ui/input";
 import { QUOTE_STATUSES, type AdminQuoteRequest, type QuoteStatus } from "@/lib/admin/quote-types";
 
 const STATUS_STYLES: Record<QuoteStatus, string> = {
-  NEW: "bg-reda-accent/20 text-reda-primary",
-  UNDER_REVIEW: "bg-reda-soft text-reda-growth",
-  QUOTED: "bg-reda-soft text-reda-growth",
-  ACCEPTED: "bg-reda-primary text-reda-natural",
+  NEW: "bg-primary/10 text-primary",
+  UNDER_REVIEW: "bg-accent text-accent-foreground",
+  QUOTED: "bg-accent text-accent-foreground",
+  ACCEPTED: "bg-primary text-primary-foreground",
   REJECTED: "bg-destructive/10 text-destructive",
-  COMPLETED: "bg-reda-primary text-reda-natural",
+  COMPLETED: "bg-primary text-primary-foreground",
   CLOSED: "bg-muted text-muted-foreground",
 };
 
@@ -93,11 +93,11 @@ export function QuotesManager({ quotes }: { quotes: AdminQuoteRequest[] }) {
             <li key={quote.id}>
               <Link
                 href={`/admin/quotes/${quote.id}`}
-                className="admin-panel flex items-center gap-3 p-3 transition-colors hover:border-reda-growth/50"
+                className="admin-panel flex items-center gap-3 p-3 transition-colors hover:border-primary/50"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <p className="truncate font-mono text-xs font-semibold text-reda-primary">{quote.reference}</p>
+                    <p className="truncate font-mono text-xs font-semibold text-primary">{quote.reference}</p>
                     <span
                       className={`admin-status shrink-0 ${
                         STATUS_STYLES[quote.status] ?? "bg-muted text-muted-foreground"

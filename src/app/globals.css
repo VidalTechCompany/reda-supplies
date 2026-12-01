@@ -16,24 +16,26 @@
   --reda-soft: #e9f0e5;
   --reda-text: #263326;
 
-  /* Semantic light theme */
-  --background: var(--reda-background);
-  --foreground: var(--reda-text);
+  /* Semantic light theme — Reda enterprise light mode */
+  --background: #f5f8f2;
+  --foreground: #263326;
   --card: #ffffff;
-  --card-foreground: var(--reda-text);
-  --primary: var(--reda-primary);
-  --primary-foreground: #f5f8f2;
-  --secondary: var(--reda-accent);
+  --card-foreground: #263326;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #263326;
+  --primary: #193b18;
+  --primary-foreground: #ffffff;
+  --secondary: #e9f0e5;
   --secondary-foreground: #193b18;
-  --muted: var(--reda-soft);
+  --muted: #f0f3ee;
   --muted-foreground: #68736b;
-  --accent: var(--reda-growth);
-  --accent-foreground: #f5f8f2;
+  --accent: #e9f0e5;
+  --accent-foreground: #193b18;
   --popover: #ffffff;
-  --popover-foreground: var(--reda-text);
+  --popover-foreground: #263326;
   --border: #e1e6df;
-  --input: #cfd8cd;
-  --ring: var(--reda-growth);
+  --input: #d8e0d6;
+  --ring: #477a35;
   --destructive: #b42318;
   --destructive-foreground: #ffffff;
   --success: #477a35;
@@ -72,27 +74,35 @@
 }
 
 .dark {
-  --background: #0f1a0e;
-  --foreground: #eef4ea;
-  --card: #152213;
-  --card-foreground: #eef4ea;
+  /* Reda enterprise dark mode — deep charcoal-green, never pure black */
+  --background: #111a15;
+  --foreground: #e8efe8;
+  --card: #202e25;
+  --card-foreground: #e8efe8;
+  --sidebar: #19251d;
+  --sidebar-foreground: #e8efe8;
   --primary: #83c629;
-  --primary-foreground: #0f1a0e;
-  --secondary: #477a35;
-  --secondary-foreground: #f5f8f2;
-  --muted: #1c2b18;
-  --muted-foreground: #a9bba4;
-  --accent: #83c629;
-  --accent-foreground: #0f1a0e;
-  --popover: #152213;
-  --popover-foreground: #eef4ea;
-  --border: #2a3b25;
-  --input: #2f4429;
+  --primary-foreground: #193b18;
+  --secondary: #2c3a30;
+  --secondary-foreground: #e8efe8;
+  --muted: #26342b;
+  --muted-foreground: #a9b8ac;
+  --accent: #2c3a30;
+  --accent-foreground: #dce9d8;
+  --popover: #202e25;
+  --popover-foreground: #e8efe8;
+  --border: #35453a;
+  --input: #35453a;
   --ring: #83c629;
+  --destructive: #f87171;
+  --destructive-foreground: #111a15;
+  --success: #83c629;
+  --warning: #e5b35b;
+  --subtle: #26342b;
 
-  --gradient-hero: linear-gradient(160deg, hsl(118 45% 10% / 0.95), hsl(118 42% 16% / 0.6));
-  --gradient-earth: linear-gradient(180deg, #0f1a0e, #152213);
-  --gradient-card: linear-gradient(145deg, #152213, #111d10);
+  --gradient-hero: linear-gradient(160deg, hsl(118 45% 8% / 0.95), hsl(118 42% 14% / 0.6));
+  --gradient-earth: linear-gradient(180deg, #111a15, #19251d);
+  --gradient-card: linear-gradient(145deg, #202e25, #1b2820);
   --shadow-leaf: 0 20px 25px -5px hsl(0 0% 0% / 0.35), 0 10px 10px -5px hsl(0 0% 0% / 0.2);
   --shadow-lift: 0 25px 50px -12px hsl(0 0% 0% / 0.45);
   --shadow-soft: 0 8px 30px hsl(0 0% 0% / 0.3);
@@ -103,6 +113,8 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -268,8 +280,8 @@ body {
 }
 
 .dark .glass-card {
-  background: hsl(118 45% 10% / 0.7);
-  border: 1px solid hsl(86 40% 25% / 0.4);
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+  border: 1px solid var(--border);
 }
 
 .gradient-text {
@@ -482,7 +494,7 @@ body {
 }
 
 .dark .category-badge {
-  background: hsl(118 45% 10% / 0.9);
+  background: color-mix(in srgb, var(--card) 90%, transparent);
   color: var(--reda-accent);
 }
 
@@ -629,7 +641,7 @@ body {
 }
 
 .prose-reda a {
-  color: var(--reda-growth);
+  color: var(--primary);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -704,7 +716,7 @@ body {
 }
 
 .admin-table tbody tr[data-selected="true"] {
-  background: color-mix(in srgb, var(--reda-soft) 70%, transparent);
+  background: var(--secondary);
 }
 
 /* Status labels — 3px, restrained */
@@ -733,7 +745,7 @@ body {
 }
 
 .admin-icon-btn:hover {
-  background: var(--reda-soft);
+  background: var(--accent);
   color: var(--foreground);
 }
 

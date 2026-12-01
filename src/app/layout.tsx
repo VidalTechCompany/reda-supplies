@@ -3,13 +3,14 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/components/cart-provider";
+import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { Toaster } from "@/components/ui/toast";
 import { BottomNav } from "@/components/pwa/bottom-nav";
 import { PwaProvider } from "@/components/pwa/pwa-provider";
 import { PwaOverlays } from "@/components/pwa/pwa-overlays";
-import { APP_DESCRIPTION, APP_NAME, THEME_COLOR } from "@/lib/pwa/constants";
+import { APP_DESCRIPTION, APP_NAME } from "@/lib/pwa/constants";
 
 const geistSans = Geist({
   variable: "--font-geist",
@@ -98,8 +99,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: THEME_COLOR },
-    { media: "(prefers-color-scheme: dark)", color: THEME_COLOR },
+    { media: "(prefers-color-scheme: light)", color: "#F5F8F2" },
+    { media: "(prefers-color-scheme: dark)", color: "#111A15" },
   ],
   colorScheme: "light dark",
 };
@@ -108,35 +109,44 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en-KE"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${jakarta.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-reda-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-reda-natural"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
         >
           Skip to content
         </a>
-        <PwaProvider>
-          <CartProvider>
-            <Suspense
-            fallback={
-              <div className="h-[59px] w-full border-b border-border/70 bg-background md:h-[83px]" />
-            }
-          >
-            <Navbar />
-          </Suspense>
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <Suspense fallback={null}>
-            <BottomNav />
-          </Suspense>
-          </CartProvider>
-          <PwaOverlays />
-        </PwaProvider>
-        <Toaster position="bottom-right" offset={{ bottom: 88 }} />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+          storageKey="reda-theme"
+        >
+          <PwaProvider>
+            <CartProvider>
+              <Suspense
+              fallback={
+                <div className="h-[59px] w-full border-b border-border/70 bg-background md:h-[83px]" />
+              }
+            >
+                <Navbar />
+              </Suspense>
+              <main id="main" className="flex-1">
+                {children}
+              </main>
+              <Footer />
+              <Suspense fallback={null}>
+                <BottomNav />
+              </Suspense>
+              </CartProvider>
+              <PwaOverlays />
+            </PwaProvider>
+            <Toaster position="bottom-right" offset={{ bottom: 88 }} />
+        </ThemeProvider>
       </body>
     </html>
   );

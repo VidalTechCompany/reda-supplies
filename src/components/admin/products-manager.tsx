@@ -81,7 +81,7 @@ function availabilityOf(product: AdminProduct) {
   if (product.stock_quantity <= 10) {
     return { label: "Low stock", className: "bg-warning/10 text-warning" };
   }
-  return { label: "In stock", className: "bg-reda-soft text-reda-primary" };
+  return { label: "In stock", className: "bg-accent text-accent-foreground" };
 }
 
 function emptyProduct(): FormValues {
@@ -337,7 +337,7 @@ export function ProductsManager({
         </div>
 
         {selected.size > 0 && (
-          <div className="flex items-center justify-between gap-2 border-b border-border bg-reda-soft/60 px-2.5 py-2">
+          <div className="flex items-center justify-between gap-2 border-b border-border bg-muted px-2.5 py-2">
             <span className="text-[13px] font-medium">{selected.size} selected</span>
             <div className="flex gap-2">
               <Button variant="ghost" size="sm" className="h-8 text-[13px]" onClick={() => setSelected(new Set())}>
@@ -402,7 +402,7 @@ export function ProductsManager({
                         checked={allPageSelected}
                         onChange={togglePage}
                         aria-label="Select all on this page"
-                        className="h-4 w-4 rounded border-input text-reda-primary focus:ring-reda-growth"
+                        className="h-4 w-4 rounded border-input text-primary focus:ring-ring"
                       />
                     </th>
                     <th>
@@ -440,12 +440,12 @@ export function ProductsManager({
                             checked={selected.has(product.id)}
                             onChange={() => toggleRow(product.id)}
                             aria-label={`Select ${product.name}`}
-                            className="h-4 w-4 rounded border-input text-reda-primary focus:ring-reda-growth"
+                            className="h-4 w-4 rounded border-input text-primary focus:ring-ring"
                           />
                         </td>
                         <td>
                           <div className="flex items-center gap-2.5">
-                            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded border border-border bg-reda-soft">
+                            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded border border-border bg-muted">
                               {product.image && (
                                 <Image
                                   src={product.image}
@@ -478,7 +478,7 @@ export function ProductsManager({
                           <span
                             className={`admin-status ${
                               product.status === "published"
-                                ? "bg-reda-soft text-reda-primary"
+                                ? "bg-accent text-accent-foreground"
                                 : "bg-muted text-muted-foreground"
                             }`}
                           >
@@ -524,9 +524,9 @@ export function ProductsManager({
                       checked={selected.has(product.id)}
                       onChange={() => toggleRow(product.id)}
                       aria-label={`Select ${product.name}`}
-                      className="mt-1 h-4 w-4 shrink-0 rounded border-input text-reda-primary focus:ring-reda-growth"
+                      className="mt-1 h-4 w-4 shrink-0 rounded border-input text-primary focus:ring-ring"
                     />
-                    <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded border border-border bg-reda-soft">
+                    <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded border border-border bg-muted">
                       {product.image && (
                         <Image
                           src={product.image}
@@ -549,7 +549,7 @@ export function ProductsManager({
                         <span
                           className={`admin-status ${
                             product.status === "published"
-                              ? "bg-reda-soft text-reda-primary"
+                              ? "bg-accent text-accent-foreground"
                               : "bg-muted text-muted-foreground"
                           }`}
                         >
@@ -736,7 +736,7 @@ function ProductEditor({
 
         <form onSubmit={onSubmit} className="space-y-4 p-4">
           <div className="flex items-center gap-3">
-            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md border border-border bg-reda-soft">
+            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md border border-border bg-muted">
               {imagePreview ? (
                 <Image src={imagePreview} alt="Preview" fill sizes="80px" className="object-cover" />
               ) : (
@@ -911,7 +911,7 @@ function ProductEditor({
                 <input
                   type="checkbox"
                   {...form.register(item.field)}
-                  className="h-4 w-4 rounded border-input text-reda-primary focus:ring-reda-growth"
+                  className="h-4 w-4 rounded border-input text-primary focus:ring-ring"
                 />
                 {item.label}
               </label>

@@ -32,8 +32,8 @@ export function TiptapEditor({
       aria-label={label}
       aria-pressed={active}
       className={cn(
-        "flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-reda-soft hover:text-foreground",
-        active && "bg-reda-soft text-reda-primary",
+        "flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground",
+        active && "bg-accent text-accent-foreground",
       )}
     >
       <Icon className="h-4 w-4" />
@@ -42,7 +42,7 @@ export function TiptapEditor({
 
   return (
     <div className="overflow-hidden rounded-lg border border-input bg-background">
-      <div className="flex flex-wrap items-center gap-1 border-b border-border bg-reda-soft/40 px-1.5 py-1">
+      <div className="flex flex-wrap items-center gap-1 border-b border-border bg-muted/50 px-1.5 py-1">
         {button("Bold", editor?.isActive("bold") ?? false, () => editor?.chain().focus().toggleBold().run(), Bold)}
         {button("Italic", editor?.isActive("italic") ?? false, () => editor?.chain().focus().toggleItalic().run(), Italic)}
         {button("Heading", editor?.isActive("heading", { level: 2 }) ?? false, () => editor?.chain().focus().toggleHeading({ level: 2 }).run(), Heading2)}

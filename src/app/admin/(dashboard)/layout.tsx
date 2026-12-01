@@ -6,7 +6,7 @@ import { AdminShell } from "@/components/admin/admin-shell";
 function GateFallback() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background">
-      <span className="h-8 w-8 animate-spin rounded-full border-2 border-reda-soft border-t-reda-growth" />
+      <span className="h-8 w-8 animate-spin rounded-full border-2 border-muted border-t-primary" />
     </div>
   );
 }

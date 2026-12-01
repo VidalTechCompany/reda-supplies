@@ -16,7 +16,7 @@ export default async function AdminQuoteDetailPage({
 
   return (
     <div className="space-y-4">
-      <Link href="/admin/quotes" className="inline-flex items-center gap-1 text-xs font-semibold text-reda-growth">
+      <Link href="/admin/quotes" className="inline-flex items-center gap-1 text-xs font-semibold text-success">
         Back to quote requests
       </Link>
       <QuoteDetailView detail={detail} profiles={profiles} />

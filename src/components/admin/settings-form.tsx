@@ -58,7 +58,7 @@ export function SettingsForm({ settings, canManage }: { settings: SiteSettings; 
       </div>
 
       {!canManage && (
-        <p className="rounded bg-reda-soft px-3 py-2 text-xs text-reda-charcoal">
+        <p className="rounded bg-muted px-3 py-2 text-xs text-foreground">
           Only administrators can change website settings.
         </p>
       )}
