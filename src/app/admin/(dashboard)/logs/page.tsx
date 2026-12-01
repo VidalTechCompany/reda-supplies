@@ -13,11 +13,11 @@ export default async function AdminLogsPage() {
       </div>
 
       {logs.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border py-14 text-center text-sm text-muted-foreground">
+        <div className="rounded-md border border-dashed border-border py-14 text-center text-sm text-muted-foreground">
           No activity recorded yet.
         </div>
       ) : (
-        <ul className="divide-y divide-border rounded-2xl border border-border/70 bg-card">
+        <ul className="admin-panel divide-y divide-border">
           {logs.map((log) => (
             <li key={log.id} className="flex items-start gap-3 p-3">
               <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-reda-growth" />

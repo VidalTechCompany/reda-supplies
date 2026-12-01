@@ -76,14 +76,14 @@ export function QuoteDetailView({
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-sm font-semibold text-reda-primary">{request.reference}</span>
             <span
-              className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+              className={`admin-status ${
                 STATUS_STYLES[request.status] ?? "bg-muted text-muted-foreground"
               }`}
             >
               {request.status}
             </span>
             {request.accepted_at && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-reda-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase text-reda-primary">
+              <span className="admin-status inline-flex items-center gap-1 bg-reda-primary/10 text-reda-primary">
                 Accepted
               </span>
             )}
@@ -123,7 +123,7 @@ export function QuoteDetailView({
         </div>
       </div>
 
-      <dl className="grid grid-cols-2 gap-3 rounded-2xl border border-border/70 bg-card p-4 text-sm sm:grid-cols-4">
+      <dl className="admin-panel grid grid-cols-2 gap-3 p-4 text-sm sm:grid-cols-4">
         <div>
           <dt className="text-xs uppercase tracking-[0.1em] text-muted-foreground">Phone</dt>
           <dd className="mt-0.5 font-medium">{request.phone}</dd>
@@ -143,7 +143,7 @@ export function QuoteDetailView({
       </dl>
 
       {request.instructions && (
-        <p className="whitespace-pre-line rounded-2xl border border-border/70 bg-reda-soft/50 p-3 text-sm text-reda-charcoal">
+        <p className="whitespace-pre-line rounded-md border border-border/70 bg-reda-soft/50 p-3 text-sm text-reda-charcoal">
           {request.instructions}
         </p>
       )}
@@ -155,7 +155,7 @@ export function QuoteDetailView({
             value={request.status}
             onChange={(event) => run(() => setQuoteStatus(request.id, event.target.value))}
             disabled={pending}
-            className="h-10 w-full rounded-lg border border-input bg-background px-2 text-sm"
+            className="h-10 w-full rounded border border-input bg-background px-2 text-sm"
           >
             {QUOTE_STATUSES.map((status) => (
               <option key={status} value={status}>
@@ -170,7 +170,7 @@ export function QuoteDetailView({
             value={request.assigned_to ?? ""}
             onChange={(event) => run(() => assignQuote(request.id, event.target.value))}
             disabled={pending}
-            className="h-10 w-full rounded-lg border border-input bg-background px-2 text-sm"
+            className="h-10 w-full rounded border border-input bg-background px-2 text-sm"
           >
             <option value="">Unassigned</option>
             {profiles.map((profile) => (
@@ -182,7 +182,7 @@ export function QuoteDetailView({
         </label>
       </div>
 
-      <section className="overflow-hidden rounded-2xl border border-border/70 bg-card">
+      <section className="admin-panel overflow-hidden">
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <h2 className="text-sm font-semibold">Requested products</h2>
           <span className="text-sm font-semibold">{formatKES(grandTotal)}</span>
@@ -233,7 +233,7 @@ export function QuoteDetailView({
       </section>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-2xl border border-border/70 bg-card p-4 print:hidden">
+        <section className="admin-panel p-4 print:hidden">
           <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
             Internal notes
           </p>
@@ -242,7 +242,7 @@ export function QuoteDetailView({
           ) : (
             <ul className="mt-2 space-y-1.5">
               {notes.map((note) => (
-                <li key={note.id} className="rounded-lg bg-background p-2 text-xs">
+                <li key={note.id} className="rounded bg-background p-2 text-xs">
                   <p className="whitespace-pre-line">{note.note}</p>
                   <p className="mt-1 text-[10px] text-muted-foreground">
                     {new Date(note.created_at).toLocaleString()}
@@ -275,7 +275,7 @@ export function QuoteDetailView({
           </div>
         </section>
 
-        <section className="rounded-2xl border border-border/70 bg-card p-4">
+        <section className="admin-panel p-4">
           <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">Status history</h2>
           {history.length === 0 ? (
             <p className="mt-2 text-xs text-muted-foreground">No changes recorded.</p>

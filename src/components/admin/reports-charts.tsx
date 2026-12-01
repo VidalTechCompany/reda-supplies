@@ -25,7 +25,7 @@ export function ReportsCharts({
 }) {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <div className="rounded-2xl border border-border/70 bg-card p-4">
+      <div className="admin-panel p-4">
         <h2 className="text-sm font-semibold">Products by category</h2>
         <div className="mt-3 h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
@@ -40,7 +40,7 @@ export function ReportsCharts({
         </div>
       </div>
 
-      <div className="rounded-2xl border border-border/70 bg-card p-4">
+      <div className="admin-panel p-4">
         <h2 className="text-sm font-semibold">Enquiries by status</h2>
         <div className="mt-3 h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">

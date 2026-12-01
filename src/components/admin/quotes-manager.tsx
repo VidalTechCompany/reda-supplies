@@ -36,7 +36,7 @@ export function QuotesManager({ quotes }: { quotes: AdminQuoteRequest[] }) {
 
   if (quotes.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-border py-14 text-center">
+      <div className="rounded-md border border-dashed border-border py-14 text-center">
         <p className="font-semibold">No quotation requests yet</p>
         <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
           Requests submitted from the website cart will appear here.
@@ -62,7 +62,7 @@ export function QuotesManager({ quotes }: { quotes: AdminQuoteRequest[] }) {
               type="button"
               onClick={() => setSearch("")}
               aria-label="Clear search"
-              className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground"
+              className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded text-muted-foreground"
             >
               <X className="h-4 w-4" />
             </button>
@@ -72,7 +72,7 @@ export function QuotesManager({ quotes }: { quotes: AdminQuoteRequest[] }) {
           value={status}
           onChange={(event) => setStatus(event.target.value as QuoteStatus | "all")}
           aria-label="Filter by status"
-          className="h-11 rounded-lg border border-input bg-background px-3 text-sm sm:w-48"
+          className="h-11 rounded border border-input bg-background px-3 text-sm sm:w-48"
         >
           <option value="all">All statuses</option>
           {QUOTE_STATUSES.map((value) => (
@@ -84,7 +84,7 @@ export function QuotesManager({ quotes }: { quotes: AdminQuoteRequest[] }) {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border py-12 text-center text-sm text-muted-foreground">
+        <div className="rounded-md border border-dashed border-border py-12 text-center text-sm text-muted-foreground">
           No quotations match your filters.
         </div>
       ) : (
@@ -93,13 +93,13 @@ export function QuotesManager({ quotes }: { quotes: AdminQuoteRequest[] }) {
             <li key={quote.id}>
               <Link
                 href={`/admin/quotes/${quote.id}`}
-                className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card p-3 transition-colors hover:border-reda-growth/40"
+                className="admin-panel flex items-center gap-3 p-3 transition-colors hover:border-reda-growth/50"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <p className="truncate font-mono text-xs font-semibold text-reda-primary">{quote.reference}</p>
                     <span
-                      className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                      className={`admin-status shrink-0 ${
                         STATUS_STYLES[quote.status] ?? "bg-muted text-muted-foreground"
                       }`}
                     >

@@ -1,11 +1,23 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useForm, useWatch, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Camera, Loader2, Pencil, Plus, Save, Trash2, X } from "lucide-react";
+import {
+  ArrowUpDown,
+  Camera,
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  Pencil,
+  Plus,
+  Save,
+  Search,
+  Trash2,
+  X,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -25,7 +37,34 @@ import type { AdminProduct } from "@/lib/admin/data";
 
 type FormValues = ProductInput;
 
-const fieldClass = "h-11 rounded-lg border-input bg-background text-base sm:text-sm";
+export type ProductFilters = {
+  group?: string;
+  availability?: string;
+  category?: string;
+  q?: string;
+};
+
+const fieldClass = "h-11 rounded border-input bg-background text-base sm:text-sm";
+const selectClass = "h-9 rounded border border-input bg-background px-2 text-[13px]";
+
+const GROUP_LABELS: Record<string, string> = {
+  trees: "Tree Nursery",
+  seedlings: "Seedlings",
+  inputs: "Farm Inputs",
+};
+
+const GROUP_OF: Record<string, string> = {
+  "fruit-trees": "trees",
+  "ornamental-trees": "trees",
+  "indigenous-trees": "trees",
+  "hedge-plants": "trees",
+  "vegetable-seedlings": "seedlings",
+  "flower-seedlings": "seedlings",
+  "herbs": "inputs",
+  "indoor-plants": "inputs",
+};
+
+const PAGE_SIZE = 10;
 
 function slugify(value: string) {
   return value
@@ -33,6 +72,16 @@ function slugify(value: string) {
     .trim()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+}
+
+function availabilityOf(product: AdminProduct) {
+  if (!product.in_stock || product.stock_quantity <= 0) {
+    return { label: "Out of stock", className: "bg-destructive/10 text-destructive" };
+  }
+  if (product.stock_quantity <= 10) {
+    return { label: "Low stock", className: "bg-warning/10 text-warning" };
+  }
+  return { label: "In stock", className: "bg-reda-soft text-reda-primary" };
 }
 
 function emptyProduct(): FormValues {
@@ -63,14 +112,107 @@ function emptyProduct(): FormValues {
 export function ProductsManager({
   products,
   startNew,
+  initialFilters,
 }: {
   products: AdminProduct[];
   startNew: boolean;
+  initialFilters?: ProductFilters;
 }) {
   const router = useRouter();
   const [editing, setEditing] = useState<AdminProduct | "new" | null>(startNew ? "new" : null);
   const [pendingDelete, setPendingDelete] = useState<AdminProduct | null>(null);
   const [deleting, startDelete] = useTransition();
+
+  const [search, setSearchState] = useState(initialFilters?.q ?? "");
+  const [group, setGroupState] = useState(initialFilters?.group ?? "all");
+  const [category, setCategoryState] = useState(initialFilters?.category ?? "all");
+  const [status, setStatusState] = useState("all");
+  const [availability, setAvailabilityState] = useState(initialFilters?.availability ?? "all");
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [page, setPage] = useState(1);
+  const [sort, setSort] = useState<{ key: "name" | "stock"; dir: "asc" | "desc" } | null>(null);
+
+  const resetPaging = () => {
+    setPage(1);
+    setSelected(new Set());
+  };
+  const setSearch = (value: string) => {
+    setSearchState(value);
+    resetPaging();
+  };
+  const setGroup = (value: string) => {
+    setGroupState(value);
+    resetPaging();
+  };
+  const setCategory = (value: string) => {
+    setCategoryState(value);
+    resetPaging();
+  };
+  const setStatus = (value: string) => {
+    setStatusState(value);
+    resetPaging();
+  };
+  const setAvailability = (value: string) => {
+    setAvailabilityState(value);
+    resetPaging();
+  };
+
+  const filtered = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    const list = products.filter((product) => {
+      if (group !== "all" && (GROUP_OF[product.category] ?? "other") !== group) return false;
+      if (category !== "all" && product.category !== category) return false;
+      if (status !== "all" && product.status !== status) return false;
+      if (availability === "low" && product.stock_quantity > 10) return false;
+      if (availability === "out" && product.in_stock && product.stock_quantity > 0) return false;
+      if (!term) return true;
+      return (
+        product.name.toLowerCase().includes(term) ||
+        product.slug.toLowerCase().includes(term) ||
+        product.category.toLowerCase().includes(term)
+      );
+    });
+    if (sort) {
+      list.sort((a, b) => {
+        const result =
+          sort.key === "name"
+            ? a.name.localeCompare(b.name)
+            : a.stock_quantity - b.stock_quantity;
+        return sort.dir === "asc" ? result : -result;
+      });
+    }
+    return list;
+  }, [products, search, group, category, status, availability, sort]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageItems = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const allPageSelected = pageItems.length > 0 && pageItems.every((item) => selected.has(item.id));
+
+  const toggleSort = (key: "name" | "stock") =>
+    setSort((current) =>
+      current?.key === key
+        ? current.dir === "asc"
+          ? { key, dir: "desc" }
+          : null
+        : { key, dir: "asc" },
+    );
+
+  const toggleRow = (id: string) =>
+    setSelected((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  const togglePage = () =>
+    setSelected((current) => {
+      const next = new Set(current);
+      if (allPageSelected) pageItems.forEach((item) => next.delete(item.id));
+      else pageItems.forEach((item) => next.add(item.id));
+      return next;
+    });
 
   const confirmDelete = () => {
     if (!pendingDelete) return;
@@ -79,6 +221,11 @@ export function ProductsManager({
       if (result.status === "success") {
         toast.success(result.message);
         setPendingDelete(null);
+        setSelected((current) => {
+          const next = new Set(current);
+          next.delete(pendingDelete.id);
+          return next;
+        });
         router.refresh();
       } else {
         toast.error(result.message);
@@ -86,81 +233,388 @@ export function ProductsManager({
     });
   };
 
+  const bulkDelete = () => {
+    const ids = Array.from(selected);
+    if (ids.length === 0) return;
+    startDelete(async () => {
+      let removed = 0;
+      for (const id of ids) {
+        const result = await deleteProduct(id);
+        if (result.status === "success") removed += 1;
+      }
+      toast.success(`${removed} product${removed !== 1 ? "s" : ""} deleted`);
+      setSelected(new Set());
+      router.refresh();
+    });
+  };
+
+  const hasFilters = search || group !== "all" || category !== "all" || status !== "all" || availability !== "all";
+
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight sm:text-2xl">Products</h1>
-          <p className="mt-1 text-sm text-muted-foreground">{products.length} products in the catalogue.</p>
+          <h1 className="text-2xl font-bold tracking-tight">Products</h1>
+          <p className="mt-0.5 text-[13px] text-muted-foreground">
+            {filtered.length} of {products.length} products
+            {group !== "all" && GROUP_LABELS[group] ? ` · ${GROUP_LABELS[group]}` : ""}
+          </p>
         </div>
-        <Button className="h-11 w-full sm:w-auto" onClick={() => setEditing("new")}>
+        <Button className="h-9 w-full sm:w-auto" onClick={() => setEditing("new")}>
           <Plus className="mr-1.5 h-4 w-4" />
           Add product
         </Button>
       </div>
 
-      {products.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border py-14 text-center">
-          <p className="font-semibold">No products yet</p>
-          <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
-            Add your first product to publish it to the public catalogue.
-          </p>
-          <Button className="mt-4" onClick={() => setEditing("new")}>
-            <Plus className="mr-1.5 h-4 w-4" />
-            Add product
-          </Button>
-        </div>
-      ) : (
-        <ul className="space-y-2">
-          {products.map((product) => (
-            <li
-              key={product.id}
-              className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card p-3"
+      <div className="admin-panel">
+        <div className="flex flex-col gap-2 border-b border-border p-2.5 sm:flex-row sm:items-center">
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search products…"
+              aria-label="Search products"
+              className="h-9 pl-8 pr-8 text-[13px]"
+            />
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                aria-label="Clear search"
+                className="absolute right-1 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <select
+              value={group}
+              onChange={(event) => setGroup(event.target.value)}
+              aria-label="Filter by division"
+              className={selectClass}
             >
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-reda-soft">
-                {product.image && (
-                  <Image src={product.image} alt={product.name} fill sizes="56px" className="object-cover" />
-                )}
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold">{product.name}</p>
-                <p className="truncate text-xs text-muted-foreground">
-                  KES {product.price} · {product.stock_quantity} in stock · {product.category}
-                </p>
-              </div>
-              <div className="flex shrink-0 items-center gap-1">
-                <span
-                  className={
-                    product.status === "published"
-                      ? "hidden rounded-full bg-reda-soft px-2 py-0.5 text-[10px] font-bold uppercase text-reda-primary sm:inline"
-                      : "hidden rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold uppercase text-muted-foreground sm:inline"
-                  }
+              <option value="all">All divisions</option>
+              <option value="trees">Tree Nursery</option>
+              <option value="seedlings">Seedlings</option>
+              <option value="inputs">Farm Inputs</option>
+            </select>
+            <select
+              value={category}
+              onChange={(event) => setCategory(event.target.value)}
+              aria-label="Filter by category"
+              className={selectClass}
+            >
+              <option value="all">All categories</option>
+              {CATEGORIES.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+            <select
+              value={availability}
+              onChange={(event) => setAvailability(event.target.value)}
+              aria-label="Filter by availability"
+              className={selectClass}
+            >
+              <option value="all">Availability</option>
+              <option value="low">Low stock</option>
+              <option value="out">Out of stock</option>
+            </select>
+            <select
+              value={status}
+              onChange={(event) => setStatus(event.target.value)}
+              aria-label="Filter by status"
+              className={selectClass}
+            >
+              <option value="all">Status</option>
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+          </div>
+        </div>
+
+        {selected.size > 0 && (
+          <div className="flex items-center justify-between gap-2 border-b border-border bg-reda-soft/60 px-2.5 py-2">
+            <span className="text-[13px] font-medium">{selected.size} selected</span>
+            <div className="flex gap-2">
+              <Button variant="ghost" size="sm" className="h-8 text-[13px]" onClick={() => setSelected(new Set())}>
+                Clear
+              </Button>
+              <Button
+                variant="destructive"
+                size="sm"
+                className="h-8 text-[13px]"
+                disabled={deleting}
+                onClick={bulkDelete}
+              >
+                {deleting ? "Deleting…" : "Delete selected"}
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {filtered.length === 0 ? (
+          <div className="px-4 py-14 text-center">
+            <p className="text-sm font-semibold">
+              {products.length === 0 ? "No products yet" : "No products match your filters"}
+            </p>
+            <p className="mx-auto mt-1 max-w-sm text-[13px] text-muted-foreground">
+              {products.length === 0
+                ? "Add your first product to publish it to the public catalogue."
+                : "Try adjusting the search or filters."}
+            </p>
+            {products.length === 0 ? (
+              <Button className="mt-4 h-9" onClick={() => setEditing("new")}>
+                <Plus className="mr-1.5 h-4 w-4" />
+                Add product
+              </Button>
+            ) : (
+              hasFilters && (
+                <Button
+                  variant="outline"
+                  className="mt-4 h-9"
+                  onClick={() => {
+                    setSearch("");
+                    setGroup("all");
+                    setCategory("all");
+                    setStatus("all");
+                    setAvailability("all");
+                  }}
                 >
-                  {product.status}
+                  Clear filters
+                </Button>
+              )
+            )}
+          </div>
+        ) : (
+          <>
+            {/* Desktop table */}
+            <div className="hidden overflow-x-auto md:block">
+              <table className="admin-table">
+                <thead>
+                  <tr>
+                    <th className="w-9">
+                      <input
+                        type="checkbox"
+                        checked={allPageSelected}
+                        onChange={togglePage}
+                        aria-label="Select all on this page"
+                        className="h-4 w-4 rounded border-input text-reda-primary focus:ring-reda-growth"
+                      />
+                    </th>
+                    <th>
+                      <button
+                        type="button"
+                        onClick={() => toggleSort("name")}
+                        className="inline-flex items-center gap-1 uppercase hover:text-foreground"
+                      >
+                        Product <ArrowUpDown className="h-3 w-3" aria-hidden />
+                      </button>
+                    </th>
+                    <th>Category</th>
+                    <th>Division</th>
+                    <th>
+                      <button
+                        type="button"
+                        onClick={() => toggleSort("stock")}
+                        className="inline-flex items-center gap-1 uppercase hover:text-foreground"
+                      >
+                        Availability <ArrowUpDown className="h-3 w-3" aria-hidden />
+                      </button>
+                    </th>
+                    <th>Status</th>
+                    <th className="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {pageItems.map((product) => {
+                    const availabilityInfo = availabilityOf(product);
+                    return (
+                      <tr key={product.id} data-selected={selected.has(product.id)}>
+                        <td>
+                          <input
+                            type="checkbox"
+                            checked={selected.has(product.id)}
+                            onChange={() => toggleRow(product.id)}
+                            aria-label={`Select ${product.name}`}
+                            className="h-4 w-4 rounded border-input text-reda-primary focus:ring-reda-growth"
+                          />
+                        </td>
+                        <td>
+                          <div className="flex items-center gap-2.5">
+                            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded border border-border bg-reda-soft">
+                              {product.image && (
+                                <Image
+                                  src={product.image}
+                                  alt={product.name}
+                                  fill
+                                  sizes="36px"
+                                  className="object-cover"
+                                />
+                              )}
+                            </div>
+                            <div className="min-w-0">
+                              <p className="truncate text-[13px] font-medium">{product.name}</p>
+                              <p className="truncate text-xs text-muted-foreground">{product.slug}</p>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="text-muted-foreground">{product.category}</td>
+                        <td className="text-muted-foreground">
+                          {GROUP_LABELS[GROUP_OF[product.category] ?? ""] ?? "—"}
+                        </td>
+                        <td>
+                          <span className={`admin-status ${availabilityInfo.className}`}>
+                            {availabilityInfo.label}
+                          </span>
+                          <span className="ml-1.5 text-xs text-muted-foreground">
+                            {product.stock_quantity}
+                          </span>
+                        </td>
+                        <td>
+                          <span
+                            className={`admin-status ${
+                              product.status === "published"
+                                ? "bg-reda-soft text-reda-primary"
+                                : "bg-muted text-muted-foreground"
+                            }`}
+                          >
+                            {product.status}
+                          </span>
+                        </td>
+                        <td>
+                          <div className="flex items-center justify-end gap-1">
+                            <button
+                              type="button"
+                              className="admin-icon-btn"
+                              onClick={() => setEditing(product)}
+                              aria-label={`Edit ${product.name}`}
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </button>
+                            <button
+                              type="button"
+                              className="admin-icon-btn"
+                              data-danger="true"
+                              onClick={() => setPendingDelete(product)}
+                              aria-label={`Delete ${product.name}`}
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile list */}
+            <ul className="divide-y divide-border md:hidden">
+              {pageItems.map((product) => {
+                const availabilityInfo = availabilityOf(product);
+                return (
+                  <li key={product.id} className="flex items-start gap-2.5 p-2.5">
+                    <input
+                      type="checkbox"
+                      checked={selected.has(product.id)}
+                      onChange={() => toggleRow(product.id)}
+                      aria-label={`Select ${product.name}`}
+                      className="mt-1 h-4 w-4 shrink-0 rounded border-input text-reda-primary focus:ring-reda-growth"
+                    />
+                    <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded border border-border bg-reda-soft">
+                      {product.image && (
+                        <Image
+                          src={product.image}
+                          alt={product.name}
+                          fill
+                          sizes="44px"
+                          className="object-cover"
+                        />
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[13px] font-medium">{product.name}</p>
+                      <p className="truncate text-xs text-muted-foreground">
+                        {product.category} · {product.stock_quantity} in stock
+                      </p>
+                      <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                        <span className={`admin-status ${availabilityInfo.className}`}>
+                          {availabilityInfo.label}
+                        </span>
+                        <span
+                          className={`admin-status ${
+                            product.status === "published"
+                              ? "bg-reda-soft text-reda-primary"
+                              : "bg-muted text-muted-foreground"
+                          }`}
+                        >
+                          {product.status}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button
+                        type="button"
+                        className="admin-icon-btn"
+                        onClick={() => setEditing(product)}
+                        aria-label={`Edit ${product.name}`}
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        className="admin-icon-btn"
+                        data-danger="true"
+                        onClick={() => setPendingDelete(product)}
+                        aria-label={`Delete ${product.name}`}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {totalPages > 1 && (
+              <div className="flex items-center justify-between gap-2 border-t border-border px-2.5 py-2 text-xs text-muted-foreground">
+                <span>
+                  {(currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filtered.length)} of{" "}
+                  {filtered.length}
                 </span>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="touch-target h-10 w-10"
-                  onClick={() => setEditing(product)}
-                  aria-label={`Edit ${product.name}`}
-                >
-                  <Pencil className="h-4 w-4" />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="touch-target h-10 w-10 text-destructive"
-                  onClick={() => setPendingDelete(product)}
-                  aria-label={`Delete ${product.name}`}
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setPage((value) => Math.max(1, value - 1))}
+                    disabled={currentPage === 1}
+                    aria-label="Previous page"
+                    className="admin-icon-btn disabled:opacity-40"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <span className="px-1">
+                    {currentPage} / {totalPages}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setPage((value) => Math.min(totalPages, value + 1))}
+                    disabled={currentPage === totalPages}
+                    aria-label="Next page"
+                    className="admin-icon-btn disabled:opacity-40"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
-            </li>
-          ))}
-        </ul>
-      )}
+            )}
+          </>
+        )}
+      </div>
 
       {editing && (
         <ProductEditor
@@ -282,7 +736,7 @@ function ProductEditor({
 
         <form onSubmit={onSubmit} className="space-y-4 p-4">
           <div className="flex items-center gap-3">
-            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-border bg-reda-soft">
+            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md border border-border bg-reda-soft">
               {imagePreview ? (
                 <Image src={imagePreview} alt="Preview" fill sizes="80px" className="object-cover" />
               ) : (
@@ -358,11 +812,11 @@ function ProductEditor({
               <select
                 id="category"
                 {...form.register("category")}
-                className="h-11 w-full rounded-lg border border-input bg-background px-3 text-base sm:text-sm"
+                className="h-11 w-full rounded border border-input bg-background px-3 text-base sm:text-sm"
               >
-                {CATEGORIES.map((category) => (
-                  <option key={category.value} value={category.value}>
-                    {category.label}
+                {CATEGORIES.map((item) => (
+                  <option key={item.value} value={item.value}>
+                    {item.label}
                   </option>
                 ))}
               </select>
@@ -372,7 +826,7 @@ function ProductEditor({
               <select
                 id="status"
                 {...form.register("status")}
-                className="h-11 w-full rounded-lg border border-input bg-background px-3 text-base sm:text-sm"
+                className="h-11 w-full rounded border border-input bg-background px-3 text-base sm:text-sm"
               >
                 <option value="draft">Draft</option>
                 <option value="published">Published</option>
@@ -403,7 +857,7 @@ function ProductEditor({
               <select
                 id="careLevel"
                 {...form.register("careLevel")}
-                className="h-11 w-full rounded-lg border border-input bg-background px-3 text-base sm:text-sm"
+                className="h-11 w-full rounded border border-input bg-background px-3 text-base sm:text-sm"
               >
                 <option value="easy">Easy</option>
                 <option value="moderate">Moderate</option>
@@ -442,7 +896,7 @@ function ProductEditor({
               id="description"
               {...form.register("description")}
               rows={5}
-              className="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-base sm:text-sm"
+              className="w-full rounded border border-input bg-background px-3 py-2.5 text-base sm:text-sm"
             />
           </div>
 
@@ -453,7 +907,7 @@ function ProductEditor({
               { field: "bestseller" as const, label: "Bestseller" },
               { field: "newArrival" as const, label: "New arrival" },
             ].map((item) => (
-              <label key={item.field} className="flex min-h-[44px] items-center gap-2 rounded-lg border border-border px-3 text-sm">
+              <label key={item.field} className="flex min-h-[44px] items-center gap-2 rounded border border-border px-3 text-sm">
                 <input
                   type="checkbox"
                   {...form.register(item.field)}

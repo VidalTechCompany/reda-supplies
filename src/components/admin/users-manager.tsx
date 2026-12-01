@@ -32,7 +32,7 @@ export function UsersManager({
 
   if (profiles.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-border py-14 text-center">
+      <div className="rounded-md border border-dashed border-border py-14 text-center">
         <p className="font-semibold">No staff profiles yet</p>
         <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
           Profiles are created automatically the first time a staff member signs in.
@@ -44,7 +44,7 @@ export function UsersManager({
   return (
     <ul className="space-y-2">
       {profiles.map((profile) => (
-        <li key={profile.id} className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card p-3">
+        <li key={profile.id} className="admin-panel flex items-center gap-3 p-3">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-reda-soft text-xs font-bold text-reda-primary">
             {(profile.full_name || "Staff").slice(0, 2).toUpperCase()}
           </span>
@@ -53,7 +53,7 @@ export function UsersManager({
             <p className="truncate text-xs text-muted-foreground">{profile.id.slice(0, 8)}</p>
           </div>
           {profile.id === currentUserId ? (
-            <span className="shrink-0 rounded-full bg-reda-soft px-2.5 py-1 text-[10px] font-bold uppercase text-reda-primary">
+            <span className="admin-status shrink-0 bg-reda-soft text-reda-primary">
               You · {profile.role}
             </span>
           ) : (
@@ -61,7 +61,7 @@ export function UsersManager({
               value={profile.role}
               disabled={!canManage || pending}
               onChange={(event) => changeRole(profile.id, event.target.value)}
-              className="h-10 shrink-0 rounded-lg border border-input bg-background px-2 text-xs disabled:opacity-60"
+              className="h-10 shrink-0 rounded border border-input bg-background px-2 text-xs disabled:opacity-60"
               aria-label={`Role for ${profile.full_name || "staff"}`}
             >
               <option value="staff">Staff</option>
@@ -76,7 +76,7 @@ export function UsersManager({
 
 export function RolesNotice() {
   return (
-    <p className="flex items-start gap-2 rounded-xl bg-reda-soft p-3 text-xs text-reda-charcoal">
+    <p className="flex items-start gap-2 rounded-md bg-reda-soft p-3 text-xs text-reda-charcoal">
       Roles are enforced in Supabase with row level security. Only administrators can
       change roles, and nobody can change their own role.
     </p>

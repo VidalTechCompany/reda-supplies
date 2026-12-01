@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getAdminEnquiries, getAdminProducts, getDashboardStats } from "@/lib/admin/data";
 import { isSupabaseConfigured } from "@/lib/admin/auth";
@@ -25,36 +26,32 @@ export default async function AdminOverviewPage() {
     { label: "Products", value: stats.products, href: "/admin/products" },
     { label: "New quotes", value: stats.newQuotes, href: "/admin/quotes" },
     { label: "New enquiries", value: stats.newEnquiries, href: "/admin/enquiries" },
-    { label: "Low stock", value: stats.lowStock, href: "/admin/products" },
+    { label: "Low stock", value: stats.lowStock, href: "/admin/products?availability=low" },
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight sm:text-2xl">Dashboard</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Manage products, updates and customer enquiries from your phone.
+          <h1 className="text-2xl font-bold tracking-tight">Overview</h1>
+          <p className="mt-0.5 text-[13px] text-muted-foreground">
+            Manage products, updates and customer enquiries.
           </p>
         </div>
         <div className="flex gap-2">
-          <Button asChild className="h-10 flex-1 sm:flex-none">
-            <Link href="/admin/products?new=1">
-              Add product
-            </Link>
+          <Button asChild className="h-9 flex-1 sm:flex-none">
+            <Link href="/admin/products?new=1">Add product</Link>
           </Button>
-          <Button asChild variant="outline" className="h-10 flex-1 sm:flex-none">
-            <Link href="/admin/news?new=1">
-              Write update
-            </Link>
+          <Button asChild variant="outline" className="h-9 flex-1 sm:flex-none">
+            <Link href="/admin/news?new=1">Write update</Link>
           </Button>
         </div>
       </div>
 
       {!isSupabaseConfigured() && (
-        <div className="rounded-2xl border border-reda-accent/40 bg-reda-soft p-4">
-          <p className="font-semibold text-reda-primary">Supabase is not connected yet</p>
-          <p className="mt-1 text-sm text-reda-charcoal/80">
+        <div className="admin-panel border-reda-accent/40 bg-reda-soft p-3.5">
+          <p className="text-[13px] font-semibold text-reda-primary">Supabase is not connected yet</p>
+          <p className="mt-1 text-[13px] text-reda-charcoal/80">
             Add <code className="rounded bg-white/60 px-1">NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
             <code className="rounded bg-white/60 px-1">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to your
             environment, then run the migrations in <code className="rounded bg-white/60 px-1">supabase/migrations</code>.
@@ -68,36 +65,39 @@ export default async function AdminOverviewPage() {
           <Link
             key={card.label}
             href={card.href}
-            className="rounded-2xl border border-border/70 bg-card p-4 transition-colors hover:border-reda-growth/40"
+            className="admin-panel p-4 transition-colors hover:border-reda-growth/50"
           >
-            <p className="text-2xl font-bold leading-none">{card.value}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{card.label}</p>
+            <p className="text-2xl font-bold leading-none tracking-tight">{card.value}</p>
+            <p className="mt-1.5 text-xs text-muted-foreground">{card.label}</p>
           </Link>
         ))}
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-2xl border border-border/70 bg-card">
-          <div className="flex items-center justify-between border-b border-border px-4 py-3">
-            <h2 className="text-sm font-semibold">Recent enquiries</h2>
-            <Link href="/admin/enquiries" className="text-xs font-semibold text-reda-growth">
-              View all
+        <section className="admin-panel">
+          <div className="admin-panel-header">
+            <h2 className="admin-panel-title">Recent enquiries</h2>
+            <Link
+              href="/admin/enquiries"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-reda-growth hover:underline"
+            >
+              View all <ArrowRight className="h-3 w-3" aria-hidden />
             </Link>
           </div>
           {enquiries.length === 0 ? (
-            <p className="px-4 py-8 text-center text-sm text-muted-foreground">No enquiries yet.</p>
+            <p className="px-4 py-8 text-center text-[13px] text-muted-foreground">No enquiries yet.</p>
           ) : (
             <ul className="divide-y divide-border">
               {enquiries.slice(0, 5).map((enquiry) => (
-                <li key={enquiry.id} className="flex items-start gap-3 px-4 py-3">
+                <li key={enquiry.id} className="flex items-start gap-3 px-3.5 py-2.5">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium">{enquiry.full_name}</p>
+                    <p className="truncate text-[13px] font-medium">{enquiry.full_name}</p>
                     <p className="truncate text-xs text-muted-foreground">
                       {enquiry.product || enquiry.location || enquiry.phone}
                     </p>
                   </div>
                   <span
-                    className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] ${
+                    className={`admin-status shrink-0 ${
                       STATUS_STYLES[enquiry.status] ?? "bg-muted text-muted-foreground"
                     }`}
                   >
@@ -109,24 +109,29 @@ export default async function AdminOverviewPage() {
           )}
         </section>
 
-        <section className="rounded-2xl border border-border/70 bg-card">
-          <div className="flex items-center justify-between border-b border-border px-4 py-3">
-            <h2 className="text-sm font-semibold">Low stock</h2>
-            <Link href="/admin/products" className="text-xs font-semibold text-reda-growth">
-              Manage
+        <section className="admin-panel">
+          <div className="admin-panel-header">
+            <h2 className="admin-panel-title">Low stock</h2>
+            <Link
+              href="/admin/products"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-reda-growth hover:underline"
+            >
+              Manage <ArrowRight className="h-3 w-3" aria-hidden />
             </Link>
           </div>
           {lowStock.length === 0 ? (
-            <p className="px-4 py-8 text-center text-sm text-muted-foreground">Stock levels look healthy.</p>
+            <p className="px-4 py-8 text-center text-[13px] text-muted-foreground">
+              Stock levels look healthy.
+            </p>
           ) : (
             <ul className="divide-y divide-border">
               {lowStock.map((product) => (
-                <li key={product.id} className="flex items-center gap-3 px-4 py-3">
+                <li key={product.id} className="flex items-center gap-3 px-3.5 py-2.5">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium">{product.name}</p>
+                    <p className="truncate text-[13px] font-medium">{product.name}</p>
                     <p className="text-xs text-muted-foreground">{product.category}</p>
                   </div>
-                  <span className="shrink-0 rounded-full bg-destructive/10 px-2 py-0.5 text-[10px] font-bold text-destructive">
+                  <span className="admin-status shrink-0 bg-destructive/10 text-destructive">
                     {product.stock_quantity} left
                   </span>
                 </li>
@@ -136,9 +141,11 @@ export default async function AdminOverviewPage() {
         </section>
       </div>
 
-      <section className="rounded-2xl border border-border/70 bg-card p-4">
-        <h2 className="text-sm font-semibold">Quick actions</h2>
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <section className="admin-panel">
+        <div className="admin-panel-header">
+          <h2 className="admin-panel-title">Quick actions</h2>
+        </div>
+        <div className="grid grid-cols-2 gap-2 p-3.5 sm:grid-cols-4">
           {[
             { href: "/admin/products?new=1", label: "Add product" },
             { href: "/admin/news?new=1", label: "Write update" },
@@ -148,7 +155,7 @@ export default async function AdminOverviewPage() {
             <Link
               key={action.href}
               href={action.href}
-              className="flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl border border-border/70 bg-background px-2 py-2 text-[11px] font-medium text-muted-foreground hover:text-foreground"
+              className="flex h-11 items-center justify-center rounded border border-border bg-background px-2 text-[13px] font-medium text-muted-foreground transition-colors hover:border-reda-growth/50 hover:text-foreground"
             >
               {action.label}
             </Link>

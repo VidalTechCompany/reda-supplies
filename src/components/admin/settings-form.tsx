@@ -10,7 +10,7 @@ import { toast } from "@/components/ui/toast";
 import { saveSettings } from "@/app/admin/actions";
 import type { SiteSettings } from "@/lib/admin/data";
 
-const fieldClass = "h-11 rounded-lg border-input bg-background text-base sm:text-sm";
+const fieldClass = "h-11 rounded border-input bg-background text-base sm:text-sm";
 
 export function SettingsForm({ settings, canManage }: { settings: SiteSettings; canManage: boolean }) {
   const router = useRouter();
@@ -33,7 +33,7 @@ export function SettingsForm({ settings, canManage }: { settings: SiteSettings; 
   };
 
   return (
-    <div className="space-y-4 rounded-2xl border border-border/70 bg-card p-4">
+    <div className="admin-panel space-y-4 p-4">
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
           <Label htmlFor="company_name">Company name</Label>
@@ -58,7 +58,7 @@ export function SettingsForm({ settings, canManage }: { settings: SiteSettings; 
       </div>
 
       {!canManage && (
-        <p className="rounded-lg bg-reda-soft px-3 py-2 text-xs text-reda-charcoal">
+        <p className="rounded bg-reda-soft px-3 py-2 text-xs text-reda-charcoal">
           Only administrators can change website settings.
         </p>
       )}

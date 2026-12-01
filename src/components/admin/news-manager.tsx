@@ -19,7 +19,7 @@ import type { AdminArticle } from "@/lib/admin/data";
 
 type FormValues = ArticleInput;
 
-const fieldClass = "h-11 rounded-lg border-input bg-background text-base sm:text-sm";
+const fieldClass = "h-11 rounded border-input bg-background text-base sm:text-sm";
 
 function slugify(value: string) {
   return value
@@ -49,7 +49,7 @@ export function NewsManager({ articles, startNew }: { articles: AdminArticle[]; 
       </div>
 
       {articles.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border py-14 text-center">
+        <div className="rounded-md border border-dashed border-border py-14 text-center">
           <p className="font-semibold">No articles yet</p>
           <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
             Publish planting advice, nursery news and company announcements.
@@ -62,7 +62,7 @@ export function NewsManager({ articles, startNew }: { articles: AdminArticle[]; 
       ) : (
         <ul className="space-y-2">
           {articles.map((article) => (
-            <li key={article.id} className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card p-3">
+            <li key={article.id} className="admin-panel flex items-center gap-3 p-3">
               <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-reda-soft">
                 {article.cover_image && (
                   <Image src={article.cover_image} alt={article.title} fill sizes="56px" className="object-cover" />
@@ -239,12 +239,12 @@ function ArticleEditor({
               {...form.register("excerpt")}
               rows={2}
               placeholder="Short summary shown on the news page"
-              className="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-base sm:text-sm"
+              className="w-full rounded border border-input bg-background px-3 py-2.5 text-base sm:text-sm"
             />
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-border bg-reda-soft">
+            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md border border-border bg-reda-soft">
               {cover ? (
                 <Image src={cover} alt="Cover" fill sizes="80px" className="object-cover" />
               ) : (
@@ -317,7 +317,7 @@ function ArticleEditor({
             <select
               id="status"
               {...form.register("status")}
-              className="h-11 w-full rounded-lg border border-input bg-background px-3 text-base sm:text-sm"
+              className="h-11 w-full rounded border border-input bg-background px-3 text-base sm:text-sm"
             >
               <option value="draft">Draft</option>
               <option value="published">Published</option>

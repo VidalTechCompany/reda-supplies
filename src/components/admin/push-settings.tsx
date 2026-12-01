@@ -116,7 +116,7 @@ export function PushSettings({ canSend }: { canSend: boolean }) {
   };
 
   return (
-    <div className="space-y-3 rounded-2xl border border-border/70 bg-card p-4">
+    <div className="admin-panel space-y-3 p-4">
       <div>
         <h2 className="text-sm font-semibold">Web notifications</h2>
         <p className="mt-1 text-xs text-muted-foreground">
@@ -127,10 +127,10 @@ export function PushSettings({ canSend }: { canSend: boolean }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="rounded-full bg-reda-soft px-2.5 py-1 font-semibold text-reda-primary">
+        <span className="admin-status bg-reda-soft text-reda-primary">
           Permission: {permission}
         </span>
-        <span className="rounded-full bg-reda-soft px-2.5 py-1 font-semibold text-reda-primary">
+        <span className="admin-status bg-reda-soft text-reda-primary">
           {subscribed ? "Subscribed on this device" : "Not subscribed"}
         </span>
       </div>

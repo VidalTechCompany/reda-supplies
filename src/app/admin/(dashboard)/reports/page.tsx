@@ -35,7 +35,7 @@ export default async function AdminReportsPage() {
           { label: "Enquiries (latest 100)", value: enquiries.length },
           { label: "New enquiries", value: enquiries.filter((item) => item.status === "new").length },
         ].map((card) => (
-          <div key={card.label} className="rounded-2xl border border-border/70 bg-card p-4">
+          <div key={card.label} className="admin-panel p-4">
             <p className="text-2xl font-bold leading-none">{card.value}</p>
             <p className="mt-1 text-xs text-muted-foreground">{card.label}</p>
           </div>
@@ -43,7 +43,7 @@ export default async function AdminReportsPage() {
       </div>
 
       {products.length === 0 && enquiries.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border py-14 text-center text-sm text-muted-foreground">
+        <div className="rounded-md border border-dashed border-border py-14 text-center text-sm text-muted-foreground">
           No data to chart yet.
         </div>
       ) : (

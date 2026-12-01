@@ -23,7 +23,7 @@ export default async function AdminCategoriesPage() {
             <li key={category.value}>
               <Link
                 href={`/admin/products`}
-                className="flex min-h-[64px] items-center gap-3 rounded-2xl border border-border/70 bg-card p-3.5 hover:border-reda-growth/40"
+                className="admin-panel flex min-h-[64px] items-center gap-3 p-3.5 transition-colors hover:border-reda-growth/50"
               >
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold">{category.label}</span>

@@ -85,7 +85,7 @@ export function EnquiriesManager({
 
   if (enquiries.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-border py-14 text-center">
+      <div className="rounded-md border border-dashed border-border py-14 text-center">
         <p className="font-semibold">No enquiries yet</p>
         <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
           Customer enquiries submitted on the website will appear here.
@@ -99,7 +99,7 @@ export function EnquiriesManager({
       {enquiries.map((enquiry) => {
         const expanded = openId === enquiry.id;
         return (
-          <li key={enquiry.id} className="rounded-2xl border border-border/70 bg-card">
+          <li key={enquiry.id} className="admin-panel">
             <button
               type="button"
               onClick={() => toggle(enquiry.id)}
@@ -109,7 +109,7 @@ export function EnquiriesManager({
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <p className="truncate text-sm font-semibold">{enquiry.full_name}</p>
-                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${STATUS_STYLES[enquiry.status] ?? "bg-muted text-muted-foreground"}`}>
+                  <span className={`admin-status shrink-0 ${STATUS_STYLES[enquiry.status] ?? "bg-muted text-muted-foreground"}`}>
                     {enquiry.status}
                   </span>
                 </div>
@@ -145,7 +145,7 @@ export function EnquiriesManager({
                 </dl>
 
                 {enquiry.message && (
-                  <p className="whitespace-pre-line rounded-lg bg-reda-soft/60 p-2.5 text-sm text-reda-charcoal">
+                  <p className="whitespace-pre-line rounded bg-reda-soft/60 p-2.5 text-sm text-reda-charcoal">
                     {enquiry.message}
                   </p>
                 )}
@@ -174,7 +174,7 @@ export function EnquiriesManager({
                       value={enquiry.status}
                       onChange={(event) => changeStatus(enquiry.id, event.target.value)}
                       disabled={pending}
-                      className="h-10 w-full rounded-lg border border-input bg-background px-2 text-sm"
+                      className="h-10 w-full rounded border border-input bg-background px-2 text-sm"
                     >
                       {STATUSES.map((status) => (
                         <option key={status} value={status}>
@@ -189,7 +189,7 @@ export function EnquiriesManager({
                       value={enquiry.assigned_to ?? ""}
                       onChange={(event) => assign(enquiry.id, event.target.value)}
                       disabled={pending}
-                      className="h-10 w-full rounded-lg border border-input bg-background px-2 text-sm"
+                      className="h-10 w-full rounded border border-input bg-background px-2 text-sm"
                     >
                       <option value="">Unassigned</option>
                       {profiles.map((profile) => (
@@ -210,7 +210,7 @@ export function EnquiriesManager({
                   ) : (
                     <ul className="space-y-1.5">
                       {(notes[enquiry.id] ?? []).map((note) => (
-                        <li key={note.id} className="rounded-lg bg-background p-2 text-xs">
+                        <li key={note.id} className="rounded bg-background p-2 text-xs">
                           <p className="whitespace-pre-line">{note.note}</p>
                           <p className="mt-1 text-[10px] text-muted-foreground">
                             {new Date(note.created_at).toLocaleString()}
