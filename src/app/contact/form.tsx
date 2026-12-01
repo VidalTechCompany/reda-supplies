@@ -149,8 +149,8 @@ export function ContactForm({
         </div>
 
         {draft && (
-          <div className="mb-4 rounded-xl border border-reda-accent/40 bg-reda-soft p-3 text-sm">
-            <p className="font-semibold text-reda-primary">You have an unsent draft</p>
+          <div className="mb-4 rounded-xl border border-primary/30 bg-accent p-3 text-sm">
+            <p className="font-semibold text-primary">You have an unsent draft</p>
             <p className="mt-0.5 text-xs text-muted-foreground">
               Saved on this device on {new Date(draft.savedAt).toLocaleString()}. It has not been sent.
             </p>
@@ -271,7 +271,7 @@ export function ContactForm({
               aria-live="polite"
               className={
                 state.status === "success"
-                  ? "flex items-start gap-2 rounded-xl border border-reda-growth/30 bg-reda-soft p-3 text-sm text-reda-primary"
+                  ? "flex items-start gap-2 rounded-xl border border-success/30 bg-accent p-3 text-sm text-primary"
                   : "flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
               }
             >
@@ -285,7 +285,7 @@ export function ContactForm({
           )}
 
           {offline && (
-            <p className="rounded-lg bg-reda-soft px-3 py-2 text-xs text-reda-charcoal">
+            <p className="rounded-lg bg-accent px-3 py-2 text-xs text-foreground">
               You are currently offline. The form will keep your entries on this page, but nothing is
               sent until you are back online.
             </p>
@@ -326,7 +326,7 @@ export function ContactForm({
               type="checkbox"
               checked={consent}
               onChange={(event) => setConsent(event.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-input text-reda-primary focus:ring-reda-growth"
+              className="mt-0.5 h-4 w-4 rounded border-input text-primary focus:ring-ring"
             />
             <span>
               Save a copy of this enquiry on this device so I can finish it later. I understand it is

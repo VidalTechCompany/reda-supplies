@@ -39,7 +39,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <div className="mx-auto w-full max-w-3xl px-4 pt-5 sm:px-6">
         <Link
           href="/news"
-          className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-reda-growth"
+          className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-success"
         >
           All updates
         </Link>
@@ -77,7 +77,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             {article.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full bg-reda-soft px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-reda-primary"
+                className="rounded-full bg-accent px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-primary"
               >
                 {tag}
               </span>
@@ -94,21 +94,21 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <ShareButtons title={article.title} url={url} />
         </div>
 
-        <div className="mt-8 rounded-2xl border border-border/70 bg-reda-soft p-5">
-          <h2 className="section-heading text-lg font-bold text-reda-primary">Need seedlings for your farm?</h2>
-          <p className="mt-1 text-sm text-reda-charcoal/80">
+        <div className="mt-8 rounded-2xl border border-border/70 bg-accent p-5">
+          <h2 className="section-heading text-lg font-bold text-primary">Need seedlings for your farm?</h2>
+          <p className="mt-1 text-sm text-foreground/80">
             Browse our catalogue or send us a quote request and we will help you plan.
           </p>
           <div className="mt-3 flex flex-col gap-2 sm:flex-row">
             <Link
               href="/products"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-reda-primary px-4 text-sm font-semibold text-reda-natural"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground"
             >
               Browse products
             </Link>
             <Link
               href="/quote"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-reda-primary/25 bg-background px-4 text-sm font-semibold text-reda-primary"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-primary/25 bg-background px-4 text-sm font-semibold text-primary"
             >
               Request a quote
             </Link>
@@ -130,7 +130,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   <p className="text-xs text-muted-foreground">
                     {new Date(item.publishedAt).toLocaleDateString("en-KE", { day: "numeric", month: "short" })}
                   </p>
-                  <h3 className="mt-1 text-sm font-semibold leading-snug group-hover:text-reda-growth">
+                  <h3 className="mt-1 text-sm font-semibold leading-snug group-hover:text-success">
                     {item.title}
                   </h3>
                 </Link>

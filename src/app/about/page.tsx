@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -181,7 +181,7 @@ export default function AboutPage() {
             <Button
               asChild
               size="lg"
-              className="h-12 bg-reda-accent text-reda-primary hover:bg-reda-accent/90"
+              className="h-12 bg-primary text-primary hover:bg-primary/90"
             >
               <Link href="/quote">Request a quote</Link>
             </Button>

@@ -19,7 +19,7 @@ export default function QuotePage() {
     <div className="flex flex-col flex-1">
       <section className="border-b border-border/70 bg-gradient-earth">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-reda-growth">Request a quote</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-success">Request a quote</p>
           <h1 className="text-fluid-section mt-1.5 font-bold tracking-tight">Bulk orders &amp; projects</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
             Planning a farm, a reforestation project or a landscaping job? Send us your
@@ -36,7 +36,7 @@ export default function QuotePage() {
               <ol className="mt-4 space-y-3">
                 {steps.map((step, index) => (
                   <li key={step} className="flex gap-3 text-sm">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-reda-soft text-xs font-bold text-reda-primary">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
                       {index + 1}
                     </span>
                     <span className="text-muted-foreground">{step}</span>
@@ -56,7 +56,7 @@ export default function QuotePage() {
               </div>
               <p className="mt-4 text-xs text-muted-foreground">
                 Prefer to talk?{" "}
-                <Link href="/contact" className="font-medium text-reda-growth underline-offset-4 hover:underline">
+                <Link href="/contact" className="font-medium text-success underline-offset-4 hover:underline">
                   Contact our team
                 </Link>
                 .

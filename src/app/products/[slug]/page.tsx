@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
@@ -45,7 +45,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <nav aria-label="Breadcrumb" className="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
         <ol className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
           <li>
-            <Link href="/" className="hover:text-reda-growth">
+            <Link href="/" className="hover:text-success">
               Home
             </Link>
           </li>
@@ -53,7 +53,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <ChevronRight className="h-3 w-3" />
           </li>
           <li>
-            <Link href="/products" className="hover:text-reda-growth">
+            <Link href="/products" className="hover:text-success">
               Products
             </Link>
           </li>
@@ -71,7 +71,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
 
           <div className="lg:col-span-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-reda-growth">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-success">
               {product.categoryLabel}
             </p>
             <h1 className="mt-1.5 text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
@@ -88,7 +88,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 )}
               </div>
               {product.inStock ? (
-                <span className="rounded-full bg-reda-soft px-2.5 py-1 text-xs font-semibold text-reda-primary">
+                <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-primary">
                   In stock
                 </span>
               ) : (

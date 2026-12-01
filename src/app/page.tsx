@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product-card";
@@ -40,7 +40,7 @@ export default async function HomePage() {
             <h1 className="text-fluid-hero mt-4 font-bold text-white">
               Growing better farms.
               <br />
-              <span className="text-reda-accent">Building a greener future.</span>
+              <span className="text-primary">Building a greener future.</span>
             </h1>
 
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/90 sm:text-base">
@@ -49,7 +49,7 @@ export default async function HomePage() {
             </p>
 
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-              <Button asChild size="lg" className="h-12 w-full bg-reda-accent text-reda-primary hover:bg-reda-accent/90 sm:w-auto">
+              <Button asChild size="lg" className="h-12 w-full bg-primary text-primary hover:bg-primary/90 sm:w-auto">
                 <Link href="/products">
                   Explore products
                 </Link>
@@ -89,12 +89,12 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-reda-growth">Categories</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-success">Categories</p>
               <h2 className="text-fluid-section mt-1 font-bold tracking-tight">Shop by category</h2>
             </div>
             <Link
               href="/products"
-              className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-reda-growth sm:flex"
+              className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-success sm:flex"
             >
               View all
               
@@ -106,7 +106,7 @@ export default async function HomePage() {
               <Link
                 key={category.value}
                 href={`/products?category=${category.value}`}
-                className="group flex min-w-[150px] snap-start items-center gap-3 rounded-2xl border border-border/70 bg-card p-3.5 transition-colors hover:border-reda-growth/50 sm:min-w-0 sm:flex-col sm:items-start sm:p-4"
+                className="group flex min-w-[150px] snap-start items-center gap-3 rounded-2xl border border-border/70 bg-card p-3.5 transition-colors hover:border-success/50 sm:min-w-0 sm:flex-col sm:items-start sm:p-4"
               >
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-semibold">{category.label}</span>
@@ -125,12 +125,12 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-reda-growth">Featured</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-success">Featured</p>
               <h2 className="text-fluid-section mt-1 font-bold tracking-tight">This season&rsquo;s picks</h2>
             </div>
             <Link
               href="/products"
-              className="flex shrink-0 items-center gap-1 text-sm font-semibold text-reda-growth"
+              className="flex shrink-0 items-center gap-1 text-sm font-semibold text-success"
             >
               View all
               
@@ -168,7 +168,7 @@ export default async function HomePage() {
           </div>
 
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-reda-growth">About Reda</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-success">About Reda</p>
             <h2 className="text-fluid-section mt-1 font-bold tracking-tight">
               A nursery built for Kenyan farms
             </h2>
@@ -214,10 +214,10 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-reda-growth">Services</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-success">Services</p>
               <h2 className="text-fluid-section mt-1 font-bold tracking-tight">Beyond seedlings</h2>
             </div>
-            <Link href="/services" className="flex shrink-0 items-center gap-1 text-sm font-semibold text-reda-growth">
+            <Link href="/services" className="flex shrink-0 items-center gap-1 text-sm font-semibold text-success">
               All services
               
             </Link>
@@ -244,10 +244,10 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-reda-growth">Nursery</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-success">Nursery</p>
               <h2 className="text-fluid-section mt-1 font-bold tracking-tight">Collection schedule</h2>
             </div>
-            <Link href="/contact" className="flex shrink-0 items-center gap-1 text-sm font-semibold text-reda-growth">
+            <Link href="/contact" className="flex shrink-0 items-center gap-1 text-sm font-semibold text-success">
               Ask us
               
             </Link>
@@ -260,7 +260,7 @@ export default async function HomePage() {
                 <p className="mt-1 text-xs text-muted-foreground">
                   {lot.trays} tray{lot.trays !== 1 ? "s" : ""}
                 </p>
-                <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-reda-growth">
+                <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-success">
                   {lot.collectionDate ? `Collects ${lot.collectionDate}` : "Ready now"}
                 </p>
               </div>
@@ -274,10 +274,10 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-reda-growth">Updates</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-success">Updates</p>
               <h2 className="text-fluid-section mt-1 font-bold tracking-tight">Latest from Reda</h2>
             </div>
-            <Link href="/news" className="flex shrink-0 items-center gap-1 text-sm font-semibold text-reda-growth">
+            <Link href="/news" className="flex shrink-0 items-center gap-1 text-sm font-semibold text-success">
               All updates
               
             </Link>
@@ -307,7 +307,7 @@ export default async function HomePage() {
                       year: "numeric",
                     })}
                   </p>
-                  <h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug group-hover:text-reda-growth">
+                  <h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug group-hover:text-success">
                     {article.title}
                   </h3>
                 </div>
@@ -327,10 +327,10 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-reda-growth">Gallery</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-success">Gallery</p>
               <h2 className="text-fluid-section mt-1 font-bold tracking-tight">From the nursery</h2>
             </div>
-            <Link href="/gallery" className="flex shrink-0 items-center gap-1 text-sm font-semibold text-reda-growth">
+            <Link href="/gallery" className="flex shrink-0 items-center gap-1 text-sm font-semibold text-success">
               Open gallery
               
             </Link>
@@ -357,7 +357,7 @@ export default async function HomePage() {
       </section>
 
       {/* ===== CONTACT CTA ===== */}
-      <section className="relative overflow-hidden bg-reda-primary">
+      <section className="relative overflow-hidden bg-primary">
         <div className="mx-auto max-w-3xl px-4 py-10 text-center sm:px-6 sm:py-14 lg:px-8">
           <h2 className="text-fluid-section font-bold text-white">Ready to start growing?</h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-white/85">
@@ -365,7 +365,7 @@ export default async function HomePage() {
             and the best planting window for your area.
           </p>
           <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
-            <Button asChild size="lg" className="h-12 w-full bg-reda-accent text-reda-primary hover:bg-reda-accent/90 sm:w-auto">
+            <Button asChild size="lg" className="h-12 w-full bg-primary text-primary hover:bg-primary/90 sm:w-auto">
               <Link href="/quote">Request a quote</Link>
             </Button>
             <Button

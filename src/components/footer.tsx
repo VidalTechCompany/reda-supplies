@@ -83,7 +83,7 @@ export function Footer() {
               />
               <span className="flex flex-col leading-none">
                 <span className="brand-serif text-xl font-bold tracking-tight text-foreground">REDA</span>
-                <span className="brand-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-reda-growth">
+                <span className="brand-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-success">
                   Supplies
                 </span>
               </span>
@@ -100,7 +100,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="touch-target flex items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-reda-growth/50 hover:text-reda-growth"
+                className="touch-target flex items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-success/50 hover:text-success"
               >
                 <FacebookIcon />
               </a>
@@ -109,14 +109,14 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="touch-target flex items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-reda-growth/50 hover:text-reda-growth"
+                className="touch-target flex items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-success/50 hover:text-success"
               >
                 <InstagramIcon />
               </a>
               <a
                 href={`mailto:${CONTACT.email}`}
                 aria-label="Email Reda Supplies"
-                className="touch-target flex items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-reda-growth/50 hover:text-reda-growth"
+                className="touch-target flex items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-success/50 hover:text-success"
               >
                 <Mail className="h-4 w-4" />
               </a>
@@ -126,7 +126,7 @@ export function Footer() {
           {columns.map((column) => (
             <div key={column.heading}>
               <h3 className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground">
-                <span className="h-px w-4 bg-reda-growth" />
+                <span className="h-px w-4 bg-success" />
                 {column.heading}
               </h3>
               <ul className="space-y-1">
@@ -134,7 +134,7 @@ export function Footer() {
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="flex min-h-[40px] items-center text-sm text-muted-foreground transition-colors hover:text-reda-growth"
+                      className="flex min-h-[40px] items-center text-sm text-muted-foreground transition-colors hover:text-success"
                     >
                       {link.name}
                     </Link>
@@ -151,16 +151,16 @@ export function Footer() {
           </div>
           <div className="flex items-start gap-2.5 text-sm text-muted-foreground">
             <span className="flex flex-col">
-              <a href={`tel:${CONTACT.phonePrimary}`} className="hover:text-reda-growth">
+              <a href={`tel:${CONTACT.phonePrimary}`} className="hover:text-success">
                 {CONTACT.phoneDisplay}
               </a>
-              <a href={`tel:${CONTACT.phoneSecondary}`} className="hover:text-reda-growth">
+              <a href={`tel:${CONTACT.phoneSecondary}`} className="hover:text-success">
                 {CONTACT.phoneSecondary.replace(/(\d{4})(\d{3})(\d{3})/, "+$1 $2 $3")}
               </a>
             </span>
           </div>
           <div className="flex items-start gap-2.5 text-sm text-muted-foreground">
-            <a href={`mailto:${CONTACT.email}`} className="hover:text-reda-growth">
+            <a href={`mailto:${CONTACT.email}`} className="hover:text-success">
               {CONTACT.email}
             </a>
           </div>
@@ -173,13 +173,13 @@ export function Footer() {
             <span className="block sm:inline">Trading as Reda Supplies.</span>
           </p>
           <div className="flex gap-4">
-            <Link href="/legal#privacy" className="hover:text-reda-growth">
+            <Link href="/legal#privacy" className="hover:text-success">
               Privacy
             </Link>
-            <Link href="/legal#terms" className="hover:text-reda-growth">
+            <Link href="/legal#terms" className="hover:text-success">
               Terms
             </Link>
-            <Link href="/admin/login" className="hover:text-reda-growth">
+            <Link href="/admin/login" className="hover:text-success">
               Staff login
             </Link>
           </div>

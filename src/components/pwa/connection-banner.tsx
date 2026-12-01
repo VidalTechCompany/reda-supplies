@@ -25,7 +25,7 @@ export function ConnectionBanner() {
       <div
         role="status"
         aria-live="polite"
-        className="fixed inset-x-0 top-0 z-[70] flex items-center justify-center gap-2 bg-reda-primary px-3 py-2 text-center text-xs font-medium text-reda-natural shadow-md pt-safe"
+        className="fixed inset-x-0 top-0 z-[70] flex items-center justify-center gap-2 bg-primary px-3 py-2 text-center text-xs font-medium text-primary-foreground shadow-md pt-safe"
       >
         <span>You are offline. Browse cached products, or retry when you have signal.</span>
         <button
@@ -44,7 +44,7 @@ export function ConnectionBanner() {
       <div
         role="status"
         aria-live="polite"
-        className="fixed inset-x-0 top-0 z-[70] flex items-center justify-center gap-2 bg-reda-growth px-3 py-2 text-center text-xs font-medium text-white shadow-md pt-safe"
+        className="fixed inset-x-0 top-0 z-[70] flex items-center justify-center gap-2 bg-success px-3 py-2 text-center text-xs font-medium text-primary-foreground shadow-md pt-safe"
       >
         Back online — you can continue.
       </div>

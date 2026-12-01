@@ -1,4 +1,4 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import { getProducts } from "@/lib/catalog";
 import { ProductCatalogue } from "@/components/product-catalogue";
 
@@ -11,10 +11,10 @@ export const metadata = {
 function CatalogueSkeleton() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="h-8 w-48 animate-pulse rounded bg-reda-soft" />
+      <div className="h-8 w-48 animate-pulse rounded bg-accent" />
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {Array.from({ length: 8 }).map((_, index) => (
-          <div key={index} className="h-64 animate-pulse rounded-xl bg-reda-soft" />
+          <div key={index} className="h-64 animate-pulse rounded-xl bg-accent" />
         ))}
       </div>
     </div>

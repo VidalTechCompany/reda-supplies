@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -12,6 +12,7 @@ import { useCart } from "@/components/cart-provider";
 import { formatKES } from "@/lib/data";
 import { CONTACT, PRIMARY_NAV } from "@/lib/pwa/constants";
 import { InstallButton } from "@/components/pwa/install-button";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -44,7 +45,7 @@ export function Navbar() {
               <span className="brand-serif text-lg font-bold tracking-tight text-foreground md:text-2xl">
                 REDA
               </span>
-              <span className="brand-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-reda-growth md:text-xs">
+              <span className="brand-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-success md:text-xs">
                 Supplies
               </span>
             </span>
@@ -66,7 +67,7 @@ export function Navbar() {
                 {link.name}
                 <span
                   className={cn(
-                    "absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-reda-growth transition-transform duration-300 group-hover:scale-x-100",
+                    "absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-success transition-transform duration-300 group-hover:scale-x-100",
                     isActive(link.href) && "scale-x-100",
                   )}
                 />
@@ -75,6 +76,7 @@ export function Navbar() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <ThemeToggle className="hidden sm:inline-flex" />
             <Button
               asChild
               size="sm"
@@ -89,7 +91,7 @@ export function Navbar() {
               asChild
               variant="ghost"
               size="icon"
-              className="touch-target h-10 w-10 rounded-full text-reda-growth hover:bg-reda-soft sm:hidden"
+              className="touch-target h-10 w-10 rounded-full text-success hover:bg-accent sm:hidden"
               aria-label="Call Reda Supplies"
             >
               <a href={`tel:${CONTACT.phonePrimary}`}>
@@ -102,14 +104,14 @@ export function Navbar() {
                 <Button
                   variant="outline"
                   aria-label={`Shopping cart, ${itemCount} items`}
-                  className="relative h-10 gap-2 rounded-full border-border/70 bg-background/60 px-3 backdrop-blur hover:bg-reda-soft"
+                  className="relative h-10 gap-2 rounded-full border-border/70 bg-background/60 px-3 backdrop-blur hover:bg-accent"
                 >
                   <ShoppingCart className="h-4 w-4" />
                   <span className="hidden text-[11px] font-semibold uppercase tracking-[0.16em] sm:inline">
                     Cart
                   </span>
                   {itemCount > 0 && (
-                    <Badge className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full border border-white/60 bg-reda-primary px-1 text-[10px] text-reda-natural shadow-md">
+                    <Badge className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full border border-border/60 bg-primary px-1 text-[10px] text-primary-foreground shadow-md">
                       {itemCount}
                     </Badge>
                   )}
@@ -156,7 +158,7 @@ export function Navbar() {
                           <button
                             type="button"
                             onClick={() => removeItem(item.id, item.variant)}
-                            className="touch-target flex items-center justify-center rounded-full px-2 text-muted-foreground hover:text-reda-primary"
+                            className="touch-target flex items-center justify-center rounded-full px-2 text-muted-foreground hover:text-primary"
                             aria-label={`Remove ${item.name}`}
                           >
                             <X className="h-4 w-4" />
@@ -188,7 +190,7 @@ export function Navbar() {
                   variant="ghost"
                   size="icon"
                   aria-label="Open menu"
-                  className="touch-target h-10 w-10 rounded-full hover:bg-reda-soft md:hidden"
+                  className="touch-target h-10 w-10 rounded-full hover:bg-accent md:hidden"
                 >
                   <Menu className="h-5 w-5" />
                 </Button>
@@ -205,8 +207,8 @@ export function Navbar() {
                       className={cn(
                         "flex min-h-[48px] items-center rounded-lg px-3 text-base font-medium transition-colors",
                         isActive(link.href)
-                          ? "bg-reda-soft text-reda-primary"
-                          : "text-foreground hover:bg-reda-soft/60",
+                          ? "bg-accent text-primary"
+                          : "text-foreground hover:bg-accent/60",
                       )}
                     >
                       {link.name}
@@ -214,6 +216,10 @@ export function Navbar() {
                   ))}
                 </nav>
                 <div className="space-y-3 border-t border-border p-4 pb-safe">
+                  <div className="flex items-center justify-between rounded-lg border border-border px-3 py-1.5">
+                    <span className="text-sm font-medium text-foreground">Theme</span>
+                    <ThemeToggle />
+                  </div>
                   <Button asChild className="w-full">
                     <Link href="/quote">
                       Request a Quote

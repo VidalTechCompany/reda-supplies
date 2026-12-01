@@ -53,10 +53,10 @@ export default function ServicesPage() {
             sizes="100vw"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-reda-primary/85" />
+          <div className="absolute inset-0 bg-primary/85" />
         </div>
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-reda-accent">Services</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">Services</p>
           <h1 className="text-fluid-section mt-1.5 max-w-2xl font-bold text-white">
             More than seedlings — support from nursery to farm
           </h1>
@@ -73,7 +73,7 @@ export default function ServicesPage() {
             {services.map((service) => (
               <div
                 key={service.title}
-                className="rounded-2xl border border-border/70 bg-card p-5 transition-colors hover:border-reda-growth/40"
+                className="rounded-2xl border border-border/70 bg-card p-5 transition-colors hover:border-success/40"
               >
                 <h2 className="text-lg font-semibold">{service.title}</h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
@@ -81,12 +81,12 @@ export default function ServicesPage() {
             ))}
           </div>
 
-          <div className="mt-8 flex flex-col items-start gap-4 rounded-2xl border border-border/70 bg-reda-soft p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="mt-8 flex flex-col items-start gap-4 rounded-2xl border border-border/70 bg-accent p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div>
-              <h2 className="section-heading text-xl font-bold text-reda-primary">
+              <h2 className="section-heading text-xl font-bold text-primary">
                 Not sure where to start?
               </h2>
-              <p className="mt-1 text-sm text-reda-charcoal/80">
+              <p className="mt-1 text-sm text-foreground/80">
                 Send us your location and what you want to grow. We will recommend varieties and a plan.
               </p>
             </div>

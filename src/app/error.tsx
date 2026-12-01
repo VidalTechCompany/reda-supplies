@@ -21,7 +21,7 @@ export default function ErrorPage({
       <p className="mt-3 max-w-md text-sm text-muted-foreground">
         The page could not be loaded. Your enquiry has not been submitted. Please try
         again, or contact us directly on{" "}
-        <a href="tel:+254768341575" className="font-medium text-reda-growth">
+        <a href="tel:+254768341575" className="font-medium text-success">
           +254 768 341 575
         </a>
         .

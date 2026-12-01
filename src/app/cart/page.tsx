@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
@@ -64,7 +64,7 @@ export default function CartPage() {
   if (!hydrated) {
     return (
       <div className="flex flex-1 items-center justify-center py-24">
-        <Loader2 className="h-6 w-6 animate-spin text-reda-growth" />
+        <Loader2 className="h-6 w-6 animate-spin text-success" />
       </div>
     );
   }
@@ -104,7 +104,7 @@ export default function CartPage() {
                         key={key}
                         className="flex items-start gap-3 rounded-2xl border border-border/70 bg-card p-3"
                       >
-                        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-reda-soft">
+                        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-accent">
                           <Image src={item.image} alt={item.name} fill sizes="64px" className="object-cover" />
                         </div>
                         <div className="min-w-0 flex-1">
@@ -176,7 +176,7 @@ export default function CartPage() {
                   })}
                 </ul>
                 <div className="mt-3 flex items-center justify-between">
-                  <Link href="/products" className="text-sm font-medium text-reda-growth">
+                  <Link href="/products" className="text-sm font-medium text-success">
                     Continue shopping
                   </Link>
                   <button
@@ -239,7 +239,7 @@ export default function CartPage() {
                   </Button>
                   <p className="mt-3 text-center text-xs text-muted-foreground">
                     Or call{" "}
-                    <a href={`tel:${CONTACT.phonePrimary}`} className="font-medium text-reda-growth">
+                    <a href={`tel:${CONTACT.phonePrimary}`} className="font-medium text-success">
                       {CONTACT.phoneDisplay}
                     </a>
                   </p>

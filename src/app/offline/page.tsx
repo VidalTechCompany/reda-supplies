@@ -19,7 +19,7 @@ export default function OfflinePage() {
         className="h-[72px] w-[72px] rounded-2xl shadow-soft"
       />
 
-      <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-reda-soft px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-reda-primary">
+      <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
         Offline
       </span>
 
@@ -52,7 +52,7 @@ export default function OfflinePage() {
 
       <p className="mt-8 text-xs text-muted-foreground">
         Need help? Email{" "}
-        <a href={`mailto:${CONTACT.email}`} className="font-medium text-reda-growth underline-offset-4 hover:underline">
+        <a href={`mailto:${CONTACT.email}`} className="font-medium text-success underline-offset-4 hover:underline">
           {CONTACT.email}
         </a>
       </p>

@@ -24,7 +24,7 @@ export default async function NewsPage() {
     <div className="flex flex-col flex-1">
       <section className="border-b border-border/70 bg-gradient-earth">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-reda-growth">Updates</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-success">Updates</p>
           <h1 className="text-fluid-section mt-1.5 font-bold tracking-tight">News from the nursery</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
             Planting advice, new varieties and company announcements from the Reda Supplies team.
@@ -63,7 +63,7 @@ export default async function NewsPage() {
                       {lead.title}
                     </h2>
                     <p className="mt-2 text-sm text-muted-foreground">{lead.excerpt}</p>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-reda-growth">
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-success">
                       Read article
                     </span>
                   </div>
@@ -91,7 +91,7 @@ export default async function NewsPage() {
                         <p className="text-xs text-muted-foreground">{formatDate(article.publishedAt)}</p>
                         <h3 className="mt-1.5 text-base font-semibold leading-snug">{article.title}</h3>
                         <p className="mt-1.5 line-clamp-2 text-sm text-muted-foreground">{article.excerpt}</p>
-                        <span className="mt-auto pt-3 text-xs font-semibold uppercase tracking-[0.12em] text-reda-growth">
+                        <span className="mt-auto pt-3 text-xs font-semibold uppercase tracking-[0.12em] text-success">
                           Read more
                         </span>
                       </div>

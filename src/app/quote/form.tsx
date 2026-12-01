@@ -158,7 +158,7 @@ export function QuoteForm() {
           <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
             Your selection ({itemCount} item{itemCount !== 1 ? "s" : ""})
           </p>
-          <Link href="/cart" className="text-xs font-semibold text-reda-growth">
+          <Link href="/cart" className="text-xs font-semibold text-success">
             Edit cart
           </Link>
         </div>
@@ -180,8 +180,8 @@ export function QuoteForm() {
       </div>
 
       {draft && (
-        <div className="mt-4 rounded-xl border border-reda-accent/40 bg-reda-soft p-3 text-sm">
-          <p className="font-semibold text-reda-primary">You have an unsent draft</p>
+        <div className="mt-4 rounded-xl border border-primary/30 bg-accent p-3 text-sm">
+          <p className="font-semibold text-primary">You have an unsent draft</p>
           <p className="mt-0.5 text-xs text-muted-foreground">
             Saved on this device on {new Date(draft.savedAt).toLocaleString()}. It has not been sent.
           </p>
@@ -265,7 +265,7 @@ export function QuoteForm() {
             aria-live="polite"
             className={
               state.status === "success"
-                ? "flex items-start gap-2 rounded-xl border border-reda-growth/30 bg-reda-soft p-3 text-sm text-reda-primary"
+                ? "flex items-start gap-2 rounded-xl border border-success/30 bg-accent p-3 text-sm text-primary"
                 : "flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
             }
           >
@@ -277,7 +277,7 @@ export function QuoteForm() {
         )}
 
         {!isOnline && (
-          <p className="rounded-lg bg-reda-soft px-3 py-2 text-xs text-reda-charcoal">
+          <p className="rounded-lg bg-accent px-3 py-2 text-xs text-foreground">
             You are offline. Your request has not been sent and will not be marked as sent.
           </p>
         )}
@@ -310,7 +310,7 @@ export function QuoteForm() {
             type="checkbox"
             checked={consent}
             onChange={(event) => setConsent(event.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-input text-reda-primary focus:ring-reda-growth"
+            className="mt-0.5 h-4 w-4 rounded border-input text-primary focus:ring-ring"
           />
           <span>Save a copy of this request on this device so I can finish it later.</span>
         </label>

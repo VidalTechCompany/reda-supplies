@@ -37,13 +37,13 @@ export function BottomNav() {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-medium transition-colors",
-                  active ? "text-reda-primary" : "text-muted-foreground",
+                  active ? "text-primary" : "text-muted-foreground",
                 )}
               >
                 <span
                   className={cn(
                     "flex h-7 w-12 items-center justify-center rounded-full transition-colors",
-                    active && "bg-reda-soft",
+                    active && "bg-accent",
                   )}
                 >
                   <Icon className="h-5 w-5" strokeWidth={active ? 2.4 : 1.9} />

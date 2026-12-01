@@ -28,7 +28,7 @@ export function InstallButton({
 
   if (isInstalled) {
     return (
-      <span className="inline-flex items-center gap-2 text-sm font-medium text-reda-growth">
+      <span className="inline-flex items-center gap-2 text-sm font-medium text-success">
         App installed
       </span>
     );
@@ -72,7 +72,7 @@ export function InstallButton({
           {isIos ? (
             <ol className="space-y-3 text-sm text-foreground">
               <li className="flex gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-reda-soft text-xs font-bold text-reda-primary">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
                   1
                 </span>
                 <span>
@@ -80,7 +80,7 @@ export function InstallButton({
                 </span>
               </li>
               <li className="flex gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-reda-soft text-xs font-bold text-reda-primary">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
                   2
                 </span>
                 <span>
@@ -88,7 +88,7 @@ export function InstallButton({
                 </span>
               </li>
               <li className="flex gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-reda-soft text-xs font-bold text-reda-primary">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
                   3
                 </span>
                 <span>
@@ -99,7 +99,7 @@ export function InstallButton({
           ) : (
             <ol className="space-y-3 text-sm text-foreground">
               <li className="flex gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-reda-soft text-xs font-bold text-reda-primary">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
                   1
                 </span>
                 <span>
@@ -107,7 +107,7 @@ export function InstallButton({
                 </span>
               </li>
               <li className="flex gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-reda-soft text-xs font-bold text-reda-primary">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
                   2
                 </span>
                 <span>
@@ -115,7 +115,7 @@ export function InstallButton({
                 </span>
               </li>
               <li className="flex gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-reda-soft text-xs font-bold text-reda-primary">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
                   3
                 </span>
                 <span>Confirm the installation and launch Reda Supplies from your home screen.</span>
@@ -123,7 +123,7 @@ export function InstallButton({
             </ol>
           )}
 
-          <p className="rounded-lg bg-reda-soft px-3 py-2 text-xs text-reda-charcoal">
+          <p className="rounded-lg bg-accent px-3 py-2 text-xs text-foreground">
             Installation needs a secure (HTTPS) connection. On iPhone, use Safari; on Android, use Chrome or Edge.
           </p>
         </DialogContent>

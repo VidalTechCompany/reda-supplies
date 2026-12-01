@@ -55,7 +55,7 @@ export function AddToCart({ seedling }: { seedling: Seedling }) {
                 onClick={() => setVariant(option)}
                 className={
                   variant === option
-                    ? "min-h-[40px] rounded-full bg-reda-primary px-4 text-xs font-semibold text-reda-natural"
+                    ? "min-h-[40px] rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground"
                     : "min-h-[40px] rounded-full border border-border bg-card px-4 text-xs font-semibold text-muted-foreground"
                 }
               >

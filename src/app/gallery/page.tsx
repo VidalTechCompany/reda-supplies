@@ -18,7 +18,7 @@ export default function GalleryPage() {
     <div className="flex flex-col flex-1">
       <section className="border-b border-border/70 bg-gradient-earth">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-reda-growth">Gallery</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-success">Gallery</p>
           <h1 className="text-fluid-section mt-1.5 font-bold tracking-tight">Life at Reda Supplies</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
             A look at our nursery, the seedlings we raise and the farms we serve.

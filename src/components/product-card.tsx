@@ -31,7 +31,7 @@ export function ProductCard({ seedling, showAddToCart = true, priority = false }
 
   return (
     <Card className="group relative flex h-full flex-col overflow-hidden border-border/60 bg-card transition-all duration-300">
-      <Link href={`/products/${seedling.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-reda-soft">
+      <Link href={`/products/${seedling.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-accent">
         <Image
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           src={seedling.image}
@@ -42,7 +42,7 @@ export function ProductCard({ seedling, showAddToCart = true, priority = false }
         />
         {!seedling.inStock && (
           <div className="absolute inset-0 flex items-center justify-center bg-black/55 backdrop-blur-sm">
-            <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-reda-primary">
+            <span className="rounded-full bg-card/95 px-3 py-1 text-xs font-semibold text-primary">
               Out of stock
             </span>
           </div>
@@ -69,7 +69,7 @@ export function ProductCard({ seedling, showAddToCart = true, priority = false }
             <Button
               variant="outline"
               size="sm"
-              className="mt-2 h-10 w-full border-reda-primary/25 font-medium text-reda-primary hover:bg-reda-soft"
+              className="mt-2 h-10 w-full border-primary/25 font-medium text-primary hover:bg-accent"
               onClick={handleAddToCart}
               disabled={!seedling.inStock}
               aria-label={`Add ${seedling.name} to cart`}

@@ -9,7 +9,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
 
   return (
     <div className="space-y-2">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border/60 bg-reda-soft">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border/60 bg-accent">
         <Image
           src={gallery[active]}
           alt={`${name} — image ${active + 1}`}
@@ -31,7 +31,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
               aria-current={index === active}
               className={
                 index === active
-                  ? "relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 border-reda-growth"
+                  ? "relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 border-success"
                   : "relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-border"
               }
             >

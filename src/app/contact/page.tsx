@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ContactForm } from "./form";
 import { CONTACT, WHATSAPP_URL } from "@/lib/pwa/constants";
@@ -41,7 +41,7 @@ export default function ContactPage() {
     <div className="flex flex-col flex-1">
       <section className="border-b border-border/70 bg-gradient-earth">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-reda-growth">Contact</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-success">Contact</p>
           <h1 className="text-fluid-section mt-1.5 font-bold tracking-tight">Talk to our team</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
             Questions about varieties, availability, bulk pricing or delivery? Reach us on phone,
@@ -59,7 +59,7 @@ export default function ContactPage() {
                 href={channel.href}
                 target={channel.href.startsWith("http") ? "_blank" : undefined}
                 rel={channel.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group flex flex-col rounded-2xl border border-border/70 bg-card p-4 transition-colors hover:border-reda-growth/40"
+                className="group flex flex-col rounded-2xl border border-border/70 bg-card p-4 transition-colors hover:border-success/40"
               >
                 <p className="font-semibold">{channel.title}</p>
                 <div className="mt-1 flex-1 space-y-0.5 text-sm text-muted-foreground">
@@ -67,7 +67,7 @@ export default function ContactPage() {
                     <p key={line}>{line}</p>
                   ))}
                 </div>
-                <span className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-reda-growth">
+                <span className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-success">
                   {channel.action}
                 </span>
               </a>
@@ -97,9 +97,9 @@ export default function ContactPage() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-border/70 bg-reda-soft p-5">
-                <h2 className="section-heading text-xl font-bold text-reda-primary">Need a quote?</h2>
-                <p className="mt-2 text-sm text-reda-charcoal/80">
+              <div className="rounded-2xl border border-border/70 bg-accent p-5">
+                <h2 className="section-heading text-xl font-bold text-primary">Need a quote?</h2>
+                <p className="mt-2 text-sm text-foreground/80">
                   For bulk orders and delivery scheduling, send us a quote request with your
                   varieties, quantities and county.
                 </p>

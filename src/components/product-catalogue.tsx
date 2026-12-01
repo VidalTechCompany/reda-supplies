@@ -77,7 +77,7 @@ export function ProductCatalogue({ products }: { products: Seedling[] }) {
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-reda-growth">Catalogue</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-success">Catalogue</p>
               <h1 className="text-fluid-section mt-1 font-bold tracking-tight">Shop seedlings</h1>
               <p className="mt-1 text-sm text-muted-foreground">
                 {filtered.length} seedling{filtered.length !== 1 ? "s" : ""} available
@@ -116,7 +116,7 @@ export function ProductCatalogue({ products }: { products: Seedling[] }) {
                 <SlidersHorizontal className="h-4 w-4" />
                 <span className="hidden sm:inline">Filters</span>
                 {activeFilterCount > 0 && (
-                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-reda-primary px-1 text-[10px] font-bold text-reda-natural">
+                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
                     {activeFilterCount}
                   </span>
                 )}
@@ -134,7 +134,7 @@ export function ProductCatalogue({ products }: { products: Seedling[] }) {
                 onClick={() => setCategory("all")}
                 className={
                   category === "all"
-                    ? "min-h-[40px] shrink-0 rounded-full bg-reda-primary px-4 text-xs font-semibold text-reda-natural"
+                    ? "min-h-[40px] shrink-0 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground"
                     : "min-h-[40px] shrink-0 rounded-full border border-border bg-card px-4 text-xs font-semibold text-muted-foreground"
                 }
               >
@@ -147,7 +147,7 @@ export function ProductCatalogue({ products }: { products: Seedling[] }) {
                   onClick={() => setCategory(item.value)}
                   className={
                     category === item.value
-                      ? "min-h-[40px] shrink-0 rounded-full bg-reda-primary px-4 text-xs font-semibold text-reda-natural"
+                      ? "min-h-[40px] shrink-0 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground"
                       : "min-h-[40px] shrink-0 rounded-full border border-border bg-card px-4 text-xs font-semibold text-muted-foreground"
                   }
                 >
@@ -162,7 +162,7 @@ export function ProductCatalogue({ products }: { products: Seedling[] }) {
                   type="checkbox"
                   checked={inStockOnly}
                   onChange={(event) => setInStockOnly(event.target.checked)}
-                  className="h-4 w-4 rounded border-input text-reda-primary focus:ring-reda-growth"
+                  className="h-4 w-4 rounded border-input text-primary focus:ring-ring"
                 />
                 In stock only
               </label>
@@ -187,7 +187,7 @@ export function ProductCatalogue({ products }: { products: Seedling[] }) {
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="min-h-[40px] rounded-full px-3 text-xs font-semibold text-reda-growth"
+                  className="min-h-[40px] rounded-full px-3 text-xs font-semibold text-success"
                 >
                   Clear all
                 </button>

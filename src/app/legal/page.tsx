@@ -41,7 +41,7 @@ export default function LegalPage() {
     <div className="flex flex-col flex-1">
       <section className="border-b border-border/70 bg-gradient-earth">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-reda-growth">Legal</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-success">Legal</p>
           <h1 className="text-fluid-section mt-1.5 font-bold tracking-tight">Policies &amp; information</h1>
         </div>
       </section>
