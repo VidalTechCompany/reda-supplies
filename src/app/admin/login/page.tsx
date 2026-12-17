@@ -152,11 +152,8 @@ export default function AdminLoginPage() {
             </Button>
           </form>
         </div>
-      </div>
-
-      <p className="relative z-10 mt-4 text-center text-xs text-muted-foreground">
-        Access is restricted to authorised Reda Supplies staff.
-      </p>
+      </div> 
+      
     </div>
   );
 }
