@@ -8,6 +8,8 @@ export const metadata = {
     "News, planting advice and nursery updates from Reda Supplies — quality seedlings for Kenyan farmers.",
 };
 
+export const dynamic = "force-dynamic";
+
 function formatDate(value: string) {
   return new Date(value).toLocaleDateString("en-KE", {
     day: "numeric",

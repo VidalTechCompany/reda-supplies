@@ -7,6 +7,8 @@ import { getArticles } from "@/lib/news";
 import { getSeedlingLots } from "@/lib/data";
 import { CONTACT, WHATSAPP_URL } from "@/lib/pwa/constants";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   const [featured, categories, articles] = await Promise.all([
     getFeaturedProducts(4),

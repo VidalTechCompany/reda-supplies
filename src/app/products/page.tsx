@@ -8,6 +8,8 @@ export const metadata = {
     "Browse the full Reda Supplies catalogue: grafted fruit trees, indigenous trees, hedges, indoor plants, herbs, vegetables and flowers.",
 };
 
+export const dynamic = "force-dynamic";
+
 function CatalogueSkeleton() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">

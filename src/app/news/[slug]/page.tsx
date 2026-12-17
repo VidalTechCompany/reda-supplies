@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { getArticleBySlug, getRelatedArticles } from "@/lib/news";
 import { ShareButtons } from "@/components/share-buttons";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({
   params,
 }: {

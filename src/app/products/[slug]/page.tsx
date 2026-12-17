@@ -11,6 +11,8 @@ import { getProductBySlug, getRelatedProducts } from "@/lib/catalog";
 import { formatKES } from "@/lib/data";
 import { CONTACT, WHATSAPP_URL } from "@/lib/pwa/constants";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({
   params,
 }: {
