@@ -26,6 +26,7 @@ export default async function HomePage() {
             fill
             priority
             sizes="100vw"
+            quality={85}
             className="object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-reda-primary/90 via-reda-primary/70 to-reda-primary/95 sm:from-reda-primary/85 sm:via-reda-primary/55 sm:to-reda-primary/85" />
@@ -159,6 +160,7 @@ export default async function HomePage() {
               alt="Tree seedlings growing at the Reda Supplies nursery"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
+              quality={85}
               className="object-cover"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-reda-primary/95 to-transparent p-4">
@@ -296,6 +298,7 @@ export default async function HomePage() {
                     alt={article.title}
                     fill
                     sizes="(max-width: 640px) 100vw, 33vw"
+                    quality={80}
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
@@ -336,7 +339,7 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
+           <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
             {[
               { src: "/agrovet.jpeg", alt: "Seedlings ready for sale" },
               { src: "/agricultural-field.jpg", alt: "Agricultural field" },
@@ -348,6 +351,7 @@ export default async function HomePage() {
                   alt={image.alt}
                   fill
                   sizes="(max-width: 640px) 33vw, 33vw"
+                  quality={80}
                   className="object-cover"
                 />
               </div>

@@ -67,6 +67,10 @@
   /* Motion */
   --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 
+  /* Theme transition — coordinated, respects reduced-motion */
+  --theme-transition-duration: 0.35s;
+  --theme-transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+
   /* Layout */
   --header-height: 3.5rem;
   --bottom-nav-height: 4rem;
@@ -184,6 +188,34 @@ body {
   font-family: var(--font-geist), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
+  transition: background-color var(--theme-transition-duration) var(--theme-transition-easing),
+    color var(--theme-transition-duration) var(--theme-transition-easing);
+}
+
+/* Coordinated theme transition for all semantic color consumers */
+*,
+*::before,
+*::after {
+  transition: background-color var(--theme-transition-duration) var(--theme-transition-easing),
+    border-color var(--theme-transition-duration) var(--theme-transition-easing),
+    color var(--theme-transition-duration) var(--theme-transition-easing),
+    fill var(--theme-transition-duration) var(--theme-transition-easing),
+    stroke var(--theme-transition-duration) var(--theme-transition-easing);
+}
+
+/* Optional: brief cross-fade overlay during explicit user toggle */
+.theme-transition-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--background);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity var(--theme-transition-duration) var(--theme-transition-easing);
+}
+
+.theme-transition-overlay.is-active {
+  opacity: 1;
 }
 
 /* Respect the installed-app safe areas (notches, home indicator) */

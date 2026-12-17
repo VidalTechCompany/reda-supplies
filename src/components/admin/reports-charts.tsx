@@ -1,6 +1,5 @@
 "use client";
 
-import { useTheme } from "next-themes";
 import {
   Bar,
   BarChart,
@@ -22,22 +21,26 @@ export function ReportsCharts({
   categoryData: { name: string; value: number }[];
   statusData: { name: string; value: number }[];
 }) {
-  const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === "dark";
 
-  const COLORS = isDark
-    ? ["#83C629", "#477A35", "#A9B8AC", "#DCE9D8", "#35453A"]
-    : ["#193B18", "#477A35", "#83C629", "#263326", "#A9B8AC"];
-  const gridStroke = isDark ? "#35453A" : "#E1E6DF";
-  const tickColor = isDark ? "#A9B8AC" : "#68736B";
-  const barFill = isDark ? "#83C629" : "#477A35";
+  // CSS variable references for theme-aware colors
+  const chartColors = [
+    "var(--color-reda-accent)",
+    "var(--color-reda-growth)",
+    "var(--color-muted-foreground)",
+    "var(--color-foreground)",
+    "var(--color-border)",
+  ];
+  const gridStroke = "var(--color-border)";
+  const tickColor = "var(--color-muted-foreground)";
+  const barFill = "var(--color-reda-growth)";
   const tooltipStyle = {
-    background: isDark ? "#202E25" : "#FFFFFF",
-    border: `1px solid ${gridStroke}`,
+    background: "var(--color-popover)",
+    border: `1px solid var(--color-border)`,
     borderRadius: 4,
     fontSize: 12,
-    color: isDark ? "#E8EFE8" : "#263326",
+    color: "var(--color-popover-foreground)",
   } as const;
+  const cursorFill = "var(--color-secondary)";
 
   return (
     <div className="grid gap-4 lg:grid-cols-2">
@@ -56,7 +59,7 @@ export function ReportsCharts({
                 height={48}
               />
               <YAxis tick={{ fontSize: 10, fill: tickColor }} allowDecimals={false} />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: isDark ? "#2C3A30" : "#F0F3EE" }} />
+              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: cursorFill }} />
               <Bar dataKey="value" fill={barFill} radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -77,7 +80,7 @@ export function ReportsCharts({
                 paddingAngle={2}
               >
                 {statusData.map((entry, index) => (
-                  <Cell key={entry.name} fill={COLORS[index % COLORS.length]} />
+                  <Cell key={entry.name} fill={chartColors[index % chartColors.length]} />
                 ))}
               </Pie>
               <Tooltip contentStyle={tooltipStyle} />

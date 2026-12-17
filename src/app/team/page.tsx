@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
 export const metadata = {
-  title: "Our Team | REDA Seedlings Limited",
+  title: "Our Team | REDA Supplies Limited",
   description:
-    "Meet the REDA Seedlings Limited team and sales representatives serving farmers across all 47 counties of Kenya.",
+    "Meet the REDA Supplies Limited team and sales representatives serving farmers across all 47 counties of Kenya.",
 };
 
 const leadership = [
@@ -16,20 +16,16 @@ const leadership = [
     bio: "Founded REDA Seedlings in 2024 with a single shade net and a belief that every Kenyan farm deserves access to clean, vigorous planting material.",
   },
   {
-    name: "Frankline Munene",
-    role: "Head of Nursery Operations",
-    bio: "Runs day-to-day propagation, grafting and hardening, keeping our benches full and our plants uniform season after season.",
-  },
+    name: "Recheal Mwaniki",
+    role: "Managing Director",
+    bio: "Founded REDA Seedlings in 2024 with a single shade net and a belief that every Kenyan farm deserves access to clean, vigorous planting material.",
+  }, 
+  
   {
-    name: "Nicholous Ogega",
-    role: "Quality Assurance Lead",
-    bio: "Inspects every lot for disease, vigour and true-to-type characteristics before a single seedling leaves the nursery.",
-  },
-  {
-    name: "Daniel Otieno",
-    role: "Agronomy & Technical Lead",
-    bio: "Translates field experience into planting and care guidance, and supports farmers on soil, spacing and nutrition decisions.",
-  },
+    name: "Nicholaus Ogega Kuria",
+    role: "Manager",
+    bio: "Oversees the daily operations of the nursery, ensuring quality and efficiency. Coordinates with the sales team to meet customer demands and maintain high standards.",
+  }, 
 ];
 
 const salesReps = [
@@ -41,20 +37,15 @@ const salesReps = [
   },
   {
     name: "Alice Wawira",
-    region: "Rift Valley",
-    areas: "Uasin Gishu, Trans Nzoia, Baringo",
+    region: "Central Kenya",
+    areas: "Kirinyaga",
     phone: "+254 768 341 585",
-  },
-  {
-    name: "Risper Thuo",
-    region: "Western & Nyanza",
-    areas: "Kakamega, Kisumu, Siaya",
-    phone: "+254 768 341 575",
-  },
+  },  
+   
   {
     name: "Elvis Kiragu",
     region: "Central & Eastern",
-    areas: "Kiambu, Murang'a, Embu",
+    areas: "Kagio,Kirinyaga",
     phone: "+254 768 341 585",
   },
 ];
