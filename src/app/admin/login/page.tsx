@@ -50,16 +50,15 @@ export default function AdminLoginPage() {
     setFieldErrors((prev) => ({ ...prev, [e.target.name]: error }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const emailError = validateField("email", (e.target as HTMLFormElement).email.value);
-    const passwordError = validateField("password", (e.target as HTMLFormElement).password.value);
-    
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const emailError = validateField("email", e.currentTarget.email.value);
+    const passwordError = validateField("password", e.currentTarget.password.value);
+
     if (emailError || passwordError) {
+      e.preventDefault();
       setFieldErrors({ email: emailError, password: passwordError });
       if (emailError) emailRef.current?.focus();
       else passwordRef.current?.focus();
-      return;
     }
   };
 

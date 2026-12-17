@@ -14,6 +14,9 @@ import { CONTACT, PRIMARY_NAV } from "@/lib/pwa/constants";
 import { InstallButton } from "@/components/pwa/install-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 
+const btnPrimary = "btn-shine h-12 w-full inline-flex items-center justify-center rounded text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground hover:bg-primary/90";
+const btnOutline = "inline-flex h-12 w-full items-center justify-center rounded border border-input bg-background text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+
 export function Navbar() {
   const pathname = usePathname();
   const { items, itemCount, removeItem } = useCart();
@@ -77,27 +80,13 @@ export function Navbar() {
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <ThemeToggle className="hidden sm:inline-flex" />
-            <Button
-              asChild
-              size="sm"
-              className="btn-shine hidden h-10 rounded-full px-4 text-[11px] font-semibold uppercase tracking-[0.14em] sm:inline-flex"
-            >
-              <Link href="/quote">
-                Request a Quote
-              </Link>
-            </Button>
+            <Link href="/quote" className={cn("btn-shine hidden h-10 rounded-full px-4 text-[11px] font-semibold uppercase tracking-[0.14em] sm:inline-flex")}>
+              Request a Quote
+            </Link>
 
-            <Button
-              asChild
-              variant="ghost"
-              size="icon"
-              className="touch-target h-10 w-10 rounded-full text-success hover:bg-accent sm:hidden"
-              aria-label="Call Reda Supplies"
-            >
-              <a href={`tel:${CONTACT.phonePrimary}`}>
-                <Phone className="h-5 w-5" />
-              </a>
-            </Button>
+            <a href={`tel:${CONTACT.phonePrimary}`} className="touch-target h-10 w-10 rounded-full text-success hover:bg-accent sm:hidden" aria-label="Call Reda Supplies">
+              <Phone className="h-5 w-5" />
+            </a>
 
             <Sheet>
               <SheetTrigger asChild>
@@ -125,9 +114,9 @@ export function Navbar() {
                   {items.length === 0 ? (
                     <div className="py-12 text-center text-sm text-muted-foreground">
                       <p className="mb-3">Your cart is empty.</p>
-                      <Button asChild size="sm">
-                        <Link href="/products">Browse Seedlings</Link>
-                      </Button>
+                      <Link href="/products" className="inline-flex h-9 items-center justify-center rounded px-3 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground hover:bg-primary/90">
+                        Browse Seedlings
+                      </Link>
                     </div>
                   ) : (
                     <div className="space-y-4">
@@ -176,9 +165,9 @@ export function Navbar() {
                         {formatKES(items.reduce((sum, i) => sum + i.price * i.quantity, 0))}
                       </span>
                     </div>
-                    <Button asChild className="w-full">
-                      <Link href="/quote">Request a quote</Link>
-                    </Button>
+                    <Link href="/quote" className={btnPrimary}>
+                      Request a quote
+                    </Link>
                   </div>
                 )}
               </SheetContent>
@@ -220,16 +209,12 @@ export function Navbar() {
                     <span className="text-sm font-medium text-foreground">Theme</span>
                     <ThemeToggle />
                   </div>
-                  <Button asChild className="w-full">
-                    <Link href="/quote">
-                      Request a Quote
-                    </Link>
-                  </Button>
-                  <Button asChild variant="outline" className="w-full">
-                    <a href={`tel:${CONTACT.phonePrimary}`}>
-                      Call {CONTACT.phoneDisplay}
-                    </a>
-                  </Button>
+                  <Link href="/quote" className={btnPrimary}>
+                    Request a Quote
+                  </Link>
+                  <a href={`tel:${CONTACT.phonePrimary}`} className={btnOutline}>
+                    Call {CONTACT.phoneDisplay}
+                  </a>
                   <InstallButton variant="outline" className="w-full" label="Install app" />
                 </div>
               </SheetContent>
