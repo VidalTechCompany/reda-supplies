@@ -134,7 +134,7 @@ export function Footer() {
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="flex min-h-[40px] items-center text-sm text-muted-foreground transition-colors hover:text-success"
+                      className="touch-target flex min-h-[44px] items-center text-sm text-muted-foreground transition-colors hover:text-success"
                     >
                       {link.name}
                     </Link>
@@ -147,39 +147,39 @@ export function Footer() {
 
         <div className="grid gap-4 border-t border-border/70 py-6 sm:grid-cols-3">
           <div className="flex items-start gap-2.5 text-sm text-muted-foreground">
-            <span>{CONTACT.location}</span>
+            <span className="touch-target flex min-h-[44px] items-center">{CONTACT.location}</span>
           </div>
           <div className="flex items-start gap-2.5 text-sm text-muted-foreground">
             <span className="flex flex-col">
-              <a href={`tel:${CONTACT.phonePrimary}`} className="hover:text-success">
+              <a href={`tel:${CONTACT.phonePrimary}`} className="touch-target flex min-h-[44px] items-center hover:text-success">
                 {CONTACT.phoneDisplay}
               </a>
-              <a href={`tel:${CONTACT.phoneSecondary}`} className="hover:text-success">
+              <a href={`tel:${CONTACT.phoneSecondary}`} className="touch-target flex min-h-[44px] items-center hover:text-success">
                 {CONTACT.phoneSecondary.replace(/(\d{4})(\d{3})(\d{3})/, "+$1 $2 $3")}
               </a>
             </span>
           </div>
           <div className="flex items-start gap-2.5 text-sm text-muted-foreground">
-            <a href={`mailto:${CONTACT.email}`} className="hover:text-success">
+            <a href={`mailto:${CONTACT.email}`} className="touch-target flex min-h-[44px] items-center hover:text-success">
               {CONTACT.email}
             </a>
           </div>
         </div>
 
         <div className="flex flex-col items-center justify-between gap-2 border-t border-border/70 py-5 text-center text-xs text-muted-foreground sm:flex-row sm:text-left">
-          <p>
+          <p className="touch-target flex min-h-[44px] items-center justify-center">
             © {year} Reda Seedlings Limited. All rights reserved.
             <span className="mx-2 hidden text-border sm:inline">|</span>
             <span className="block sm:inline">Trading as Reda Supplies.</span>
           </p>
           <div className="flex gap-4">
-            <Link href="/legal#privacy" className="hover:text-success">
+            <Link href="/legal#privacy" className="touch-target flex min-h-[44px] items-center hover:text-success">
               Privacy
             </Link>
-            <Link href="/legal#terms" className="hover:text-success">
+            <Link href="/legal#terms" className="touch-target flex min-h-[44px] items-center hover:text-success">
               Terms
             </Link>
-            <Link href="/admin/login" className="hover:text-success">
+            <Link href="/admin/login" className="touch-target flex min-h-[44px] items-center hover:text-success">
               Staff login
             </Link>
           </div>
