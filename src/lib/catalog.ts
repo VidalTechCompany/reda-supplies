@@ -71,7 +71,7 @@ function mapRow(row: ProductRow): Seedling {
     careLevel: (row.care_level as Seedling["careLevel"]) ?? "easy",
     sunlight: row.sunlight ?? "Full sun",
     watering: row.watering ?? "Weekly",
-    createdAt: row.created_at ?? new Date().toISOString(),
+    createdAt: row.created_at ?? "2026-01-01T00:00:00.000Z",
   };
 }
 

@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
     deviceSizes: [320, 420, 768, 1024, 1280, 1536, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 31536000,
+    qualities: [75, 80, 85],
   },
   async headers() {
     return [
@@ -69,6 +70,7 @@ const nextConfig: NextConfig = {
     optimizeCss: true,
     optimizePackageImports: ["lucide-react", "@radix-ui/react-icons", "recharts"],
   },
+  allowedDevOrigins: ["192.168.1.186"],
 };
 
 export default nextConfig;

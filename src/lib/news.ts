@@ -24,7 +24,7 @@ function mapRow(row: ArticleRow): Article {
     content: row.content ?? "",
     coverImage: row.cover_image ?? "/agricultural-field.jpg",
     author: row.author ?? "Reda Supplies",
-    publishedAt: row.published_at ?? new Date().toISOString(),
+    publishedAt: row.published_at ?? "2026-01-01T00:00:00.000Z",
     status: row.status === "draft" ? "draft" : "published",
     tags: row.tags ?? [],
   };
