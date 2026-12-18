@@ -2,7 +2,8 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Eye, EyeOff, Loader2, Lock, Mail, Shield, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { Eye, EyeOff, Loader2, Mail, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -63,48 +64,32 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-background px-4 py-10">
-      {/* Animated background elements */}
-      <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] rounded-full bg-reda-primary/10 blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] rounded-full bg-reda-accent/10 blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
-        <div className="absolute top-1/2 left-1/2 w-[200px] h-[200px] rounded-full bg-reda-growth/10 blur-3xl animate-pulse" style={{ animationDelay: "2s" }} />
-      </div>
-
-      <div className="relative z-10 w-full max-w-md">
-        {/* Brand header - centered on mobile, integrated in card on desktop */}
-        <div className="hidden md:flex md:justify-center md:mb-8">
-          <div className="flex items-center gap-3">
-            <div className="relative h-12 w-12 rounded-xl bg-gradient-to-br from-reda-primary to-reda-growth flex items-center justify-center">
-              <Image src="/icons/icon-192.png" alt="" width={32} height={32} className="h-8 w-8" />
-            </div>
-            <span className="brand-serif text-xl font-bold text-foreground">Reda Supplies</span>
-          </div>
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
+      <div className="w-full max-w-sm">
+        {/* Logo - centered, prominent */}
+        <div className="flex justify-center mb-10">
+          <Link href="/" className="flex items-center gap-2" aria-label="Reda Supplies home">
+            <Image
+              src="/reda logo.png"
+              alt="Reda Supplies logo"
+              className="h-12 w-auto"
+              width={611}
+              height={408}
+              priority
+            />
+          </Link>
         </div>
 
-        {/* Main card */}
-        <div className="rounded-2xl border border-border/60 bg-card/80 backdrop-blur-xl shadow-xl overflow-hidden">
-          {/* Desktop brand header inside card */}
-          <div className="md:hidden p-6 border-b border-border/60">
-            <div className="flex items-center gap-3 mx-auto max-w-xs">
-              <div className="relative h-12 w-12 rounded-xl bg-gradient-to-br from-reda-primary to-reda-growth flex items-center justify-center">
-                <Image src="/icons/icon-192.png" alt="" width={32} height={32} className="h-8 w-8" />
-              </div>
-              <span className="brand-serif text-xl font-bold text-foreground">Reda Supplies</span>
-            </div>
-          </div>
-
+        {/* Main card - clean, no unnecessary effects */}
+        <div className="rounded-xl border border-border bg-card shadow-sm">
           <div className="p-6 sm:p-8">
             {/* Header */}
             <div className="text-center mb-8">
-              <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-reda-primary/10 text-reda-primary mb-4">
-                <Shield className="h-7 w-7" aria-hidden="true" />
-              </div>
-              <h1 className="brand-serif text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                Welcome back
+              <h1 className="brand-serif text-2xl font-bold tracking-tight text-foreground">
+                Sign in to Reda Admin
               </h1>
               <p className="mt-2 text-sm text-muted-foreground max-w-xs mx-auto">
-                Sign in to access the Reda Supplies staff portal and manage your catalogue, orders, and content.
+                Staff portal for managing products, orders and content.
               </p>
             </div>
 
@@ -114,18 +99,20 @@ export default function AdminLoginPage() {
                 id={errorId}
                 role="alert"
                 aria-live="assertive"
-                className="mb-6 flex items-start gap-3 rounded-lg bg-destructive/10 border border-destructive/20 p-3.5 animate-in slide-in-from-top-2 duration-300"
+                className="mb-6 rounded-lg bg-destructive/10 border border-destructive/20 p-4"
               >
-                <div className="flex-shrink-0 mt-0.5">
-                  <svg className="h-5 w-5 text-destructive" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" />
-                    <line x1="12" y1="8" x2="12" y2="12" />
-                    <line x1="12" y1="16" x2="12.01" y2="16" />
-                  </svg>
-                </div>
-                <div className="flex-1">
-                  <p className="text-sm font-medium text-destructive">Unable to sign in</p>
-                  <p className="mt-0.5 text-sm text-destructive/90">{state.error}</p>
+                <div className="flex items-start gap-3">
+                  <div className="flex-shrink-0 mt-0.5">
+                    <svg className="h-5 w-5 text-destructive" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="12" y1="8" x2="12" y2="12" />
+                      <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg>
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-sm font-medium text-destructive">Unable to sign in</p>
+                    <p className="mt-1 text-sm text-destructive/90">{state.error}</p>
+                  </div>
                 </div>
               </div>
             )}
@@ -135,11 +122,11 @@ export default function AdminLoginPage() {
               {/* Email field */}
               <div className="space-y-1.5">
                 <Label htmlFor="email" className="text-sm font-medium text-foreground">
-                  Email address
+                  Email
                 </Label>
                 <div className="relative">
                   <Mail
-                    className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground transition-colors duration-200"
+                    className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground"
                     aria-hidden="true"
                   />
                   <Input
@@ -182,19 +169,17 @@ export default function AdminLoginPage() {
                   <Label htmlFor="password" className="text-sm font-medium text-foreground">
                     Password
                   </Label>
-                  <Button
+                  <button
                     type="button"
-                    variant="ghost"
-                    size="sm"
-                    className="text-xs text-muted-foreground hover:text-foreground p-0 h-auto"
-                    onClick={() => { /* Forgot password handler */ }}
+                    className="text-xs text-muted-foreground hover:text-foreground underline underline-offset-2"
+                    onClick={() => { /* Forgot password */ }}
                   >
                     Forgot password?
-                  </Button>
+                  </button>
                 </div>
                 <div className="relative">
                   <Lock
-                    className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground transition-colors duration-200"
+                    className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground"
                     aria-hidden="true"
                   />
                   <Input
@@ -245,19 +230,17 @@ export default function AdminLoginPage() {
               </div>
 
               {/* Remember me */}
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Checkbox
-                    id="remember"
-                    checked={rememberMe}
-                    onCheckedChange={(checked) => setRememberMe(checked as boolean)}
-                    disabled={isSubmitting}
-                    className="data-[state=checked]:bg-reda-primary data-[state=checked]:border-reda-primary focus-visible:ring-reda-primary"
-                  />
-                  <Label htmlFor="remember" className="text-sm text-muted-foreground cursor-pointer">
-                    Remember me for 30 days
-                  </Label>
-                </div>
+              <div className="flex items-center gap-2">
+                <Checkbox
+                  id="remember"
+                  checked={rememberMe}
+                  onCheckedChange={(checked) => setRememberMe(checked as boolean)}
+                  disabled={isSubmitting}
+                  className="data-[state=checked]:bg-reda-primary data-[state=checked]:border-reda-primary focus-visible:ring-reda-primary"
+                />
+                <Label htmlFor="remember" className="text-sm text-muted-foreground cursor-pointer">
+                  Remember me for 30 days
+                </Label>
               </div>
 
               {/* Submit button */}
@@ -267,8 +250,8 @@ export default function AdminLoginPage() {
                 disabled={isSubmitting}
                 aria-busy={isSubmitting}
                 className={cn(
-                  "btn-shine h-12 w-full transition-all duration-200",
-                  "hover:shadow-lg hover:shadow-reda-primary/20",
+                  "btn-shine h-12 w-full transition-colors",
+                  "hover:shadow-md hover:shadow-reda-primary/20",
                   "focus-visible:ring-2 focus-visible:ring-reda-primary/50",
                   isSubmitting && "opacity-90"
                 )}
@@ -279,19 +262,15 @@ export default function AdminLoginPage() {
                     Signing in…
                   </>
                 ) : (
-                  <>
-                    Sign in
-                    <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-                  </>
+                  "Sign in"
                 )}
               </Button>
             </form>
 
             {/* Footer note */}
-            <div className="mt-8 pt-6 border-t border-border/60">
+            <div className="mt-8 pt-6 border-t border-border">
               <p className="text-center text-xs text-muted-foreground/70">
-                <Shield className="h-3.5 w-3.5 inline mr-1" aria-hidden="true" />
-                Authorised personnel only. Your session is encrypted and secure.
+                Authorised personnel only. Your session is encrypted.
               </p>
             </div>
 
