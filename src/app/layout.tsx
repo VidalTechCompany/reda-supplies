@@ -4,10 +4,9 @@ import { Geist, Geist_Mono, Fraunces, Plus_Jakarta_Sans } from "next/font/google
 import "./globals.css";
 import { CartProvider } from "@/components/cart-provider";
 import { ThemeProvider } from "@/components/theme-provider";
-import { Navbar } from "@/components/nav";
-import { Footer } from "@/components/footer";
 import { Toaster } from "@/components/ui/toast";
-import { BottomNav } from "@/components/pwa/bottom-nav";
+import { Navbar } from "@/components/nav";
+import { PublicFooter } from "@/components/layout/public-footer";
 import { PwaProvider } from "@/components/pwa/pwa-provider";
 import { PwaOverlays } from "@/components/pwa/pwa-overlays";
 import { APP_DESCRIPTION, APP_NAME } from "@/lib/pwa/constants";
@@ -150,10 +149,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <main id="main" className="flex-1">
                 {children}
               </main>
-              <Footer />
-              <Suspense fallback={null}>
-                <BottomNav />
-              </Suspense>
+              <PublicFooter />
               </CartProvider>
               <PwaOverlays />
             </PwaProvider>

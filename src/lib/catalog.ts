@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import {
   CATEGORIES,
@@ -42,6 +43,9 @@ type ProductRow = {
   status: string | null;
   created_at: string | null;
 };
+
+const PRODUCT_TAG = "products";
+const PRODUCT_REVALIDATE = 3600;
 
 function categoryLabel(category: string) {
   return CATEGORIES.find((c) => c.value === category)?.label ?? category;
@@ -111,68 +115,99 @@ function applyFilters(items: Seedling[], filters: ProductFilters = {}) {
   return sorted;
 }
 
-/**
- * Reads the published catalogue from Supabase. When Supabase is not configured
- * (local development / preview) it falls back to the bundled seed catalogue so
- * the UI remains fully testable. Production data is never hardcoded.
- */
+const getProductsCached = unstable_cache(
+  async (filters: ProductFilters = {}): Promise<Seedling[]> => {
+    if (!isSupabaseConfigured()) return applyFilters(SEEDLINGS, filters);
+    try {
+      const supabase = await createServerSupabaseClient();
+      let query = supabase
+        .from("products")
+        .select("*")
+        .eq("status", "published")
+        .order("created_at", { ascending: false });
+      if (filters.category && filters.category !== "all") query = query.eq("category", filters.category);
+      if (filters.inStockOnly) query = query.eq("in_stock", true);
+      if (filters.search?.trim()) query = query.ilike("name", `%${filters.search.trim()}%`);
+      const { data, error } = await query;
+      if (error || !data) return applyFilters(SEEDLINGS, filters);
+      return applyFilters((data as ProductRow[]).map(mapRow), { ...filters, search: "" });
+    } catch {
+      return applyFilters(SEEDLINGS, filters);
+    }
+  },
+  ["products"],
+  { revalidate: PRODUCT_REVALIDATE, tags: [PRODUCT_TAG] },
+);
+
 export async function getProducts(filters: ProductFilters = {}): Promise<Seedling[]> {
-  if (!isSupabaseConfigured()) return applyFilters(SEEDLINGS, filters);
-
-  try {
-    const supabase = await createServerSupabaseClient();
-    let query = supabase
-      .from("products")
-      .select("*")
-      .eq("status", "published")
-      .order("created_at", { ascending: false });
-
-    if (filters.category && filters.category !== "all") query = query.eq("category", filters.category);
-    if (filters.inStockOnly) query = query.eq("in_stock", true);
-    if (filters.search?.trim()) query = query.ilike("name", `%${filters.search.trim()}%`);
-
-    const { data, error } = await query;
-    if (error || !data) return applyFilters(SEEDLINGS, filters);
-    return applyFilters((data as ProductRow[]).map(mapRow), { ...filters, search: "" });
-  } catch {
-    return applyFilters(SEEDLINGS, filters);
-  }
+  return getProductsCached(filters);
 }
+
+const getProductBySlugCached = unstable_cache(
+  async (slug: string): Promise<Seedling | null> => {
+    if (!isSupabaseConfigured()) {
+      return applyFilters(SEEDLINGS).find((item) => item.slug === slug) ?? null;
+    }
+    try {
+      const supabase = await createServerSupabaseClient();
+      const { data, error } = await supabase
+        .from("products")
+        .select("*")
+        .eq("slug", slug)
+        .eq("status", "published")
+        .maybeSingle();
+      if (error || !data) return null;
+      return mapRow(data as ProductRow);
+    } catch {
+      return applyFilters(SEEDLINGS).find((item) => item.slug === slug) ?? null;
+    }
+  },
+  ["product"],
+  { revalidate: PRODUCT_REVALIDATE, tags: [PRODUCT_TAG] },
+);
 
 export async function getProductBySlug(slug: string): Promise<Seedling | null> {
-  if (!isSupabaseConfigured()) {
-    return applyFilters(SEEDLINGS).find((item) => item.slug === slug) ?? null;
-  }
-
-  try {
-    const supabase = await createServerSupabaseClient();
-    const { data, error } = await supabase
-      .from("products")
-      .select("*")
-      .eq("slug", slug)
-      .eq("status", "published")
-      .maybeSingle();
-    if (error || !data) return null;
-    return mapRow(data as ProductRow);
-  } catch {
-    return applyFilters(SEEDLINGS).find((item) => item.slug === slug) ?? null;
-  }
+  return getProductBySlugCached(slug);
 }
+
+const getFeaturedProductsCached = unstable_cache(
+  async (limit = 4): Promise<Seedling[]> => {
+    const products = await getProducts();
+    return products.filter((item) => item.featured).slice(0, limit);
+  },
+  ["featured-products"],
+  { revalidate: PRODUCT_REVALIDATE, tags: [PRODUCT_TAG] },
+);
 
 export async function getFeaturedProducts(limit = 4): Promise<Seedling[]> {
-  const products = await getProducts();
-  return products.filter((item) => item.featured).slice(0, limit);
+  return getFeaturedProductsCached(limit);
 }
+
+const getRelatedProductsCached = unstable_cache(
+  async (product: Seedling, limit = 3): Promise<Seedling[]> => {
+    const products = await getProducts({ category: product.category });
+    return products.filter((item) => item.id !== product.id).slice(0, limit);
+  },
+  ["related-products"],
+  { revalidate: PRODUCT_REVALIDATE, tags: [PRODUCT_TAG] },
+);
 
 export async function getRelatedProducts(product: Seedling, limit = 3): Promise<Seedling[]> {
-  const products = await getProducts({ category: product.category });
-  return products.filter((item) => item.id !== product.id).slice(0, limit);
+  return getRelatedProductsCached(product, limit);
 }
 
+const getCategorySummariesCached = unstable_cache(
+  async (): Promise<{ value: SeedlingCategory; label: string; count: number }[]> => {
+    const products = await getProducts();
+    return CATEGORIES.map((category) => ({
+      ...category,
+      count: products.filter((item) => item.category === category.value).length,
+    }));
+  },
+  ["category-summaries"],
+  { revalidate: PRODUCT_REVALIDATE, tags: [PRODUCT_TAG] },
+);
+
 export async function getCategorySummaries() {
-  const products = await getProducts();
-  return CATEGORIES.map((category) => ({
-    ...category,
-    count: products.filter((item) => item.category === category.value).length,
-  }));
+  return getCategorySummariesCached();
 }

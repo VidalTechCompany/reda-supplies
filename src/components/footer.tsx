@@ -71,7 +71,7 @@ export function Footer() {
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-8 py-10 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-6 py-8 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div className="col-span-2 space-y-4 lg:col-span-1">
             <Link href="/" className="group inline-flex items-center gap-2.5" aria-label="Reda Supplies home">
               <Image
@@ -145,7 +145,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="grid gap-4 border-t border-border/70 py-6 sm:grid-cols-3">
+        <div className="grid gap-4 border-t border-border/70 py-4 sm:grid-cols-3">
           <div className="flex items-start gap-2.5 text-sm text-muted-foreground">
             <span className="touch-target flex min-h-[44px] items-center">{CONTACT.location}</span>
           </div>
@@ -166,7 +166,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-2 border-t border-border/70 py-5 text-center text-xs text-muted-foreground sm:flex-row sm:text-left">
+        <div className="flex flex-col items-center justify-between gap-2 border-t border-border/70 py-3 text-center text-xs text-muted-foreground sm:flex-row sm:text-left">
           <p className="touch-target flex min-h-[44px] items-center justify-center">
             © {year} Reda Seedlings Limited. All rights reserved.
             <span className="mx-2 hidden text-border sm:inline">|</span>

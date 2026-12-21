@@ -453,6 +453,45 @@ body {
   }
 }
 
+/* ===== Custom Hero Animations ===== */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 hsl(118 66% 47% / 0.4), 0 8px 30px -8px hsl(118 42% 16% / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px hsl(118 66% 47% / 0), 0 12px 40px -8px hsl(118 42% 16% / 0.6);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes downBounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(8px);
+  }
+  60% {
+    transform: translateY(4px);
+  }
+}
+
+.animate-down-bounce {
+  animation: downBounce 2s ease-in-out infinite;
+}
+
+/* Scrollbar hide utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
 /* ===== Decorative brand leaves ===== */
 .leaf-decoration {
   position: absolute;

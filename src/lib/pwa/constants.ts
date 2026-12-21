@@ -23,7 +23,6 @@ export const PRIMARY_NAV = [
   { name: "Team", href: "/team" },
   { name: "Contact", href: "/contact" },
   { name: "Customer Care", href: "/customer-care" },
-  { name: "Payments", href: "/payments" },
 ] as const;
 
 export const CONTACT = {

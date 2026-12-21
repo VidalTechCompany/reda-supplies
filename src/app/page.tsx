@@ -6,6 +6,7 @@ import { getCategorySummaries, getFeaturedProducts } from "@/lib/catalog";
 import { getArticles } from "@/lib/news";
 import { getSeedlingLots } from "@/lib/data";
 import { CONTACT, WHATSAPP_URL } from "@/lib/pwa/constants";
+import { Hero } from "@/components/home/hero";
 
 export const dynamic = "force-dynamic";
 
@@ -19,62 +20,7 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col">
-      {/* ===== HERO (portrait-first) ===== */}
-      <section className="relative isolate flex min-h-[540px] items-end overflow-hidden sm:min-h-[600px] sm:items-center">
-        <div className="absolute inset-0 -z-10">
-          <Image
-            src="/hero.jpeg"
-            alt="Seedlings growing at the Reda Supplies nursery"
-            fill
-            priority
-            sizes="100vw"
-            quality={85}
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-reda-primary/90 via-reda-primary/70 to-reda-primary/95 sm:from-reda-primary/85 sm:via-reda-primary/55 sm:to-reda-primary/85" />
-        </div>
-
-        <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-16 sm:px-6 sm:py-16 lg:px-8">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-              Nationwide delivery across Kenya
-            </span>
-
-            <h1 className="text-fluid-hero mt-4 font-bold text-white">
-              Growing better farms.
-              <br />
-              <span className="text-primary">Building a greener future.</span>
-            </h1>
-
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/90 sm:text-base">
-              Quality grafted and indigenous seedlings, raised by horticulturists and
-              delivered healthy to your farm, garden or project.
-            </p>
-
-            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-              <Button asChild size="lg" className="h-12 w-full bg-primary text-primary hover:bg-primary/90 sm:w-auto">
-                <Link href="/products">
-                  Explore products
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="h-12 w-full border-white/40 bg-white/5 text-white hover:bg-white/15 hover:text-white sm:w-auto"
-              >
-                <Link href="/contact">Talk to our team</Link>
-              </Button>
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/85">
-              <span className="flex items-center gap-1.5">Disease-free seedlings</span>
-              <span className="flex items-center gap-1.5">All 47 counties</span>
-              <span className="flex items-center gap-1.5">Expert support</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       {/* ===== BRAND INTRODUCTION ===== */}
       <section className="border-b border-border/70 bg-card">

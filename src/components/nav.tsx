@@ -34,7 +34,7 @@ export function Navbar() {
         }}
       />
       <div className="border-b border-border/70 bg-background/90 backdrop-blur-xl supports-[backdrop-filter]:bg-background/75">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 md:h-20 lg:px-8">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-3 sm:px-6 md:h-20 lg:px-8">
           <Link href="/" className="group flex min-w-0 items-center gap-2" aria-label="Reda Supplies home">
             <Image
               src="/reda logo.png"
