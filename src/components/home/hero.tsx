@@ -1,17 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ChevronDown,
-  MapPin,
-  ShieldCheck,
-  Sprout,
-  Users,
-} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -100,9 +92,9 @@ const HERO_SLIDES: HeroSlide[] = [
 ];
 
 const TRUST_ITEMS = [
-  { icon: ShieldCheck, label: "Disease-free certified" },
-  { icon: MapPin, label: "Delivery to all 47 counties" },
-  { icon: Users, label: "Agronomist support" },
+  "Disease-free certified",
+  "Delivery to all 47 counties",
+  "Agronomist support",
 ];
 
 // Maps varietyIndex -> slideIndex for two-way sync on variety pill click
@@ -116,22 +108,11 @@ const VARIETY_TO_SLIDE: Record<number, number> = {
 export function Hero() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [manualVariety, setManualVariety] = useState<number | null>(null);
-  const [isPaused, setIsPaused] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   // selectedVariety follows manual override if set, otherwise follows the active slide
   const selectedVariety = manualVariety ?? HERO_SLIDES[activeSlide].varietyIndex;
   const activeVariety = VARIETIES[selectedVariety];
-
-  // Auto-rotate slides every 4500ms, paused on hover
-  useEffect(() => {
-    if (isPaused) return;
-    const timer = setInterval(() => {
-      setManualVariety(null);
-      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, [isPaused]);
 
   const handleSlideChange = (index: number) => {
     setManualVariety(null);
@@ -153,8 +134,6 @@ export function Hero() {
   return (
     <section
       className="relative isolate flex min-h-[calc(100svh-4rem)] w-full overflow-hidden bg-reda-primary pt-24 lg:pt-28 pb-14 lg:pb-16"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
     >
       {/* Background Image + High-Contrast Directional Scrim */}
       <div className="absolute inset-0 -z-10">
@@ -175,23 +154,22 @@ export function Hero() {
 
       {/* Main Content Container */}
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        {/* Left Column: Badge, Auto-Swiping Headlines, CTAs, Trust Row */}
+        {/* Left Column: Badge, Headlines, CTAs, Trust Row */}
         <div className="lg:col-span-7">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 rounded-full border border-reda-accent/30 bg-reda-primary/60 px-3.5 py-1.5 text-xs font-medium tracking-wide text-reda-soft backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-reda-accent" aria-hidden="true" />
             Hardened for Kenyan soils &middot; All 47 counties
           </div>
 
-          {/* Auto-Swiping Headline Block */}
+          {/* Headline Block */}
           <div className="mt-5 min-h-[175px] overflow-hidden sm:min-h-[200px] lg:min-h-[225px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeSlide}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.45 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
                 className="flex flex-col gap-1"
               >
                 <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.1]">
@@ -220,8 +198,8 @@ export function Hero() {
                 aria-selected={index === activeSlide}
                 onClick={() => handleSlideChange(index)}
                 className={cn(
-                  "w-2 h-2 rounded-full bg-reda-soft/30 transition-all",
-                  index === activeSlide && "w-8 bg-reda-accent"
+                  "h-1.5 rounded-full transition-all",
+                  index === activeSlide ? "w-6 bg-reda-accent" : "w-1.5 bg-reda-soft/30",
                 )}
               />
             ))}
@@ -234,10 +212,7 @@ export function Hero() {
               size="lg"
               className="h-12 rounded-xl bg-reda-accent px-7 font-semibold text-reda-primary shadow-lg shadow-reda-primary/30 transition-all hover:bg-reda-accent/90 hover:translate-y-[-1px]"
             >
-              <Link href="/products" className="inline-flex items-center gap-2">
-                Order seedlings
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <Link href="/products">Order seedlings</Link>
             </Button>
             <Button
               asChild
@@ -251,11 +226,8 @@ export function Hero() {
 
           {/* Trust Row */}
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/15 pt-6 text-sm text-reda-soft/85">
-            {TRUST_ITEMS.map(({ icon: Icon, label }) => (
-              <div key={label} className="flex items-center gap-2">
-                <Icon className="h-4 w-4 text-reda-accent" aria-hidden="true" />
-                <span>{label}</span>
-              </div>
+            {TRUST_ITEMS.map((label) => (
+              <span key={label}>{label}</span>
             ))}
           </div>
         </div>
@@ -277,15 +249,14 @@ export function Hero() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeVariety.name}
-                  initial={{ opacity: 0, scale: 1.04 }}
+                  initial={{ opacity: 0, scale: 1.02 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.35 }}
+                  transition={{ duration: 0.3 }}
                   className="relative h-full w-full"
                 >
                   {failedImages[activeVariety.image] ? (
                     <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-reda-growth to-reda-primary text-reda-soft/70">
-                      <Sprout className="h-10 w-10" />
                       <span className="text-xs font-medium">{activeVariety.name}</span>
                     </div>
                   ) : (
@@ -318,7 +289,7 @@ export function Hero() {
                         className="shrink-0 rounded-full bg-reda-soft/15 p-2 text-reda-primary backdrop-blur-sm transition-colors hover:bg-reda-accent hover:text-reda-primary"
                         aria-label={`View ${activeVariety.name}`}
                       >
-                        <ArrowRight className="h-4 w-4" />
+                        View
                       </Link>
                     </div>
                   </div>
@@ -345,7 +316,7 @@ export function Hero() {
                       "rounded-full border px-3 py-1.5 text-xs font-medium transition-all",
                       isActive
                         ? "border-reda-accent bg-reda-accent/20 text-reda-primary"
-                        : "border-reda-soft/15 bg-reda-soft/5 text-reda-soft/75 hover:border-reda-soft/30 hover:text-white"
+                        : "border-reda-soft/15 bg-reda-soft/5 text-reda-soft/75 hover:border-reda-soft/30 hover:text-white",
                     )}
                   >
                     {variety.name}
@@ -356,17 +327,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-
-      {/* Subtle Scroll Indicator */}
-      <motion.div
-        className="pointer-events-none absolute bottom-4 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-reda-soft/60 sm:flex"
-        animate={{ y: [0, 5, 0] }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-        aria-hidden="true"
-      >
-        <span className="text-[10px] font-medium uppercase tracking-[0.2em]">Explore</span>
-        <ChevronDown className="h-4 w-4" />
-      </motion.div>
     </section>
   );
 }

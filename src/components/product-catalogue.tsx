@@ -1,12 +1,29 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, lazy, useMemo, useState } from "react";
+import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ProductCard } from "@/components/product-card";
 import { CATEGORIES, type Seedling, type SeedlingCategory } from "@/lib/data";
+
+const ProductCard = lazy(() =>
+  import("@/components/product-card").then((mod) => ({ default: mod.ProductCard }))
+);
+
+function ProductCardSkeleton() {
+  return (
+    <div className="group relative flex h-full flex-col overflow-hidden border-border/60 bg-card animate-pulse">
+      <div className="aspect-[4/3] bg-muted" />
+      <div className="flex flex-1 flex-col p-3 sm:p-4 space-y-2">
+        <div className="h-4 w-3/4 bg-muted rounded" />
+        <div className="h-3 w-1/2 bg-muted rounded" />
+        <div className="h-6 w-20 bg-muted rounded mt-auto" />
+      </div>
+    </div>
+  );
+}
 
 const SORT_OPTIONS = [
   { value: "featured", label: "Featured" },
@@ -212,7 +229,11 @@ export function ProductCatalogue({ products }: { products: Seedling[] }) {
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
               {filtered.map((product, index) => (
-                <ProductCard key={product.id} seedling={product} priority={index < 2} />
+                <ErrorBoundary key={product.id} fallback={<ProductCardSkeleton />}>
+                  <Suspense fallback={<ProductCardSkeleton />}>
+                    <ProductCard seedling={product} priority={index < 2} />
+                  </Suspense>
+                </ErrorBoundary>
               ))}
             </div>
           )}

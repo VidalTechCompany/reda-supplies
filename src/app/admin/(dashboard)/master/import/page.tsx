@@ -15,7 +15,7 @@ function ImportSkeleton() {
   return (
     <div className="space-y-4 animate-pulse">
       <div className="h-8 w-3/4 bg-muted rounded"></div>
-      <div className="h-4 w-full bg-muted rounded my-2"></div>
+      <div className="h-4 w-full bg-muted rounded"></div>
       <div className="grid gap-2">
         {[1, 2, 3, 4].map((i) => (
           <div key={i} className="h-16 bg-muted rounded"></div>

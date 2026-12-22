@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useActionState, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Eye, EyeOff, Loader2, Mail, Lock } from "lucide-react";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -108,19 +108,8 @@ export default function AdminLoginPage() {
                   aria-live="assertive"
                   className="mb-6 rounded-lg bg-destructive/10 border border-destructive/20 p-4"
                 >
-                  <div className="flex items-start gap-3">
-                    <div className="flex-shrink-0 mt-0.5">
-                      <svg className="h-5 w-5 text-destructive" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" />
-                        <line x1="12" y1="8" x2="12" y2="12" />
-                        <line x1="12" y1="16" x2="12.01" y2="16" />
-                      </svg>
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-sm font-medium text-destructive">Unable to sign in</p>
-                      <p className="mt-1 text-sm text-destructive/90">{state.error}</p>
-                    </div>
-                  </div>
+                  <p className="text-sm font-medium text-destructive">Unable to sign in</p>
+                  <p className="mt-1 text-sm text-destructive/90">{state.error}</p>
                 </div>
               )}
 
@@ -132,10 +121,6 @@ export default function AdminLoginPage() {
                     Email
                   </Label>
                   <div className="relative">
-                    <Mail
-                      className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground"
-                      aria-hidden="true"
-                    />
                     <Input
                       ref={emailRef}
                       id="email"
@@ -150,7 +135,7 @@ export default function AdminLoginPage() {
                       aria-invalid={!!fieldErrors.email}
                       aria-describedby={fieldErrors.email ? "email-error" : undefined}
                       className={cn(
-                        "h-12 pl-11 text-base",
+                        "h-12 text-base",
                         fieldErrors.email && "border-destructive/50 focus:border-destructive focus:ring-destructive/20"
                       )}
                       placeholder="you@redasupplies.co.ke"
@@ -159,12 +144,7 @@ export default function AdminLoginPage() {
                     />
                   </div>
                   {fieldErrors.email && (
-                    <p id="email-error" role="alert" className="text-sm text-destructive flex items-center gap-1">
-                      <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" />
-                        <line x1="12" y1="8" x2="12" y2="12" />
-                        <line x1="12" y1="16" x2="12.01" y2="16" />
-                      </svg>
+                    <p id="email-error" role="alert" className="text-sm text-destructive">
                       {fieldErrors.email}
                     </p>
                   )}
@@ -185,10 +165,6 @@ export default function AdminLoginPage() {
                     </button>
                   </div>
                   <div className="relative">
-                    <Lock
-                      className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground"
-                      aria-hidden="true"
-                    />
                     <Input
                       ref={passwordRef}
                       id="password"
@@ -200,7 +176,7 @@ export default function AdminLoginPage() {
                       aria-invalid={!!fieldErrors.password}
                       aria-describedby={fieldErrors.password ? "password-error" : showPassword ? "password-hint" : undefined}
                       className={cn(
-                        "h-12 pl-11 pr-12 text-base",
+                        "h-12 pr-12 text-base",
                         fieldErrors.password && "border-destructive/50 focus:border-destructive focus:ring-destructive/20"
                       )}
                       placeholder="••••••••"
@@ -222,12 +198,7 @@ export default function AdminLoginPage() {
                     </button>
                   </div>
                   {fieldErrors.password && (
-                    <p id="password-error" role="alert" className="text-sm text-destructive flex items-center gap-1">
-                      <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" />
-                        <line x1="12" y1="8" x2="12" y2="12" />
-                        <line x1="12" y1="16" x2="12.01" y2="16" />
-                      </svg>
+                    <p id="password-error" role="alert" className="text-sm text-destructive">
                       {fieldErrors.password}
                     </p>
                   )}

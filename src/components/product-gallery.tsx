@@ -35,7 +35,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
                   : "relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-border"
               }
             >
-              <Image src={image} alt="" fill sizes="64px" className="object-cover" />
+              <Image src={image} alt="" fill sizes="64px" className="object-cover" loading="lazy" />
             </button>
           ))}
         </div>

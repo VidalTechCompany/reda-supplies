@@ -2,14 +2,32 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
+import { Suspense, lazy } from "react";
 import { Button } from "@/components/ui/button";
 import { ProductGallery } from "@/components/product-gallery";
-import { ProductCard } from "@/components/product-card";
 import { AddToCart } from "@/components/add-to-cart";
 import { ContactForm } from "@/app/contact/form";
 import { getProductBySlug, getRelatedProducts } from "@/lib/catalog";
 import { formatKES } from "@/lib/data";
 import { CONTACT, WHATSAPP_URL } from "@/lib/pwa/constants";
+import { ErrorBoundary } from "@/components/ui/error-boundary";
+
+const ProductCard = lazy(() =>
+  import("@/components/product-card").then((mod) => ({ default: mod.ProductCard }))
+);
+
+function ProductCardSkeleton() {
+  return (
+    <div className="group relative flex h-full flex-col overflow-hidden border-border/60 bg-card animate-pulse">
+      <div className="aspect-[4/3] bg-muted" />
+      <div className="flex flex-1 flex-col p-3 sm:p-4 space-y-2">
+        <div className="h-4 w-3/4 bg-muted rounded" />
+        <div className="h-3 w-1/2 bg-muted rounded" />
+        <div className="h-6 w-20 bg-muted rounded mt-auto" />
+      </div>
+    </div>
+  );
+}
 
 export const dynamic = "force-dynamic";
 
@@ -167,7 +185,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <h2 className="section-heading text-xl font-bold">You may also like</h2>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
               {related.map((item) => (
-                <ProductCard key={item.id} seedling={item} />
+                <ErrorBoundary key={item.id} fallback={<ProductCardSkeleton />}>
+                  <Suspense fallback={<ProductCardSkeleton />}>
+                    <ProductCard seedling={item} />
+                  </Suspense>
+                </ErrorBoundary>
               ))}
             </div>
           </div>

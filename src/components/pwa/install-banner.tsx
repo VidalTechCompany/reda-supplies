@@ -1,9 +1,18 @@
 "use client";
 
 import Image from "next/image";
+import { Suspense, lazy } from "react";
 import { X } from "lucide-react";
 import { usePwa } from "./pwa-provider";
-import { InstallButton } from "./install-button";
+import { ErrorBoundary } from "@/components/ui/error-boundary";
+
+const InstallButton = lazy(() =>
+  import("./install-button").then((mod) => ({ default: mod.InstallButton }))
+);
+
+function InstallButtonSkeleton() {
+  return null;
+}
 
 export function InstallBanner() {
   const { isInstalled, installDismissed, canInstall, isIos, dismissInstall } = usePwa();
@@ -26,8 +35,12 @@ export function InstallBanner() {
           <p className="mt-0.5 text-xs text-muted-foreground">
             Faster access, offline browsing and updates from the nursery.
           </p>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <InstallButton size="sm" className="h-9" label="Install app" />
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <ErrorBoundary fallback={<InstallButtonSkeleton />}>
+                  <Suspense fallback={<InstallButtonSkeleton />}>
+                    <InstallButton size="sm" className="h-9" label="Install app" />
+                  </Suspense>
+                </ErrorBoundary>
             <button
               type="button"
               onClick={dismissInstall}

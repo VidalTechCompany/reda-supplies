@@ -1,8 +1,19 @@
 "use client";
 
+import { Suspense, lazy } from "react";
+import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { ConnectionBanner } from "./connection-banner";
-import { InstallBanner } from "./install-banner";
-import { UpdateBanner } from "./update-banner";
+
+const InstallBanner = lazy(() =>
+  import("./install-banner").then((mod) => ({ default: mod.InstallBanner }))
+);
+const UpdateBanner = lazy(() =>
+  import("./update-banner").then((mod) => ({ default: mod.UpdateBanner }))
+);
+
+function PwaOverlaySkeleton() {
+  return null;
+}
 
 /**
  * Site-wide PWA overlays: connectivity state, service-worker update prompt
@@ -13,8 +24,16 @@ export function PwaOverlays() {
     <>
       <ConnectionBanner />
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col justify-end pb-bottom-nav md:pb-4">
-        <UpdateBanner />
-        <InstallBanner />
+        <ErrorBoundary fallback={<PwaOverlaySkeleton />}>
+          <Suspense fallback={<PwaOverlaySkeleton />}>
+            <UpdateBanner />
+          </Suspense>
+        </ErrorBoundary>
+        <ErrorBoundary fallback={<PwaOverlaySkeleton />}>
+          <Suspense fallback={<PwaOverlaySkeleton />}>
+            <InstallBanner />
+          </Suspense>
+        </ErrorBoundary>
       </div>
     </>
   );

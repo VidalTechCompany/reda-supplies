@@ -1,12 +1,52 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense, lazy } from "react";
 import { Button } from "@/components/ui/button";
-import { ProductCard } from "@/components/product-card";
 import { getCategorySummaries, getFeaturedProducts } from "@/lib/catalog";
 import { getArticles } from "@/lib/news";
 import { getSeedlingLots } from "@/lib/data";
 import { CONTACT, WHATSAPP_URL } from "@/lib/pwa/constants";
-import { Hero } from "@/components/home/hero";
+import { ErrorBoundary } from "@/components/ui/error-boundary";
+
+const Hero = lazy(() =>
+  import("@/components/home/hero").then((mod) => ({ default: mod.Hero }))
+);
+const ProductCard = lazy(() =>
+  import("@/components/product-card").then((mod) => ({ default: mod.ProductCard }))
+);
+
+function HeroSkeleton() {
+  return (
+    <section className="relative isolate flex min-h-[calc(100svh-4rem)] w-full overflow-hidden bg-reda-primary pt-24 lg:pt-28 pb-14 lg:pb-16 animate-pulse">
+      <div className="absolute inset-0 -z-10 bg-reda-primary" />
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        <div className="lg:col-span-7 space-y-6">
+          <div className="h-8 w-48 bg-white/20 rounded-full" />
+          <div className="h-40 w-full bg-white/10 rounded" />
+          <div className="h-12 w-64 bg-white/20 rounded" />
+          <div className="h-12 w-48 bg-white/20 rounded" />
+          <div className="h-10 w-full bg-white/10 rounded" />
+        </div>
+        <div className="lg:col-span-5">
+          <div className="h-80 w-full bg-white/10 rounded-3xl" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ProductCardSkeleton() {
+  return (
+    <div className="group relative flex h-full flex-col overflow-hidden border-border/60 bg-card animate-pulse">
+      <div className="aspect-[4/3] bg-muted" />
+      <div className="flex flex-1 flex-col p-3 sm:p-4 space-y-2">
+        <div className="h-4 w-3/4 bg-muted rounded" />
+        <div className="h-3 w-1/2 bg-muted rounded" />
+        <div className="h-6 w-20 bg-muted rounded mt-auto" />
+      </div>
+    </div>
+  );
+}
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +60,11 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col">
-      <Hero />
+      <ErrorBoundary fallback={<HeroSkeleton />}>
+        <Suspense fallback={<HeroSkeleton />}>
+          <Hero />
+        </Suspense>
+      </ErrorBoundary>
 
       {/* ===== BRAND INTRODUCTION ===== */}
       <section className="border-b border-border/70 bg-card">
@@ -88,7 +132,11 @@ export default async function HomePage() {
 
           <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {featured.map((product, index) => (
-              <ProductCard key={product.id} seedling={product} priority={index < 2} />
+              <ErrorBoundary key={product.id} fallback={<ProductCardSkeleton />}>
+                <Suspense fallback={<ProductCardSkeleton />}>
+                  <ProductCard seedling={product} priority={index < 2} />
+                </Suspense>
+              </ErrorBoundary>
             ))}
           </div>
           {featured.length === 0 && (
@@ -110,6 +158,7 @@ export default async function HomePage() {
               sizes="(max-width: 1024px) 100vw, 50vw"
               quality={85}
               className="object-cover"
+              loading="lazy"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-reda-primary/95 to-transparent p-4">
               <p className="text-sm font-semibold text-white">Visit our nursery</p>
@@ -248,6 +297,7 @@ export default async function HomePage() {
                     sizes="(max-width: 640px) 100vw, 33vw"
                     quality={80}
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
                   />
                 </div>
                 <div className="p-3.5">
@@ -287,24 +337,25 @@ export default async function HomePage() {
             </Link>
           </div>
 
-           <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
-            {[
-              { src: "/agrovet.jpeg", alt: "Seedlings ready for sale" },
-              { src: "/agricultural-field.jpg", alt: "Agricultural field" },
-              { src: "/top-header.jpeg", alt: "Tree seedlings" },
-            ].map((image) => (
-              <div key={image.src} className="relative aspect-square overflow-hidden rounded-xl">
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes="(max-width: 640px) 33vw, 33vw"
-                  quality={80}
-                  className="object-cover"
-                />
-              </div>
-            ))}
-          </div>
+            <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
+             {[
+               { src: "/agrovet.jpeg", alt: "Seedlings ready for sale" },
+               { src: "/agricultural-field.jpg", alt: "Agricultural field" },
+               { src: "/top-header.jpeg", alt: "Tree seedlings" },
+             ].map((image) => (
+               <div key={image.src} className="relative aspect-square overflow-hidden rounded-xl">
+                 <Image
+                   src={image.src}
+                   alt={image.alt}
+                   fill
+                   sizes="(max-width: 640px) 33vw, 33vw"
+                   quality={80}
+                   className="object-cover"
+                   loading="lazy"
+                 />
+               </div>
+             ))}
+           </div>
         </div>
       </section>
 

@@ -1,4 +1,10 @@
-import { GalleryGrid, type GalleryImage } from "@/components/gallery-grid";
+import { Suspense, lazy } from "react";
+import { ErrorBoundary } from "@/components/ui/error-boundary";
+import type { GalleryImage } from "@/components/gallery-grid";
+
+const GalleryGrid = lazy(() =>
+  import("@/components/gallery-grid").then((mod) => ({ default: mod.GalleryGrid }))
+);
 
 export const metadata = {
   title: "Gallery",
@@ -12,6 +18,16 @@ const images: GalleryImage[] = [
   { src: "/sunny-meadow-landscape.jpg", alt: "Sunny meadow landscape", caption: "Open growing ground" },
   { src: "/top-header.jpeg", alt: "Tree seedlings in the nursery", caption: "Tree seedlings" },
 ];
+
+function GallerySkeleton() {
+  return (
+    <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3 animate-pulse">
+      {[...Array(5)].map((_, i) => (
+        <div key={i} className="aspect-square bg-muted rounded-xl" />
+      ))}
+    </div>
+  );
+}
 
 export default function GalleryPage() {
   return (
@@ -28,7 +44,11 @@ export default function GalleryPage() {
 
       <section className="py-6 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <GalleryGrid images={images} />
+          <ErrorBoundary fallback={<GallerySkeleton />}>
+            <Suspense fallback={<GallerySkeleton />}>
+              <GalleryGrid images={images} />
+            </Suspense>
+          </ErrorBoundary>
         </div>
       </section>
     </div>

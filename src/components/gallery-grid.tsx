@@ -30,6 +30,7 @@ export function GalleryGrid({ images }: { images: GalleryImage[] }) {
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 33vw"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
             />
             {image.caption && (
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-2 text-left text-[11px] font-medium text-white">
@@ -52,6 +53,7 @@ export function GalleryGrid({ images }: { images: GalleryImage[] }) {
                 height={900}
                 className="h-auto w-full object-contain"
                 sizes="(max-width: 768px) 100vw, 768px"
+                loading="lazy"
               />
               {images[active].caption && (
                 <figcaption className="px-4 py-3 text-center text-sm text-white/90">

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, CheckCircle2, Download, FileSpreadsheet, Loader2, Upload } from "lucide-react";
+import { Download, Loader2, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/components/ui/toast";
@@ -170,7 +170,6 @@ export function ImportWizard({ lookups }: { lookups: MasterLookups }) {
           </div>
 
           <div className="flex flex-col items-center justify-center gap-2 rounded-md border border-dashed border-input bg-muted/40 px-4 py-8 text-center">
-            <FileSpreadsheet className="h-8 w-8 text-muted-foreground" aria-hidden />
             <p className="text-sm font-medium">Upload .xlsx, .xls or .csv</p>
             <p className="text-xs text-muted-foreground">Maximum 10MB. Export-only columns (Unnamed: 0, VIEW) are ignored.</p>
             <input
@@ -246,7 +245,7 @@ export function ImportWizard({ lookups }: { lookups: MasterLookups }) {
           {result.errors.length > 0 && (
             <div className="admin-panel">
               <div className="admin-panel-header">
-                <h2 className="admin-panel-title flex items-center gap-1 text-destructive"><AlertTriangle className="h-4 w-4" aria-hidden /> {result.errors.length} validation error(s)</h2>
+                <h2 className="admin-panel-title text-destructive">{result.errors.length} validation error(s)</h2>
                 <Button variant="outline" size="sm" className="h-8 gap-1" onClick={downloadErrors}><Download className="h-3.5 w-3.5" aria-hidden /> Download</Button>
               </div>
               <div className="max-h-72 overflow-auto">
@@ -272,7 +271,7 @@ export function ImportWizard({ lookups }: { lookups: MasterLookups }) {
             <div className="admin-panel-header">
               <h2 className="admin-panel-title">Preview (first {result.preview.length} valid rows)</h2>
               <Button className="h-8 gap-1" disabled={committing || result.stats.valid === 0} onClick={commit}>
-                {committing ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />}
+                {committing ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : null}
                 {committing ? "Importing…" : "Commit import"}
               </Button>
             </div>
@@ -298,7 +297,7 @@ export function ImportWizard({ lookups }: { lookups: MasterLookups }) {
 
           {counts && (
             <div className="admin-panel border-primary/30 bg-primary/5 p-4">
-              <p className="flex items-center gap-1 text-sm font-semibold text-primary"><CheckCircle2 className="h-4 w-4" aria-hidden /> Import complete</p>
+              <p className="text-sm font-semibold text-primary">Import complete</p>
               <p className="mt-1 text-[13px]">
                 Inserted {counts.inserted} · Updated {counts.updated} · Skipped {counts.skipped} · Failed {counts.failed}
               </p>
@@ -313,7 +312,7 @@ export function ImportWizard({ lookups }: { lookups: MasterLookups }) {
 function Stat({ label, value, tone }: { label: string; value: number; tone?: "primary" | "destructive" | "warning" }) {
   const toneClass = tone === "primary" ? "text-primary" : tone === "destructive" ? "text-destructive" : tone === "warning" ? "text-warning" : "";
   return (
-    <div className="admin-panel p-4">
+    <div className="admin-panel stat-card p-4">
       <p className={`text-xl font-bold leading-none tracking-tight ${toneClass}`}>{value}</p>
       <p className="mt-1.5 text-xs text-muted-foreground">{label}</p>
     </div>

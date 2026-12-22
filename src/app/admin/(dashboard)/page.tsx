@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, FileText, MessagesSquare, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getAdminEnquiries, getAdminProducts, getDashboardStats } from "@/lib/admin/data";
 import { isSupabaseConfigured } from "@/lib/admin/auth";
@@ -23,14 +22,13 @@ export default async function AdminOverviewPage() {
 
   const lowStock = products.filter((product) => product.stock_quantity <= 10).slice(0, 5);
   const cards = [
-    { label: "Products", value: stats.products, href: "/admin/products", icon: Package },
-    { label: "New quotes", value: stats.newQuotes, href: "/admin/quotes", icon: FileText },
-    { label: "New enquiries", value: stats.newEnquiries, href: "/admin/enquiries", icon: MessagesSquare },
+    { label: "Products", value: stats.products, href: "/admin/products" },
+    { label: "New quotes", value: stats.newQuotes, href: "/admin/quotes" },
+    { label: "New enquiries", value: stats.newEnquiries, href: "/admin/enquiries" },
     {
       label: "Low stock",
       value: stats.lowStock,
       href: "/admin/products?availability=low",
-      icon: AlertTriangle,
     },
   ];
 
@@ -67,20 +65,16 @@ export default async function AdminOverviewPage() {
 
       <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
         {cards.map((card) => {
-          const Icon = card.icon;
           return (
             <Link
               key={card.label}
               href={card.href}
-              className="admin-panel flex items-start justify-between gap-3 p-4 transition-colors hover:border-primary/40"
+              className="admin-panel stat-card flex items-start p-4 transition-colors hover:border-primary/40"
             >
               <div className="min-w-0">
                 <p className="text-xl font-bold leading-none tracking-tight">{card.value}</p>
                 <p className="mt-1.5 truncate text-xs text-muted-foreground">{card.label}</p>
               </div>
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-muted text-muted-foreground">
-                <Icon className="h-4 w-4" aria-hidden />
-              </span>
             </Link>
           );
         })}
@@ -94,7 +88,7 @@ export default async function AdminOverviewPage() {
               href="/admin/enquiries"
               className="inline-flex items-center gap-1 text-xs font-semibold text-success hover:underline"
             >
-              View all <ArrowRight className="h-3 w-3" aria-hidden />
+              View all
             </Link>
           </div>
           {enquiries.length === 0 ? (
@@ -129,7 +123,7 @@ export default async function AdminOverviewPage() {
               href="/admin/products"
               className="inline-flex items-center gap-1 text-xs font-semibold text-success hover:underline"
             >
-              Manage <ArrowRight className="h-3 w-3" aria-hidden />
+              Manage
             </Link>
           </div>
           {lowStock.length === 0 ? (

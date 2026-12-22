@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense, lazy } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, Phone, ShoppingCart, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -11,8 +12,16 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { useCart } from "@/components/cart-provider";
 import { formatKES } from "@/lib/data";
 import { CONTACT, PRIMARY_NAV } from "@/lib/pwa/constants";
-import { InstallButton } from "@/components/pwa/install-button";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { ErrorBoundary } from "@/components/ui/error-boundary";
+
+const InstallButton = lazy(() =>
+  import("@/components/pwa/install-button").then((mod) => ({ default: mod.InstallButton }))
+);
+
+function InstallButtonSkeleton() {
+  return null;
+}
 
 const btnPrimary = "btn-shine h-12 w-full inline-flex items-center justify-center rounded text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground hover:bg-primary/90";
 const btnOutline = "inline-flex h-12 w-full items-center justify-center rounded border border-input bg-background text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
@@ -132,6 +141,7 @@ export function Navbar() {
                               className="h-full w-full object-cover"
                               fill
                               sizes="64px"
+                              loading="lazy"
                             />
                           </div>
                           <div className="min-w-0 flex-1">
@@ -215,7 +225,11 @@ export function Navbar() {
                   <a href={`tel:${CONTACT.phonePrimary}`} className={btnOutline}>
                     Call {CONTACT.phoneDisplay}
                   </a>
-                  <InstallButton variant="outline" className="w-full" label="Install app" />
+                    <ErrorBoundary fallback={<InstallButtonSkeleton />}>
+                      <Suspense fallback={<InstallButtonSkeleton />}>
+                        <InstallButton variant="outline" className="w-full" label="Install app" />
+                      </Suspense>
+                    </ErrorBoundary>
                 </div>
               </SheetContent>
             </Sheet>
