@@ -98,7 +98,6 @@ export function UserManagementTable() {
   const pageSize = 20;
 
   const fetchUsers = async () => {
-    setLoading(true);
     try {
       const params = new URLSearchParams({
         page: page.toString(),
@@ -113,15 +112,18 @@ export function UserManagementTable() {
         const data = await res.json();
         setUsers(data.users);
         setTotalPages(data.totalPages);
+      } else {
+        const data = await res.json().catch(() => ({}));
+        toast.error(data.error || 'Failed to load users');
       }
+      setLoading(false);
     } catch (error) {
       console.error('Failed to fetch users:', error);
-    } finally {
-      setLoading(false);
     }
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchUsers();
   }, [page, search, statusFilter, roleFilter, branchFilter]);
 

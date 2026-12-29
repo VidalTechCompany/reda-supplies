@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Mail } from "lucide-react";
 import { CONTACT } from "@/lib/pwa/constants";
+import { ROUTES } from "@/lib/routes";
 
 function FacebookIcon() {
   return (
@@ -48,6 +49,7 @@ const columns = [
       heading: "Support",
       links: [
         { name: "Contact us", href: "/contact" },
+        { name: "Customer Experience", href: "/customer-experience" },
         { name: "Care guides", href: "/services" },
         { name: "Delivery & returns", href: "/legal#delivery" },
         { name: "Privacy policy", href: "/legal#privacy" },
@@ -173,13 +175,13 @@ export function Footer() {
             <span className="block sm:inline">Trading as Reda Supplies.</span>
           </p>
           <div className="flex gap-4">
-            <Link href="/legal#privacy" className="touch-target flex min-h-[44px] items-center hover:text-success">
+            <Link href={ROUTES.legalPrivacy} className="touch-target flex min-h-[44px] items-center hover:text-success">
               Privacy
             </Link>
-            <Link href="/legal#terms" className="touch-target flex min-h-[44px] items-center hover:text-success">
+            <Link href={ROUTES.legalTerms} className="touch-target flex min-h-[44px] items-center hover:text-success">
               Terms
             </Link>
-            <Link href="/admin/login" className="touch-target flex min-h-[44px] items-center hover:text-success">
+            <Link href={ROUTES.adminLogin} className="touch-target flex min-h-[44px] items-center hover:text-success">
               Staff login
             </Link>
           </div>

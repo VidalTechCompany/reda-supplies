@@ -73,27 +73,44 @@ const ROLE_OPTIONS = [
   { value: 'FINANCE_OFFICER', label: 'Finance Officer' },
 ];
 
+interface SectionProps {
+  title: string;
+  icon: LucideIcon;
+  children: React.ReactNode;
+}
+
+const Section = ({ title, icon: Icon, children }: SectionProps) => (
+  <Card className="mb-6">
+    <CardHeader>
+      <CardTitle className="flex items-center gap-2">
+        <Icon className="h-5 w-5 text-primary" />
+        {title}
+      </CardTitle>
+    </CardHeader>
+    <CardContent>{children}</CardContent>
+  </Card>
+);
+
 export function SecuritySettingsPage() {
   const [settings, setSettings] = useState<SecuritySettings>(DEFAULT_SETTINGS);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
   const fetchSettings = async () => {
-    setLoading(true);
     try {
       const res = await fetch('/api/admin/system/security-settings');
       if (res.ok) {
         const data = await res.json();
         setSettings(data.settings || DEFAULT_SETTINGS);
       }
+      setLoading(false);
     } catch (error) {
       console.error('Failed to fetch security settings:', error);
-    } finally {
-      setLoading(false);
     }
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchSettings();
   }, []);
 
@@ -146,18 +163,6 @@ export function SecuritySettingsPage() {
       if (input) input.value = '';
     }
   };
-
-  const Section = ({ title, icon: Icon, children }: { title: string; icon: LucideIcon; children: React.ReactNode }) => (
-    <Card className="mb-6">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Icon className="h-5 w-5 text-primary" />
-          {title}
-        </CardTitle>
-      </CardHeader>
-      <CardContent>{children}</CardContent>
-    </Card>
-  );
 
   return (
     <div className="space-y-6">

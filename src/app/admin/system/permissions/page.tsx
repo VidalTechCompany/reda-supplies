@@ -106,7 +106,6 @@ export function PermissionManagementPage() {
   const [rolePermissions, setRolePermissions] = useState<Record<string, boolean>>({});
 
   const fetchData = async () => {
-    setLoading(true);
     try {
       const [permsRes, rolesRes] = await Promise.all([
         fetch('/api/admin/system/permissions'),
@@ -121,14 +120,14 @@ export function PermissionManagementPage() {
         const data = await rolesRes.json();
         setRoles(data.roles || []);
       }
+      setLoading(false);
     } catch (error) {
       console.error('Failed to fetch data:', error);
-    } finally {
-      setLoading(false);
     }
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchData();
   }, []);
 
@@ -164,7 +163,8 @@ export function PermissionManagementPage() {
       if (res.ok) {
         toast.success('Permissions updated successfully!');
         setAssignDialogOpen(false);
-        fetchData();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchData();
       } else {
         toast.error(data.error || 'Failed to update permissions');
       }

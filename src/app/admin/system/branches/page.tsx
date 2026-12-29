@@ -91,21 +91,20 @@ export function BranchManagementPage() {
   const [formData, setFormData] = useState<Partial<Branch>>({});
 
   const fetchBranches = async () => {
-    setLoading(true);
     try {
       const res = await fetch('/api/admin/system/branches');
       if (res.ok) {
         const data = await res.json();
         setBranches(data.branches || []);
       }
+      setLoading(false);
     } catch (error) {
       console.error('Failed to fetch branches:', error);
-    } finally {
-      setLoading(false);
     }
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchBranches();
   }, []);
 

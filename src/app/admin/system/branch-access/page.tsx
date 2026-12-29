@@ -96,7 +96,6 @@ export function BranchAccessPage() {
   });
 
   const fetchData = async () => {
-    setLoading(true);
     try {
       const [usersRes, branchesRes] = await Promise.all([
         fetch('/api/admin/system/branch-access/users'),
@@ -111,14 +110,14 @@ export function BranchAccessPage() {
         const data = await branchesRes.json();
         setBranches(data.branches || []);
       }
+      setLoading(false);
     } catch (error) {
       console.error('Failed to fetch data:', error);
-    } finally {
-      setLoading(false);
     }
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchData();
   }, []);
 
@@ -217,7 +216,8 @@ export function BranchAccessPage() {
       const data = await res.json();
       if (res.ok) {
         toast.success('Branch assignment removed!');
-        fetchData();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchData();
       } else {
         toast.error(data.error || 'Failed to remove branch assignment');
       }

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import {
+  AlertTriangle,
   BarChart3,
   Bell,
   Boxes,
@@ -17,6 +18,7 @@ import {
   Images,
   Key,
   LayoutDashboard,
+  Lightbulb,
   ListChecks,
   LogOut,
   Menu,
@@ -30,6 +32,7 @@ import {
   Settings,
   Shield,
   Sprout,
+  Star,
   Tags,
   Trees,
   Truck,
@@ -105,6 +108,18 @@ const NAV: NavSection[] = [
     items: [
       { href: "/admin/quotes", label: "Quote Requests", icon: FileText },
       { href: "/admin/enquiries", label: "Enquiries", icon: MessagesSquare },
+    ],
+  },
+  {
+    section: "CRM",
+    items: [
+      { href: "/admin/crm/customers", label: "Customer Directory", icon: Users },
+      { href: "/admin/crm/interactions", label: "Interactions", icon: MessagesSquare },
+      { href: "/admin/crm/cases", label: "Service Cases", icon: FileText },
+      { href: "/admin/crm/complaints", label: "Complaints", icon: AlertTriangle },
+      { href: "/admin/crm/feedback", label: "Feedback", icon: Star },
+      { href: "/admin/crm/improvements", label: "Improvement Register", icon: Lightbulb },
+      { href: "/admin/crm/surveys", label: "Surveys", icon: ListChecks },
     ],
   },
   {

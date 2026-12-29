@@ -70,6 +70,24 @@ const DIVISION_OPTIONS = [
   { value: 'FARM_INPUTS', label: 'Farm Inputs' },
 ];
 
+interface SectionProps {
+  title: string;
+  icon: LucideIcon;
+  children: React.ReactNode;
+}
+
+const Section = ({ title, icon: Icon, children }: SectionProps) => (
+  <Card className="mb-6">
+    <CardHeader>
+      <CardTitle className="flex items-center gap-2">
+        <Icon className="h-5 w-5 text-primary" />
+        {title}
+      </CardTitle>
+    </CardHeader>
+    <CardContent>{children}</CardContent>
+  </Card>
+);
+
 export function StaffInvitationForm() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -106,7 +124,7 @@ export function StaffInvitationForm() {
   // Fetch branches on mount
   // useEffect(() => { fetchBranches(); }, []);
 
-  const handleChange = (field: string, value: any) => {
+  const handleChange = (field: keyof FormData, value: string | string[]) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
@@ -201,18 +219,6 @@ export function StaffInvitationForm() {
       setLoading(false);
     }
   };
-
-  const Section = ({ title, icon: Icon, children }: { title: string; icon: LucideIcon; children: React.ReactNode }) => (
-    <Card className="mb-6">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Icon className="h-5 w-5 text-primary" />
-          {title}
-        </CardTitle>
-      </CardHeader>
-      <CardContent>{children}</CardContent>
-    </Card>
-  );
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 max-w-4xl mx-auto">
@@ -396,7 +402,7 @@ export function StaffInvitationForm() {
             ))}
           </div>
           <p className="text-sm text-muted-foreground">
-            Assign divisions relevant to this employee's responsibilities.
+            Assign divisions relevant to this employee&apos;s responsibilities.
             A Tree Nursery Manager should only have Tree Nursery division access unless explicitly assigned others.
           </p>
         </div>

@@ -68,7 +68,7 @@ export async function GET(request: Request) {
     }
 
     // Transform data
-    const users = (data || []).map((profile: any) => ({
+    const users = (data || []).map((profile) => ({
       id: profile.id,
       full_name: profile.full_name,
       email: profile.email,
@@ -78,7 +78,8 @@ export async function GET(request: Request) {
       position: profile.position,
       account_status: profile.account_status,
       primary_branch_id: profile.primary_branch_id,
-      primary_branch_name: profile.branches?.branch_name,
+      primary_branch_name: profile.branches?.[0]?.branch_name,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       roles: (profile.user_role_assignments || []).map((ra: any) => ({
         code: ra.system_roles.code,
         name: ra.system_roles.name,

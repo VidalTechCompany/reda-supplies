@@ -69,7 +69,7 @@ export default async function AdminOverviewPage() {
             <Link
               key={card.label}
               href={card.href}
-              className="admin-panel stat-card flex items-start p-4 transition-colors hover:border-primary/40"
+              className="admin-panel stat-card flex items-start p-3 transition-colors hover:border-primary/40"
             >
               <div className="min-w-0">
                 <p className="text-xl font-bold leading-none tracking-tight">{card.value}</p>
@@ -80,7 +80,7 @@ export default async function AdminOverviewPage() {
         })}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-3 lg:grid-cols-2">
         <section className="admin-panel">
           <div className="admin-panel-header">
             <h2 className="admin-panel-title">Recent enquiries</h2>
@@ -92,11 +92,11 @@ export default async function AdminOverviewPage() {
             </Link>
           </div>
           {enquiries.length === 0 ? (
-            <p className="px-4 py-8 text-center text-[13px] text-muted-foreground">No enquiries yet.</p>
+            <p className="px-3 py-6 text-center text-[13px] text-muted-foreground">No enquiries yet.</p>
           ) : (
             <ul className="divide-y divide-border">
               {enquiries.slice(0, 5).map((enquiry) => (
-                <li key={enquiry.id} className="flex items-start gap-3 px-3.5 py-2.5">
+                <li key={enquiry.id} className="flex items-start gap-2 px-3 py-2">
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[13px] font-medium">{enquiry.full_name}</p>
                     <p className="truncate text-xs text-muted-foreground">
@@ -127,7 +127,7 @@ export default async function AdminOverviewPage() {
             </Link>
           </div>
           {lowStock.length === 0 ? (
-            <p className="px-4 py-8 text-center text-[13px] text-muted-foreground">
+            <p className="px-3 py-6 text-center text-[13px] text-muted-foreground">
               Stock levels look healthy.
             </p>
           ) : (

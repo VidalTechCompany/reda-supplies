@@ -26,6 +26,7 @@ export async function GET() {
       role_id: role.id,
       role_code: role.code,
       role_name: role.name,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       permissions: (role.role_permissions || []).map((rp: any) => rp.permissions.code),
     }));
 

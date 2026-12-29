@@ -1,0 +1,99 @@
+import Link from "next/link";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
+
+export const metadata = { title: "Complaints" };
+
+type SearchParams = Promise<{ q?: string; status?: string; priority?: string }>;
+
+const STATUSES = ["NEW", "TRIAGED", "ASSIGNED", "IN_PROGRESS", "AWAITING_CUSTOMER", "ESCALATED", "RESOLVED", "CLOSED"];
+const PRIORITIES = ["LOW", "MEDIUM", "HIGH", "URGENT"];
+
+export default async function ComplaintsPage({ searchParams }: { searchParams: SearchParams }) {
+  const params = await searchParams;
+  const q = params.q?.trim();
+  const status = params.status || undefined;
+  const priority = params.priority || undefined;
+
+  const supabase = await createServerSupabaseClient();
+  let query = supabase
+    .from("crm_cases")
+    .select("*")
+    .eq("case_type", "COMPLAINT")
+    .order("created_at", { ascending: false });
+  if (q) query = query.ilike("reference", `%${q}%`);
+  if (status) query = query.eq("status", status);
+  if (priority) query = query.eq("priority", priority);
+  const [{ data: cases }, { data: profiles }] = await Promise.all([query, supabase.from("profiles").select("id, full_name")]);
+
+  const nameById = new Map<string, string>(
+    (profiles || []).map((profile) => [profile.id, profile.full_name || "—"])
+  );
+  const rows = cases || [];
+  const hasFilter = Boolean(q || status || priority);
+
+  return (
+    <div className="space-y-4 p-4 md:p-6">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight">Complaints</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Cases logged with the complaint case type.
+        </p>
+      </div>
+      <form action="/admin/crm/complaints" method="get" className="flex flex-wrap items-end gap-2">
+        <input
+          name="q"
+          defaultValue={q || ""}
+          placeholder="Search reference"
+          className="rounded-md border border-border bg-card px-3 py-2 text-sm"
+        />
+        <select name="status" defaultValue={status || ""} className="rounded-md border border-border bg-card px-3 py-2 text-sm">
+          <option value="">All statuses</option>
+          {STATUSES.map((value) => (
+            <option key={value} value={value}>{value}</option>
+          ))}
+        </select>
+        <select name="priority" defaultValue={priority || ""} className="rounded-md border border-border bg-card px-3 py-2 text-sm">
+          <option value="">All priorities</option>
+          {PRIORITIES.map((value) => (
+            <option key={value} value={value}>{value}</option>
+          ))}
+        </select>
+        <button type="submit" className="rounded-md border border-border bg-card px-3 py-2 text-sm">
+          Filter
+        </button>
+        {hasFilter ? (
+          <Link href="/admin/crm/complaints" className="rounded-md border border-border bg-card px-3 py-2 text-sm">
+            Clear
+          </Link>
+        ) : null}
+      </form>
+      {rows.length === 0 ? (
+        <p className="text-sm text-muted-foreground">No complaints.</p>
+      ) : (
+        <ul className="space-y-2">
+          {rows.map((item) => (
+            <li key={item.id} className="rounded-md border border-border bg-card p-3 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-medium">{item.reference}</p>
+                <span className="text-xs text-muted-foreground">
+                  {item.status} · Priority: {item.priority}
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {nameById.get(item.customer_id) || "—"} · Created {new Date(item.created_at).toLocaleDateString()}
+              </p>
+              {item.customer_id ? (
+                <Link
+                  href={`/admin/crm/customer-360?customerId=${item.customer_id}`}
+                  className="mt-2 inline-block text-xs font-medium text-primary underline underline-offset-2"
+                >
+                  View 360
+                </Link>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

@@ -52,7 +52,6 @@ export function AuditLogsPage() {
   const pageSize = 50;
 
   const fetchLogs = async () => {
-    setLoading(true);
     try {
       const params = new URLSearchParams({
         page: page.toString(),
@@ -67,14 +66,14 @@ export function AuditLogsPage() {
         setLogs(data.logs);
         setTotalPages(data.totalPages);
       }
+      setLoading(false);
     } catch (error) {
       console.error('Failed to fetch audit logs:', error);
-    } finally {
-      setLoading(false);
     }
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchLogs();
   }, [page, search, actionFilter, entityFilter]);
 

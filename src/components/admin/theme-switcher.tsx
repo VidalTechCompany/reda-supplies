@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Check, Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
@@ -21,8 +22,14 @@ type ThemeValue = (typeof OPTIONS)[number]["value"];
 
 export function ThemeSwitcher() {
   const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
-  const active: ThemeValue = (theme as ThemeValue) ?? "system";
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+  }, []);
+
+  const active: ThemeValue = mounted ? ((theme as ThemeValue) ?? "system") : "system";
   const ActiveIcon = OPTIONS.find((option) => option.value === active)?.icon ?? Monitor;
 
   return (
@@ -32,7 +39,7 @@ export function ThemeSwitcher() {
           variant="ghost"
           size="icon"
           className="h-9 w-9 rounded"
-          aria-label={`Theme: ${active}. Change theme`}
+          aria-label="Toggle theme"
         >
           <ActiveIcon className="h-4 w-4" aria-hidden />
         </Button>

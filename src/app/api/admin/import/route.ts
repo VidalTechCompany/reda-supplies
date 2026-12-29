@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { getAdminUser } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { detectFileType, parseWorkbook, autoMap } from "@/lib/master/import/parse";
@@ -52,6 +53,8 @@ export async function POST(request: Request) {
         actor: user.email,
         details: { mode, counts },
       });
+
+      await revalidateTag("master", { expire: 0 });
 
       return NextResponse.json({ ok: true, counts });
     }

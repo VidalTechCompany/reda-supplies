@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronUp } from "lucide-react";
 
 export function BackToTop() {
@@ -33,3 +33,5 @@ export function BackToTop() {
     </button>
   );
 }
+
+export default BackToTop;

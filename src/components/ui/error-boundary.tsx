@@ -38,7 +38,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           <div className="h-12 w-12 rounded-full border-4 border-destructive/20 border-t-destructive animate-spin" />
           <p className="text-destructive font-medium">Something went wrong</p>
           <p className="text-sm text-muted-foreground max-w-xs">
-            We're sorry, but this component failed to load. Please try refreshing the page.
+            We&apos;re sorry, but this component failed to load. Please try refreshing the page.
           </p>
         </div>
       );

@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/toast";
 import { Navbar } from "@/components/nav";
 import { PublicFooter } from "@/components/layout/public-footer";
+import { BackToTop } from "@/components/back-to-top";
 import { PwaProvider } from "@/components/pwa/pwa-provider";
 import { PwaOverlays } from "@/components/pwa/pwa-overlays";
 import { APP_DESCRIPTION, APP_NAME } from "@/lib/pwa/constants";
@@ -150,6 +151,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 {children}
               </main>
               <PublicFooter />
+              <BackToTop />
               </CartProvider>
               <PwaOverlays />
             </PwaProvider>

@@ -13,7 +13,7 @@ const ImportWizard = dynamic(
 
 function ImportSkeleton() {
   return (
-    <div className="space-y-4 animate-pulse">
+    <div className="space-y-3 animate-pulse">
       <div className="h-8 w-3/4 bg-muted rounded"></div>
       <div className="h-4 w-full bg-muted rounded"></div>
       <div className="grid gap-2">

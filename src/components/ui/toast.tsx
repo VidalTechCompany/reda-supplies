@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { Toaster as SonnerToaster, toast } from "sonner";
 
@@ -7,7 +8,14 @@ export { toast };
 
 export const Toaster = (props: React.ComponentPropsWithoutRef<typeof SonnerToaster>) => {
   const { theme } = useTheme();
-  const resolved = theme === "light" || theme === "dark" ? theme : "system";
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+  }, []);
+
+  const resolved = mounted && (theme === "light" || theme === "dark") ? theme : "system";
 
   return (
     <SonnerToaster

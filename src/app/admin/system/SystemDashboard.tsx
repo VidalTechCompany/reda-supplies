@@ -206,7 +206,7 @@ function MetricCard({ metric }: { metric: MetricItem }) {
   return (
     <div
       className={cn(
-        'rounded-md p-4',
+        'rounded-md p-3',
         isInactive ? 'bg-muted/50 text-muted-foreground' : 'bg-muted/40',
       )}
     >
@@ -218,7 +218,7 @@ function MetricCard({ metric }: { metric: MetricItem }) {
       >
         {metric.value}
       </p>
-      <p className="mt-1 text-xs font-medium text-foreground">{metric.label}</p>
+      <p className="mt-0.5 text-xs font-medium text-foreground">{metric.label}</p>
       <p className="mt-0.5 text-xs text-muted-foreground">{metric.description}</p>
     </div>
   );
@@ -229,17 +229,17 @@ function ActionCard({ item }: { item: CardItem }) {
   return (
     <Link
       href={item.href}
-      className="group block rounded-md border border-border bg-card p-4 transition-all duration-200 hover:-translate-y-2 hover:border-emerald-700/40"
+      className="group block rounded-md border border-border bg-card p-3 transition-all duration-200 hover:-translate-y-2 hover:border-reda-growth/40"
     >
-      <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-700">
+      <div className="flex items-start gap-2">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-reda-accent/10 text-reda-growth">
           <Icon className="h-5 w-5" aria-hidden="true" />
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-sm font-semibold tracking-tight">{item.title}</h3>
-          <p className="mt-1 text-xs text-muted-foreground">{item.description}</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">{item.description}</p>
           {item.meta && (
-            <p className="mt-1 text-xs text-muted-foreground/80">{item.meta}</p>
+            <p className="mt-0.5 text-xs text-muted-foreground/80">{item.meta}</p>
           )}
         </div>
         <ArrowRight
@@ -253,12 +253,12 @@ function ActionCard({ item }: { item: CardItem }) {
 
 function RecentActivity() {
   return (
-    <div className="rounded-md border border-border bg-card p-4">
+    <div className="rounded-md border border-border bg-card p-3">
       <div className="flex items-center gap-2">
-        <Activity className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+        <Activity className="h-4 w-4 text-reda-growth" aria-hidden="true" />
         <h3 className="text-sm font-semibold tracking-tight">Recent Activity</h3>
       </div>
-      <ul className="mt-3 space-y-2">
+      <ul className="mt-2 space-y-1">
         {ACTIVITIES.map((activity) => (
           <li key={activity.id} className="text-xs text-muted-foreground">
             {activity.text}
@@ -271,9 +271,9 @@ function RecentActivity() {
 
 export function SystemDashboard() {
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Header */}
-      <div className="space-y-4">
+      <div className="space-y-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Settings &amp; Administration
@@ -282,7 +282,7 @@ export function SystemDashboard() {
             User &amp; Access Management
           </h1>
         </div>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative w-full max-w-sm">
             <Search
               className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
@@ -310,8 +310,8 @@ export function SystemDashboard() {
             </Button>
           </div>
         </div>
-        <div className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium">
-          <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+        <div className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-2.5 py-1 text-xs font-medium">
+          <span className="h-2 w-2 rounded-full bg-reda-accent" aria-hidden="true" />
           System Active &middot; All 47 Counties
         </div>
       </div>
@@ -321,7 +321,7 @@ export function SystemDashboard() {
         variants={staggerContainer}
         initial="hidden"
         animate="show"
-        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3"
       >
         {METRICS.map((metric) => (
           <motion.div key={metric.id} variants={fadeItem}>
@@ -331,14 +331,14 @@ export function SystemDashboard() {
       </motion.div>
 
       {/* Three-column hub */}
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {COLUMNS.map((column) => (
           <motion.div
             key={column.title}
             variants={staggerContainer}
             initial="hidden"
             animate="show"
-            className="space-y-3"
+            className="space-y-2"
           >
             <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
               {column.title}

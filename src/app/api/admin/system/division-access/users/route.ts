@@ -41,10 +41,12 @@ export async function GET() {
       employee_number: user.employee_number,
       department: user.department,
       position: user.position,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       roles: (user.user_role_assignments || []).map((ra: any) => ({
         code: ra.system_roles.code,
         name: ra.system_roles.name,
       })),
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       division_access: (user.user_division_access || []).map((da: any) => ({
         division_id: da.division_id,
         division_name: da.divisions.name,

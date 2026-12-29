@@ -50,10 +50,12 @@ export async function GET() {
       primary_branch_id: user.primary_branch_id,
       primary_branch_name: user.branches?.[0]?.branch_name,
       primary_branch_code: user.branches?.[0]?.branch_code,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       roles: (user.user_role_assignments || []).map((ra: any) => ({
         code: ra.system_roles.code,
         name: ra.system_roles.name,
       })),
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       branch_access: (user.user_branch_access || []).map((ba: any) => ({
         branch_id: ba.branch_id,
         branch_name: ba.branches?.[0]?.branch_name,

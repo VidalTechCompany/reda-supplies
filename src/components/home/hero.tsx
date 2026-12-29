@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ROUTES } from "@/lib/routes";
 
 interface Variety {
   name: string;
@@ -18,35 +19,35 @@ interface Variety {
 const VARIETIES: Variety[] = [
   {
     name: "Hass Avocado",
-    image: "/hero-hass-avocado.jpg",
+    image: "/hero-hass-avocado.svg",
     category: "Grafted fruit trees",
     shortDesc: "Early bearing, high export yield",
     slug: "/products?category=avocado",
   },
   {
     name: "Apple Mango",
-    image: "/hero-apple-mango.jpg",
+    image: "/hero-apple-mango.svg",
     category: "Grafted fruit trees",
     shortDesc: "Sweet, fiberless, market favorite",
     slug: "/products?category=mango",
   },
   {
     name: "Macadamia 842",
-    image: "/hero-macadamia.jpg",
+    image: "/hero-macadamia.svg",
     category: "Nut trees",
     shortDesc: "Thin shell, premium kernel recovery",
     slug: "/products?category=macadamia",
   },
   {
     name: "Eucalyptus Grandis",
-    image: "/hero-eucalyptus.jpg",
+    image: "/hero-eucalyptus.svg",
     category: "Timber & reforestation",
     shortDesc: "Fast growth, straight uniform bole",
     slug: "/products?category=timber",
   },
   {
     name: "Tissue Culture Banana",
-    image: "/hero-banana.jpg",
+    image: "/hero-banana.svg",
     category: "Banana & plantain",
     shortDesc: "Disease-free, uniform bunches",
     slug: "/products?category=banana",
@@ -133,7 +134,7 @@ export function Hero() {
 
   return (
     <section
-      className="relative isolate flex min-h-[calc(100svh-4rem)] w-full overflow-hidden bg-reda-primary pt-24 lg:pt-28 pb-14 lg:pb-16"
+      className="relative isolate flex min-h-[calc(100svh-4rem)] w-full overflow-hidden bg-reda-primary pt-20 lg:pt-24 pb-10 lg:pb-12"
     >
       {/* Background Image + High-Contrast Directional Scrim */}
       <div className="absolute inset-0 -z-10">
@@ -153,7 +154,7 @@ export function Hero() {
       </div>
 
       {/* Main Content Container */}
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
         {/* Left Column: Badge, Headlines, CTAs, Trust Row */}
         <div className="lg:col-span-7">
           {/* Badge */}
@@ -162,7 +163,7 @@ export function Hero() {
           </div>
 
           {/* Headline Block */}
-          <div className="mt-5 min-h-[175px] overflow-hidden sm:min-h-[200px] lg:min-h-[225px]">
+          <div className="mt-4 min-h-[175px] overflow-hidden sm:min-h-[200px] lg:min-h-[225px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeSlide}
@@ -186,7 +187,7 @@ export function Hero() {
 
           {/* Slide Indicator Dots */}
           <div
-            className="mt-4 flex items-center gap-1.5"
+            className="mt-3 flex items-center gap-1.5"
             role="tablist"
             aria-label="Headline slides"
           >
@@ -206,13 +207,13 @@ export function Hero() {
           </div>
 
           {/* CTAs */}
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center">
             <Button
               asChild
               size="lg"
               className="h-12 rounded-xl bg-reda-accent px-7 font-semibold text-reda-primary shadow-lg shadow-reda-primary/30 transition-all hover:bg-reda-accent/90 hover:translate-y-[-1px]"
             >
-              <Link href="/products">Order seedlings</Link>
+              <Link href={ROUTES.products}>Order seedlings</Link>
             </Button>
             <Button
               asChild
@@ -220,12 +221,12 @@ export function Hero() {
               variant="outline"
               className="h-12 rounded-xl border-reda-soft/25 bg-reda-soft/10 px-7 font-semibold text-reda-primary backdrop-blur-sm transition-all hover:bg-reda-soft/20 hover:text-reda-primary"
             >
-              <Link href="/contact">Get a farm quote</Link>
+              <Link href={ROUTES.contact}>Get a farm quote</Link>
             </Button>
           </div>
 
           {/* Trust Row */}
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/15 pt-6 text-sm text-reda-soft/85">
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/15 pt-4 text-sm text-reda-soft/85">
             {TRUST_ITEMS.map((label) => (
               <span key={label}>{label}</span>
             ))}
@@ -234,8 +235,8 @@ export function Hero() {
 
         {/* Right Column: Synced Variety Showcase Card */}
         <div className="lg:col-span-5">
-          <div className="rounded-3xl border border-white/15 bg-reda-primary/60 p-4 shadow-2xl backdrop-blur-md sm:p-5">
-            <div className="mb-3 flex items-center justify-between">
+          <div className="rounded-3xl border border-white/15 bg-reda-primary/60 p-3 shadow-2xl backdrop-blur-md sm:p-4">
+            <div className="mb-2 flex items-center justify-between">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-reda-soft/80">
                 This season&apos;s varieties
               </p>
@@ -271,7 +272,7 @@ export function Hero() {
                     />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-reda-primary/90 via-reda-primary/20 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-4">
+                  <div className="absolute inset-x-0 bottom-0 p-3">
                     <p className="text-[11px] font-medium uppercase tracking-wider text-reda-accent">
                       {activeVariety.category}
                     </p>

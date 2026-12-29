@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Check, Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
@@ -21,9 +22,15 @@ type ThemeValue = (typeof OPTIONS)[number]["value"];
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
-  const active: ThemeValue = (theme as ThemeValue) ?? "system";
-  const ActiveIcon = OPTIONS.find((option) => option.value === active)?.icon ?? Monitor;
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+  }, []);
+
+  const active: ThemeValue = mounted ? ((theme as ThemeValue) ?? "system") : "system";
+  const ActiveIcon = active === "light" ? Sun : active === "dark" ? Moon : Monitor;
 
   return (
     <DropdownMenu>
@@ -31,7 +38,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         <Button
           variant="ghost"
           size="icon"
-          aria-label={`Theme: ${active}. Change theme`}
+          aria-label="Toggle theme"
           className={cn(
             "touch-target h-10 w-10 rounded-full text-success hover:bg-accent",
             className,

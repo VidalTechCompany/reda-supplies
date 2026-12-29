@@ -4,17 +4,9 @@ import { useState, useEffect } from 'react';
 import { toast, Toaster } from 'sonner';
 import {
   Search,
-  Filter,
   Plus,
-  ClipboardList,
-  CheckCircle,
-  XCircle,
   Loader2,
-  AlertCircle,
-  Eye,
-  type LucideIcon,
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -25,7 +17,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -42,7 +34,6 @@ import {
   DialogTitle,
   DialogFooter,
 } from '@/components/ui/dialog';
-import { Textarea } from '@/components/ui/textarea';
 
 interface AccessReviewBatch {
   id: string;
@@ -58,12 +49,14 @@ interface AccessReviewBatch {
   created_at: string;
 }
 
-const STATUS_BADGES: Record<string, { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' }> = {
+const STATUS_BADGES: Record<string, { label: string; variant: 'default' | 'secondary' | 'outline' }> = {
   draft: { label: 'Draft', variant: 'secondary' },
   active: { label: 'Active', variant: 'default' },
   completed: { label: 'Completed', variant: 'default' },
   cancelled: { label: 'Cancelled', variant: 'outline' },
 };
+
+const STATUS_OPTIONS = Object.keys(STATUS_BADGES);
 
 export function AccessReviewsPage() {
   const [batches, setBatches] = useState<AccessReviewBatch[]>([]);
@@ -71,13 +64,12 @@ export function AccessReviewsPage() {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<{ name: string; description: string }>({
     name: '',
     description: '',
   });
 
-  const fetchBatches = async () => {
-    setLoading(true);
+  const fetchData = async () => {
     try {
       const res = await fetch('/api/admin/system/access-reviews');
       if (res.ok) {
@@ -92,11 +84,24 @@ export function AccessReviewsPage() {
   };
 
   useEffect(() => {
-    fetchBatches();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchData();
   }, []);
+
+  const filteredBatches = batches.filter(batch => {
+    const matchesSearch = batch.name.toLowerCase().includes(search.toLowerCase()) ||
+      (batch.description || '').toLowerCase().includes(search.toLowerCase());
+    const matchesStatus = !statusFilter || batch.status === statusFilter;
+    return matchesSearch && matchesStatus;
+  });
 
   const handleCreateSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.name.trim()) {
+      toast.error('Name is required');
+      return;
+    }
+
     try {
       const res = await fetch('/api/admin/system/access-reviews', {
         method: 'POST',
@@ -108,7 +113,7 @@ export function AccessReviewsPage() {
         toast.success('Access review created successfully!');
         setCreateDialogOpen(false);
         setFormData({ name: '', description: '' });
-        fetchBatches();
+        fetchData();
       } else {
         toast.error(data.error || 'Failed to create access review');
       }
@@ -117,80 +122,48 @@ export function AccessReviewsPage() {
     }
   };
 
-  const filteredBatches = batches.filter(batch => {
-    const matchesSearch = batch.name.toLowerCase().includes(search.toLowerCase()) ||
-      batch.description?.toLowerCase().includes(search.toLowerCase()) ||
-      batch.reviewer_name.toLowerCase().includes(search.toLowerCase());
-    const matchesStatus = !statusFilter || batch.status === statusFilter;
-    return matchesSearch && matchesStatus;
-  });
-
-  const getStatusBadge = (status: string) => {
-    const config = STATUS_BADGES[status] || { label: status, variant: 'outline' as const };
-    return <Badge variant={config.variant}>{config.label}</Badge>;
-  };
-
-  const formatDate = (dateStr: string | null) => {
-    if (!dateStr) return '—';
-    return new Date(dateStr).toLocaleDateString('en-KE', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  };
-
-  const getProgress = (batch: AccessReviewBatch) => {
-    if (batch.item_count === 0) return 0;
-    return Math.round((batch.completed_count / batch.item_count) * 100);
-  };
-
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Access Reviews</h1>
           <p className="text-muted-foreground">
-            Conduct periodic access reviews for compliance and security
+            Review access assignments for batches of users
           </p>
         </div>
         <Button onClick={() => setCreateDialogOpen(true)}>
           <Plus className="h-4 w-4 mr-2" />
-          Create Review
+          Create Access Review
         </Button>
       </div>
 
-      {/* Filters */}
       <Card>
         <CardContent className="pt-4">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <div className="relative flex-1 max-w-sm">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search reviews..."
+                placeholder="Search access reviews..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="pl-10"
               />
             </div>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-full sm:w-40">
+              <SelectTrigger className="w-full sm:w-48">
                 <SelectValue placeholder="Status" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Status</SelectItem>
-                <SelectItem value="draft">Draft</SelectItem>
-                <SelectItem value="active">Active</SelectItem>
-                <SelectItem value="completed">Completed</SelectItem>
-                <SelectItem value="cancelled">Cancelled</SelectItem>
+                <SelectItem value="">All Statuses</SelectItem>
+                {STATUS_OPTIONS.map((status) => (
+                  <SelectItem key={status} value={status}>{STATUS_BADGES[status].label}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
         </CardContent>
       </Card>
 
-      {/* Table */}
       <Card>
         <CardContent className="p-0">
           {loading ? (
@@ -202,60 +175,40 @@ export function AccessReviewsPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Reviewer</TableHead>
+                    <TableHead className="w-64">Name</TableHead>
                     <TableHead>Status</TableHead>
-                    <TableHead className="w-32">Progress</TableHead>
-                    <TableHead className="w-32">Items</TableHead>
-                    <TableHead className="w-40">Started</TableHead>
-                    <TableHead className="w-40">Completed</TableHead>
-                    <TableHead className="w-32">Actions</TableHead>
+                    <TableHead>Reviewer</TableHead>
+                    <TableHead>Progress</TableHead>
+                    <TableHead>Started</TableHead>
+                    <TableHead>Completed</TableHead>
+                    <TableHead>Created</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {filteredBatches.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={8} className="text-center py-8 text-muted-foreground">
-                        No access reviews found
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    filteredBatches.map((batch) => (
+                  {filteredBatches.map((batch) => {
+                    const statusBadge = STATUS_BADGES[batch.status];
+                    return (
                       <TableRow key={batch.id}>
                         <TableCell className="font-medium">{batch.name}</TableCell>
+                        <TableCell>
+                          <Badge variant={statusBadge.variant}>{statusBadge.label}</Badge>
+                        </TableCell>
                         <TableCell>{batch.reviewer_name}</TableCell>
-                        <TableCell>{getStatusBadge(batch.status)}</TableCell>
                         <TableCell>
-                          <div className="flex items-center gap-2">
-                            <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
-                              <div
-                                className="h-full bg-primary rounded-full transition-all"
-                                style={{ width: `${getProgress(batch)}%` }}
-                              />
-                            </div>
-                            <span className="text-sm font-mono w-12 text-right">
-                              {getProgress(batch)}%
-                            </span>
-                          </div>
+                          {batch.completed_count}/{batch.item_count}
                         </TableCell>
-                        <TableCell className="text-center font-mono">
-                          {batch.completed_count} / {batch.item_count}
-                        </TableCell>
-                        <TableCell className="text-sm text-muted-foreground">{formatDate(batch.started_at)}</TableCell>
-                        <TableCell className="text-sm text-muted-foreground">{formatDate(batch.completed_at)}</TableCell>
-                        <TableCell>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            asChild
-                          >
-                            <a href={`/admin/system/access-reviews/${batch.id}`}>
-                              <Eye className="h-3.5 w-3.5" />
-                            </a>
-                          </Button>
-                        </TableCell>
+                        <TableCell>{batch.started_at ? new Date(batch.started_at).toLocaleDateString() : '—'}</TableCell>
+                        <TableCell>{batch.completed_at ? new Date(batch.completed_at).toLocaleDateString() : '—'}</TableCell>
+                        <TableCell>{new Date(batch.created_at).toLocaleDateString()}</TableCell>
                       </TableRow>
-                    ))
+                    );
+                  })}
+                  {filteredBatches.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
+                        No access reviews found.
+                      </TableCell>
+                    </TableRow>
                   )}
                 </TableBody>
               </Table>
@@ -264,37 +217,35 @@ export function AccessReviewsPage() {
         </CardContent>
       </Card>
 
-      {/* Create Dialog */}
       <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
-        <DialogContent className="max-w-lg">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>Create Access Review</DialogTitle>
           </DialogHeader>
-          <form onSubmit={handleCreateSubmit} className="space-y-4 p-4">
+          <form onSubmit={handleCreateSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="name">Review Name *</Label>
+              <Label htmlFor="batch_name">Name *</Label>
               <Input
-                id="name"
+                id="batch_name"
                 value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="Q1 2024 Access Review"
+                onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                placeholder="e.g. Q4 access review"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="description">Description</Label>
-              <Textarea
-                id="description"
+              <Label htmlFor="batch_description">Description</Label>
+              <Input
+                id="batch_description"
                 value={formData.description}
-                onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                placeholder="Description of the review scope and purpose"
-                rows={3}
+                onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
+                placeholder="Optional description"
               />
             </div>
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setCreateDialogOpen(false)}>
                 Cancel
               </Button>
-              <Button type="submit">Create Review</Button>
+              <Button type="submit">Create</Button>
             </DialogFooter>
           </form>
         </DialogContent>

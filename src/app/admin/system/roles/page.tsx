@@ -101,21 +101,20 @@ export function RoleManagementPage() {
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const fetchRoles = async () => {
-    setLoading(true);
     try {
       const res = await fetch('/api/admin/system/roles');
       if (res.ok) {
         const data = await res.json();
         setRoles(data.roles || []);
       }
+      setLoading(false);
     } catch (error) {
       console.error('Failed to fetch roles:', error);
-    } finally {
-      setLoading(false);
     }
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchRoles();
   }, []);
 

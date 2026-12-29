@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useActionState, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,11 +10,6 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { signIn } from "./actions";
 import { cn } from "@/lib/utils";
-
-const BackToTop = dynamic(() => import("./back-to-top").then((mod) => mod.BackToTop), {
-  loading: () => null,
-  ssr: false,
-});
 
 function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -71,10 +65,10 @@ export default function AdminLoginPage() {
 
   return (
     <>
-      <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
+      <div className="flex min-h-screen items-center justify-center bg-background px-4 py-6">
         <div className="w-full max-w-sm">
           {/* Logo - centered, prominent */}
-          <div className="flex justify-center mb-10">
+          <div className="flex justify-center mb-8">
             <Link href="/" className="flex items-center gap-2" aria-label="Reda Supplies home">
               <Image
                 src="/reda logo.png"
@@ -89,9 +83,9 @@ export default function AdminLoginPage() {
 
           {/* Main card - clean, no unnecessary effects */}
           <div className="rounded-xl border border-border bg-card shadow-sm">
-            <div className="p-6 sm:p-8">
+            <div className="p-4 sm:p-6">
               {/* Header */}
-              <div className="text-center mb-8">
+              <div className="text-center mb-6">
                 <h1 className="brand-serif text-2xl font-bold tracking-tight text-foreground">
                   Sign in to Reda Admin
                 </h1>
@@ -106,7 +100,7 @@ export default function AdminLoginPage() {
                   id={errorId}
                   role="alert"
                   aria-live="assertive"
-                  className="mb-6 rounded-lg bg-destructive/10 border border-destructive/20 p-4"
+                  className="mb-4 rounded-lg bg-destructive/10 border border-destructive/20 p-3"
                 >
                   <p className="text-sm font-medium text-destructive">Unable to sign in</p>
                   <p className="mt-1 text-sm text-destructive/90">{state.error}</p>
@@ -267,7 +261,6 @@ export default function AdminLoginPage() {
           </div>
         </div>
       </div>
-      <BackToTop />
     </>
   );
 }

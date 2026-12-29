@@ -169,7 +169,7 @@ export function ImportWizard({ lookups }: { lookups: MasterLookups }) {
             </div>
           </div>
 
-          <div className="flex flex-col items-center justify-center gap-2 rounded-md border border-dashed border-input bg-muted/40 px-4 py-8 text-center">
+          <div className="flex flex-col items-center justify-center gap-2 rounded-md border border-dashed border-input bg-muted/40 px-4 py-6 text-center">
             <p className="text-sm font-medium">Upload .xlsx, .xls or .csv</p>
             <p className="text-xs text-muted-foreground">Maximum 10MB. Export-only columns (Unnamed: 0, VIEW) are ignored.</p>
             <input
@@ -296,7 +296,7 @@ export function ImportWizard({ lookups }: { lookups: MasterLookups }) {
           </div>
 
           {counts && (
-            <div className="admin-panel border-primary/30 bg-primary/5 p-4">
+            <div className="admin-panel border-primary/30 bg-primary/5 p-3">
               <p className="text-sm font-semibold text-primary">Import complete</p>
               <p className="mt-1 text-[13px]">
                 Inserted {counts.inserted} · Updated {counts.updated} · Skipped {counts.skipped} · Failed {counts.failed}
@@ -312,7 +312,7 @@ export function ImportWizard({ lookups }: { lookups: MasterLookups }) {
 function Stat({ label, value, tone }: { label: string; value: number; tone?: "primary" | "destructive" | "warning" }) {
   const toneClass = tone === "primary" ? "text-primary" : tone === "destructive" ? "text-destructive" : tone === "warning" ? "text-warning" : "";
   return (
-    <div className="admin-panel stat-card p-4">
+    <div className="admin-panel stat-card p-3">
       <p className={`text-xl font-bold leading-none tracking-tight ${toneClass}`}>{value}</p>
       <p className="mt-1.5 text-xs text-muted-foreground">{label}</p>
     </div>

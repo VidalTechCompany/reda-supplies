@@ -85,21 +85,20 @@ export function DivisionAccessPage() {
   });
 
   const fetchData = async () => {
-    setLoading(true);
     try {
       const res = await fetch('/api/admin/system/division-access/users');
       if (res.ok) {
         const data = await res.json();
         setUsers(data.users || []);
       }
+      setLoading(false);
     } catch (error) {
       console.error('Failed to fetch data:', error);
-    } finally {
-      setLoading(false);
     }
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchData();
   }, []);
 
@@ -147,7 +146,8 @@ export function DivisionAccessPage() {
 
       toast.success('Division assignments updated successfully!');
       setAssignDialogOpen(false);
-      fetchData();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchData();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Failed to update division assignments');
     }

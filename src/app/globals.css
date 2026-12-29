@@ -824,3 +824,50 @@ body {
   background: color-mix(in srgb, var(--destructive) 12%, transparent);
   color: var(--destructive);
 }
+
+/* ============================================================
+   DASHBOARD STATES — loading, empty, error, threshold breach
+   These tokens extend the shared semantic palette so dashboard
+   components never hard-code hex values.
+   ============================================================ */
+:root {
+  --dashboard-loading-bg: var(--muted);
+  --dashboard-loading-text: var(--muted-foreground);
+  --dashboard-empty-bg: var(--muted);
+  --dashboard-empty-text: var(--muted-foreground);
+  --dashboard-error-bg: color-mix(in srgb, var(--destructive) 8%, var(--card));
+  --dashboard-error-text: var(--destructive);
+  --dashboard-threshold-bg: color-mix(in srgb, var(--warning) 8%, var(--card));
+  --dashboard-threshold-text: var(--warning);
+}
+
+.dark {
+  --dashboard-loading-bg: var(--muted);
+  --dashboard-loading-text: var(--muted-foreground);
+  --dashboard-empty-bg: var(--muted);
+  --dashboard-empty-text: var(--muted-foreground);
+  --dashboard-error-bg: color-mix(in srgb, var(--destructive) 12%, var(--card));
+  --dashboard-error-text: var(--destructive);
+  --dashboard-threshold-bg: color-mix(in srgb, var(--warning) 12%, var(--card));
+  --dashboard-threshold-text: var(--warning);
+}
+
+.dashboard-state-loading {
+  background: var(--dashboard-loading-bg);
+  color: var(--dashboard-loading-text);
+}
+
+.dashboard-state-empty {
+  background: var(--dashboard-empty-bg);
+  color: var(--dashboard-empty-text);
+}
+
+.dashboard-state-error {
+  background: var(--dashboard-error-bg);
+  color: var(--dashboard-error-text);
+}
+
+.dashboard-state-threshold {
+  background: var(--dashboard-threshold-bg);
+  color: var(--dashboard-threshold-text);
+}

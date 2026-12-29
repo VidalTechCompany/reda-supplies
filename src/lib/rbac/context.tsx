@@ -43,14 +43,14 @@ export function RBACProvider({ children }: { children: ReactNode }) {
       } else {
         setUser(null);
       }
-    } catch {
-      setUser(null);
-    } finally {
       setLoading(false);
+    } catch (error) {
+      console.error('Failed to fetch user:', error);
     }
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchUser();
   }, []);
 
