@@ -1,14 +1,8 @@
 "use server";
 
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import {
-  complaintSchema,
-  feedbackSchema,
-  improvementSchema,
-  supportTicketSchema,
-  flattenErrors,
-  type CustomerExperienceActionState,
-} from "@/lib/customer-experience";
+import { complaintSchema, feedbackSchema, improvementSchema, supportTicketSchema, type CustomerExperienceActionState } from "@/lib/customer-experience";
+import { flattenErrors } from "@/lib/validation";
 
 function validationError(message: string, errors?: Record<string, string[] | undefined>) {
   return { status: "error" as const, message, errors };

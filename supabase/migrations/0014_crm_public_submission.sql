@@ -19,17 +19,20 @@ as $$
   select * from public.support_tickets where tracking_token = p_token;
 $$;
 
+revoke all on function public.get_support_ticket_by_token(text) from public;
+grant execute on function public.get_support_ticket_by_token(text) to anon, authenticated;
+
 -- crm_feedback: public insert (feedback may be anonymous)
 drop policy if exists "anyone can insert crm_feedback" on public.crm_feedback;
 create policy "anyone can insert crm_feedback" on public.crm_feedback
-  for insert with check (true);
+  for insert to anon, authenticated with check (true);
 
 -- crm_cases: public insert limited to complaints
 drop policy if exists "anyone can insert complaint cases" on public.crm_cases;
 create policy "anyone can insert complaint cases" on public.crm_cases
-  for insert with check (new.case_type = 'COMPLAINT');
+  for insert to anon, authenticated with check (case_type = 'COMPLAINT');
 
 -- crm_improvement_actions: public insert
 drop policy if exists "anyone can insert crm_improvement_actions" on public.crm_improvement_actions;
 create policy "anyone can insert crm_improvement_actions" on public.crm_improvement_actions
-  for insert with check (true);
+  for insert to anon, authenticated with check (true);

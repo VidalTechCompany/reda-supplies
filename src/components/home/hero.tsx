@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -131,6 +131,14 @@ export function Hero() {
   const handleImageError = (src: string) => {
     setFailedImages((prev) => ({ ...prev, [src]: true }));
   };
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setManualVariety(null);
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <section
@@ -322,7 +330,7 @@ export function Hero() {
                   >
                     {variety.name}
                   </button>
-                );
+                )
               })}
             </div>
           </div>
