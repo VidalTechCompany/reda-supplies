@@ -25,7 +25,7 @@ export default async function CustomerDirectoryPage() {
         <ul className="space-y-2">
           {rows.map((profile) => (
             <li key={profile.id} className="rounded-md border border-border bg-card p-3 text-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-left sm:text-base">
                 <p className="font-medium">{profile.full_name || "—"}</p>
                 <span className="text-xs text-muted-foreground">{profile.account_status}</span>
               </div>

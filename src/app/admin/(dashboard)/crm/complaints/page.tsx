@@ -39,30 +39,30 @@ export default async function ComplaintsPage({ searchParams }: { searchParams: S
           Cases logged with the complaint case type.
         </p>
       </div>
-      <form action="/admin/crm/complaints" method="get" className="flex flex-wrap items-end gap-2">
+      <form action="/admin/crm/complaints" method="get" className="flex flex-col sm:flex-row sm:items-end gap-2 sm:gap-4 w-full">
         <input
           name="q"
           defaultValue={q || ""}
           placeholder="Search reference"
-          className="rounded-md border border-border bg-card px-3 py-2 text-sm"
+          className="w-full sm:w-auto rounded-md border border-border bg-card px-3 py-2 text-sm"
         />
-        <select name="status" defaultValue={status || ""} className="rounded-md border border-border bg-card px-3 py-2 text-sm">
+        <select name="status" defaultValue={status || ""} className="w-full sm:w-auto rounded-md border border-border bg-card px-3 py-2 text-sm">
           <option value="">All statuses</option>
           {STATUSES.map((value) => (
             <option key={value} value={value}>{value}</option>
           ))}
         </select>
-        <select name="priority" defaultValue={priority || ""} className="rounded-md border border-border bg-card px-3 py-2 text-sm">
+        <select name="priority" defaultValue={priority || ""} className="w-full sm:w-auto rounded-md border border-border bg-card px-3 py-2 text-sm">
           <option value="">All priorities</option>
           {PRIORITIES.map((value) => (
             <option key={value} value={value}>{value}</option>
           ))}
         </select>
-        <button type="submit" className="rounded-md border border-border bg-card px-3 py-2 text-sm">
+        <button type="submit" className="w-full sm:w-auto rounded-md border border-border bg-card px-3 py-2 text-sm">
           Filter
         </button>
         {hasFilter ? (
-          <Link href="/admin/crm/complaints" className="rounded-md border border-border bg-card px-3 py-2 text-sm">
+          <Link href="/admin/crm/complaints" className="w-full sm:w-auto rounded-md border border-border bg-card px-3 py-2 text-sm">
             Clear
           </Link>
         ) : null}
@@ -73,7 +73,7 @@ export default async function ComplaintsPage({ searchParams }: { searchParams: S
         <ul className="space-y-2">
           {rows.map((item) => (
             <li key={item.id} className="rounded-md border border-border bg-card p-3 text-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-left sm:text-base">
                 <p className="font-medium">{item.reference}</p>
                 <span className="text-xs text-muted-foreground">
                   {item.status} · Priority: {item.priority}

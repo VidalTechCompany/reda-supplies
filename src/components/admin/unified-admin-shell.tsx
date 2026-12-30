@@ -100,6 +100,7 @@ const NAV: NavSection[] = [
       { href: "/admin/master/subgroups", label: "Subgroups", icon: FolderTree },
       { href: "/admin/master/tax-codes", label: "Tax Codes", icon: ReceiptText },
       { href: "/admin/master/import", label: "Bulk Import", icon: Upload },
+      { href: "/admin/master/price-import", label: "Price List Import", icon: Upload },
       { href: "/admin/master/import-history", label: "Import History", icon: FileClock },
     ],
   },

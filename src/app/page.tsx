@@ -4,7 +4,6 @@ import { Suspense, lazy } from "react";
 import { Button } from "@/components/ui/button";
 import { getCategorySummaries, getFeaturedProducts } from "@/lib/catalog";
 import { getArticles } from "@/lib/news";
-import { getSeedlingLots } from "@/lib/data";
 import { CONTACT, WHATSAPP_URL } from "@/lib/pwa/constants";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 
@@ -56,7 +55,6 @@ export default async function HomePage() {
     getCategorySummaries(),
     getArticles(3),
   ]);
-  const lots = getSeedlingLots().slice(0, 6);
 
   return (
     <div className="flex flex-col">
@@ -232,36 +230,6 @@ export default async function HomePage() {
               <div key={service.title} className="rounded-2xl border border-border/70 bg-background p-3.5">
                 <p className="text-sm font-semibold">{service.title}</p>
                 <p className="mt-1 text-xs text-muted-foreground">{service.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== COLLECTION SCHEDULE ===== */}
-      <section className="section-padding">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-success">Nursery</p>
-              <h2 className="text-fluid-section mt-1 font-bold tracking-tight">Collection schedule</h2>
-            </div>
-            <Link href="/contact" className="flex shrink-0 items-center gap-1 text-sm font-semibold text-success">
-              Ask us
-              
-            </Link>
-          </div>
-
-          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-            {lots.map((lot) => (
-              <div key={lot.variety} className="rounded-2xl border border-border/70 bg-card p-3.5 text-center">
-                <p className="text-sm font-semibold">{lot.variety}</p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {lot.trays} tray{lot.trays !== 1 ? "s" : ""}
-                </p>
-                <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-success">
-                  {lot.collectionDate ? `Collects ${lot.collectionDate}` : "Ready now"}
-                </p>
               </div>
             ))}
           </div>
