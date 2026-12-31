@@ -28,18 +28,6 @@ export async function POST(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    // Check if user already approved/rejected
-    const { data: existingAction } = await supabase
-      .from('approval_actions')
-      .select('id')
-      .eq('approval_request_id', id)
-      .eq('approver_id', user.id)
-      .single();
-
-    if (existingAction) {
-      return NextResponse.json({ error: 'You have already reviewed this request' }, { status: 400 });
-    }
-
     // Get the request
     const { data: approvalRequest } = await supabase
       .from('approval_requests')
@@ -53,6 +41,36 @@ export async function POST(
 
     if (approvalRequest.status !== 'pending') {
       return NextResponse.json({ error: 'Request is not pending' }, { status: 400 });
+    }
+
+    // Prevent requester from approving/rejecting their own request (two-person approval)
+    if (approvalRequest.requesting_user_id === user.id) {
+      return NextResponse.json({ error: 'You cannot review your own request' }, { status: 403 });
+    }
+
+    // Check if user already approved/rejected
+    const { data: existingAction } = await supabase
+      .from('approval_actions')
+      .select('id')
+      .eq('approval_request_id', id)
+      .eq('approver_id', user.id)
+      .single();
+
+    if (existingAction) {
+      return NextResponse.json({ error: 'You have already reviewed this request' }, { status: 400 });
+    }
+
+    // For two-person approval (required_approvals >= 2), ensure distinct approvers
+    if (approvalRequest.required_approvals >= 2 && action === 'approve') {
+      const { data: existingApprovals } = await supabase
+        .from('approval_actions')
+        .select('approver_id')
+        .eq('approval_request_id', id)
+        .eq('action', 'approve');
+      const distinctApprovers = new Set((existingApprovals || []).map((a: { approver_id: string }) => a.approver_id));
+      if (distinctApprovers.has(user.id)) {
+        return NextResponse.json({ error: 'You have already approved this request' }, { status: 400 });
+      }
     }
 
     // Insert approval action

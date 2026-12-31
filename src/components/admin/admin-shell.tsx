@@ -11,6 +11,7 @@ import {
   ChevronRight,
   ExternalLink,
   FileClock,
+  FileCheck,
   FileText,
   FolderTree,
   Image as ImageIcon,
@@ -105,6 +106,19 @@ const NAV: NavSection[] = [
     items: [
       { href: "/admin/quotes", label: "Quote Requests", icon: FileText },
       { href: "/admin/enquiries", label: "Enquiries", icon: MessagesSquare },
+    ],
+  },
+  {
+    section: "CRM",
+    items: [
+      { href: "/admin/crm/customers", label: "Customers", icon: Users },
+      { href: "/admin/crm/customer-360", label: "Customer 360", icon: Users },
+      { href: "/admin/crm/cases", label: "Cases", icon: FileText },
+      { href: "/admin/crm/complaints", label: "Complaints", icon: MessagesSquare },
+      { href: "/admin/crm/feedback", label: "Feedback", icon: MessagesSquare },
+      { href: "/admin/crm/interactions", label: "Interactions", icon: FileClock },
+      { href: "/admin/crm/surveys", label: "Surveys", icon: ListChecks },
+      { href: "/admin/crm/improvements", label: "Improvements", icon: FileCheck },
     ],
   },
   {

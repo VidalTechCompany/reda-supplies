@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAdminUser } from "@/lib/admin/auth";
+import { requirePermission } from "@/lib/rbac/auth";
 import {
   createItem,
   updateItem,
@@ -29,9 +30,16 @@ function revalidateMaster() {
 
 type Result = { ok: boolean; error?: string; id?: string };
 
-async function guard<T>(fn: (actor: string) => Promise<T>): Promise<Result> {
+async function guard<T>(fn: (actor: string) => Promise<T>, permission?: string): Promise<Result> {
   try {
     const user = await requireAdminUser();
+    if (permission) {
+      const { hasPermission } = await import("@/lib/rbac/auth");
+      const authUser = await (await import("@/lib/rbac/auth")).getCurrentUserWithRBAC();
+      if (!authUser || !hasPermission(authUser, permission)) {
+        return { ok: false, error: "Forbidden: insufficient permission" };
+      }
+    }
     const data = await fn(user.email);
     revalidateMaster();
     return { ok: true, id: data as string };
@@ -48,7 +56,7 @@ export async function saveItemAction(input: ItemInput, id?: string): Promise<Res
       return id;
     }
     return createItem(input, actor);
-  });
+  }, id ? "items.update" : "items.create");
 }
 
 export async function deleteItemAction(id: string): Promise<Result> {
@@ -98,7 +106,7 @@ export async function savePriceAction(input: PriceInput, id?: string): Promise<R
       return id;
     }
     return createPrice(input, actor);
-  });
+  }, "prices.propose");
 }
 
 export async function deletePriceAction(id: string): Promise<Result> {
@@ -153,7 +161,7 @@ export async function savePriceListAction(input: Record<string, unknown>, id?: s
   return guard(async (actor) => {
     if (id) { await updateSimple("price_lists", id, input, "price_list", actor); return id; }
     return createSimple("price_lists", input, "price_list", actor);
-  });
+  }, "prices.propose");
 }
 export async function deletePriceListAction(id: string): Promise<Result> {
   return guard(async (actor) => { await deleteSimple("price_lists", id, "price_list", actor); return id; });

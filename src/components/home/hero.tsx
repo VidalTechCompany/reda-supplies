@@ -153,10 +153,10 @@ export function Hero() {
           priority
           sizes="100vw"
           quality={85}
-          className="object-cover object-center scale-[1.02]"
+          className="object-cover object-center scale-[1.02] dark:brightness-75 dark:saturate-75"
         />
         {/* Left-to-right gradient ensures white text stays crisp over busy signage */}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/45 dark:bg-[linear-gradient(90deg,rgba(7,20,12,0.94)_0%,rgba(10,28,17,0.82)_55%,rgba(7,20,12,0.65)_100%)]" />
         {/* Bottom fade for clean section transition */}
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-primary/40" />
       </div>
@@ -166,7 +166,7 @@ export function Hero() {
         {/* Left Column: Badge, Headlines, CTAs, Trust Row */}
         <div className="lg:col-span-7">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-reda-accent/30 bg-reda-primary/60 px-3.5 py-1.5 text-xs font-medium tracking-wide text-reda-soft backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-reda-accent/30 bg-reda-primary/60 px-3.5 py-1.5 text-xs font-medium tracking-wide text-reda-soft backdrop-blur-md dark:bg-emerald-950/80 dark:border-emerald-500/30 dark:text-emerald-200">
             Hardened for Kenyan soils &middot; All 47 counties
           </div>
 
@@ -184,9 +184,9 @@ export function Hero() {
                 <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.1]">
                   {HERO_SLIDES[activeSlide].line1}
                   <br />
-                  <span className="text-reda-accent">{HERO_SLIDES[activeSlide].line2}</span>
+                  <span className="text-reda-accent dark:text-lime-400">{HERO_SLIDES[activeSlide].line2}</span>
                 </h1>
-                <p className="mt-2 max-w-xl text-base leading-relaxed text-reda-soft/85 sm:text-lg">
+                <p className="mt-2 max-w-xl text-base leading-relaxed text-reda-soft/85 sm:text-lg dark:text-zinc-200/90">
                   {HERO_SLIDES[activeSlide].sub}
                 </p>
               </motion.div>
@@ -219,7 +219,7 @@ export function Hero() {
             <Button
               asChild
               size="lg"
-              className="h-12 rounded-xl bg-reda-accent px-7 font-semibold text-reda-primary shadow-lg shadow-reda-primary/30 transition-all hover:bg-reda-accent/90 hover:translate-y-[-1px]"
+              className="h-12 rounded-xl bg-reda-accent px-7 font-semibold text-reda-primary shadow-lg shadow-reda-primary/30 transition-all hover:bg-reda-accent/90 hover:translate-y-[-1px] dark:bg-lime-400 dark:hover:bg-lime-300 dark:text-emerald-950"
             >
               <Link href={ROUTES.products}>Order seedlings</Link>
             </Button>
@@ -227,14 +227,14 @@ export function Hero() {
               asChild
               size="lg"
               variant="outline"
-              className="h-12 rounded-xl border-reda-soft/25 bg-reda-soft/10 px-7 font-semibold text-reda-primary backdrop-blur-sm transition-all hover:bg-reda-soft/20 hover:text-reda-primary"
+              className="h-12 rounded-xl border-reda-soft/25 bg-reda-soft/10 px-7 font-semibold text-reda-primary backdrop-blur-sm transition-all hover:bg-reda-soft/20 hover:text-reda-primary dark:bg-white/5 dark:hover:bg-white/10 dark:border-white/25 dark:text-white"
             >
               <Link href={ROUTES.contact}>Get a farm quote</Link>
             </Button>
           </div>
 
           {/* Trust Row */}
-          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/15 pt-4 text-sm text-reda-soft/85">
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/15 pt-4 text-sm text-reda-soft/85 dark:text-zinc-300">
             {TRUST_ITEMS.map((label) => (
               <span key={label}>{label}</span>
             ))}
@@ -243,18 +243,18 @@ export function Hero() {
 
         {/* Right Column: Synced Variety Showcase Card */}
         <div className="lg:col-span-5">
-          <div className="rounded-3xl border border-white/15 bg-reda-primary/60 p-3 shadow-2xl backdrop-blur-md sm:p-4">
+          <div className="rounded-3xl border border-white/15 bg-reda-primary/60 p-3 shadow-2xl backdrop-blur-md sm:p-4 dark:bg-[#0c1d13]/85 dark:backdrop-blur-md dark:border dark:border-emerald-500/20">
             <div className="mb-2 flex items-center justify-between">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-reda-soft/80">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-reda-soft/80 dark:text-zinc-300">
                 This season&apos;s varieties
               </p>
-              <span className="text-xs text-reda-soft/60">
+              <span className="text-xs text-reda-soft/60 dark:text-zinc-300">
                 {selectedVariety + 1} / {VARIETIES.length}
               </span>
             </div>
 
             {/* Active Variety Preview Card */}
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-reda-primary/80">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-reda-primary/80 dark:bg-[#08140d] dark:border dark:border-white/10">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeVariety.name}
@@ -281,21 +281,21 @@ export function Hero() {
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-reda-primary/90 via-reda-primary/20 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-3">
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-reda-accent">
+                    <p className="text-[11px] font-medium uppercase tracking-wider text-reda-accent dark:text-lime-400">
                       {activeVariety.category}
                     </p>
                     <div className="mt-0.5 flex items-end justify-between gap-2">
                       <div>
-                        <h2 className="text-lg font-bold text-white sm:text-xl">
+                        <h2 className="text-lg font-bold text-white sm:text-xl dark:text-white">
                           {activeVariety.name}
                         </h2>
-                        <p className="text-xs text-reda-soft/80 sm:text-sm">
+                        <p className="text-xs text-reda-soft/80 sm:text-sm dark:text-zinc-300">
                           {activeVariety.shortDesc}
                         </p>
                       </div>
                       <Link
                         href={activeVariety.slug}
-                        className="shrink-0 rounded-full bg-reda-soft/15 p-2 text-reda-primary backdrop-blur-sm transition-colors hover:bg-reda-accent hover:text-reda-primary"
+                        className="shrink-0 rounded-full bg-reda-soft/15 p-2 text-reda-primary backdrop-blur-sm transition-colors hover:bg-reda-accent hover:text-reda-primary dark:bg-white/10 dark:hover:bg-white/20 dark:border-white/20 dark:text-white"
                         aria-label={`View ${activeVariety.name}`}
                       >
                         View
@@ -324,8 +324,8 @@ export function Hero() {
                     className={cn(
                       "rounded-full border px-3 py-1.5 text-xs font-medium transition-all",
                       isActive
-                        ? "border-reda-accent bg-reda-accent/20 text-reda-primary"
-                        : "border-reda-soft/15 bg-reda-soft/5 text-reda-soft/75 hover:border-reda-soft/30 hover:text-white",
+                        ? "border-reda-accent bg-reda-accent/20 text-reda-primary dark:bg-lime-400 dark:text-emerald-950 dark:border-lime-400"
+                        : "border-reda-soft/15 bg-reda-soft/5 text-reda-soft/75 hover:border-reda-soft/30 hover:text-white dark:bg-white/5 dark:border-white/15 dark:text-zinc-200 dark:hover:border-lime-400/50",
                     )}
                   >
                     {variety.name}

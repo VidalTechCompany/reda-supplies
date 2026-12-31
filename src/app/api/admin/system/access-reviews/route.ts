@@ -99,14 +99,31 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
-    // Log activity
-    await supabase.from('activity_logs').insert({
-      actor: user.email,
-      action: 'access_review_create',
-      entity: 'access_review_batch',
-      entity_id: data.id,
-      details: { name },
-    });
+    // Auto-generate review items for all users
+    const { data: profiles } = await supabase.from('profiles').select('id');
+    const userIds = (profiles || []).map((p: { id: string }) => p.id);
+
+    const reviewItems = userIds.map((uid: string) => ({
+      batch_id: data.id,
+      user_id: uid,
+      role_assignments: [],
+      branch_assignments: [],
+      division_assignments: [],
+      permission_overrides: [],
+    }));
+
+    if (reviewItems.length > 0) {
+      await supabase.from('access_review_items').insert(reviewItems);
+    }
+
+    // Activate the batch
+    await supabase
+      .from('access_review_batches')
+      .update({ status: 'active', started_at: new Date().toISOString() })
+      .eq('id', data.id);
+
+    data.status = 'active';
+    data.started_at = new Date().toISOString();
 
     return NextResponse.json({ success: true, batch: data });
   } catch (error) {

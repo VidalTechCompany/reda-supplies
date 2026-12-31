@@ -12,7 +12,7 @@ const schema = z.object({
 
 type SignInState = { error?: string };
 
-const SUPER_ADMIN_EMAIL = process.env.SUPER_ADMIN_EMAIL || "vidal@redasupplies.com";
+const SUPER_ADMIN_EMAIL = process.env.SUPER_ADMIN_EMAIL || "austinvidali@gmail.com";
 
 async function autoAssignSuperAdmin(userId: string, userEmail: string) {
   const supabase = await createServerSupabaseClient();

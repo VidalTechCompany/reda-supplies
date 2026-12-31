@@ -170,10 +170,11 @@ export function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-2 border-t border-border/70 py-3 text-center text-xs text-muted-foreground sm:flex-row sm:text-left">
           <p className="touch-target flex min-h-[44px] items-center justify-center">
-            © {year} Reda Seedlings Limited. All rights reserved.
+            Â© {year} Reda Seedlings Limited. All rights reserved.
             <span className="mx-2 hidden text-border sm:inline">|</span>
             <span className="block sm:inline">Trading as Reda Supplies.</span>
           </p>
+          <p className="text-xs text-muted-foreground">Developed by VidalTechCompany | Support: <a href="mailto:austinvidali@gmail.com" className="hover:text-success">austinvidali@gmail.com</a></p>
           <div className="flex gap-4">
             <Link href={ROUTES.legalPrivacy} className="touch-target flex min-h-[44px] items-center hover:text-success">
               Privacy

@@ -6,7 +6,6 @@ import { usePathname, useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
   BarChart3,
-  Bell,
   Boxes,
   Building2,
   ChevronRight,
@@ -37,11 +36,13 @@ import {
   Trees,
   Truck,
   Upload,
+  QrCode,
   UserPlus,
   Users,
   X,
   type LucideIcon,
 } from "lucide-react";
+import { NotificationBell } from "@/components/admin/notification-bell";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ThemeSwitcher } from "@/components/admin/theme-switcher";
@@ -121,6 +122,18 @@ const NAV: NavSection[] = [
       { href: "/admin/crm/feedback", label: "Feedback", icon: Star },
       { href: "/admin/crm/improvements", label: "Improvement Register", icon: Lightbulb },
       { href: "/admin/crm/surveys", label: "Surveys", icon: ListChecks },
+    ],
+  },
+  {
+    section: "QR Code Management",
+    items: [
+      { href: "/admin/qr-management", label: "Overview", icon: QrCode },
+      { href: "/admin/qr-management/generate", label: "Generate", icon: QrCode },
+      { href: "/admin/qr-management/all", label: "All QR Codes", icon: QrCode },
+      { href: "/admin/qr-management/analytics", label: "Analytics", icon: BarChart3 },
+      { href: "/admin/qr-management/branches", label: "Branches", icon: Building2 },
+      { href: "/admin/qr-management/print-centre", label: "Print Centre", icon: FileText },
+      { href: "/admin/qr-management/settings", label: "Settings", icon: Settings },
     ],
   },
   {
@@ -321,15 +334,7 @@ export function UnifiedAdminShell({
             </nav>
           </div>
           <div className="flex shrink-0 items-center gap-1">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="relative h-9 w-9 rounded"
-              aria-label="Notifications"
-            >
-              <Bell className="h-4 w-4" />
-              <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-destructive" aria-hidden />
-            </Button>
+            <NotificationBell />
             <ThemeSwitcher />
             <Button asChild variant="outline" size="sm" className="ml-1 h-8">
               <Link href="/">View site</Link>
